@@ -1,0 +1,27 @@
+{
+  "sectionLabel": "Business type",
+  "searchPlaceholder": "Search business type...",
+  "selectedPrefix": "Selected",
+  "noResults": "No matching business type found.",
+  "doneButton": "Done",
+  "customDescription": {
+    "label": "Tell us about your business",
+    "toggleAdd": "Add details about your business",
+    "optionalTag": "Optional",
+    "requiredHint": "Helpful when choosing Other",
+    "placeholder": "Write a short note about what your business does..."
+  },
+  "items": {
+    "foodAndBeverage": "Food and Beverage",
+    "retailAndWholesale": "Retail and Wholesale",
+    "manufacturing": "Manufacturing",
+    "agriculture": "Agriculture",
+    "technologyAndIt": "Technology and IT",
+    "healthcare": "Healthcare",
+    "education": "Education",
+    "construction": "Construction",
+    "transportationAndLogistics": "Transportation and Logistics",
+    "professionalServices": "Professional Services",
+    "other": "Other"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "pageTitle": "दस्तावेज़ और साक्ष्य",
+  "pageSubtitle": "रेगुलेटरी डीएनए में अद्यतन की पुष्टि करने से पहले व्यावसायिक दस्तावेज़ों और साक्ष्यों को अपलोड, व्यवस्थित, जांच और समीक्षा करें।",
+  "overview": {
+    "heading": "दस्तावेज़ अवलोकन",
+    "totalDocuments": "कुल दस्तावेज़",
+    "verifiedDocuments": "सत्यापित",
+    "pendingVerification": "सत्यापन लंबित",
+    "conflictingDocuments": "टकराव वाले दस्तावेज़",
+    "recentHeading": "हाल ही में अपलोड किए गए",
+    "emptyRecent": "अभी तक कोई दस्तावेज़ अपलोड नहीं किया गया है।"
+  },
+  "categories": {
+    "all": "सभी श्रेणियां",
+    "business_identity": "व्यवसाय पहचान",
+    "financial_documents": "वित्तीय दस्तावेज़",
+    "registration_licences": "पंजीकरण और लाइसेंस",
+    "operational_documents": "संचालन दस्तावेज़",
+    "property_premises": "संपत्ति और परिसर",
+    "employee_documents": "कर्मचारी दस्तावेज़",
+    "other_documents": "अन्य दस्तावेज़"
+  },
+  "statuses": {
+    "all": "सभी स्थितियां",
+    "uploaded": "अपलोड किया गया",
+    "processing": "प्रक्रियाधीन",
+    "verified": "सत्यापित",
+    "incomplete": "अपूर्ण",
+    "conflicting": "परस्पर विरोधी",
+    "rejected": "अस्वीकृत",
+    "expired": "समाप्त"
+  },
+  "statusDescriptions": {
+    "uploaded": "आपके ब्राउज़र में स्थानीय रूप से सहेजा गया; सत्यापन पाइपलाइन की प्रतीक्षा में।",
+    "processing": "आगामी OCR और संरचित तथ्य निष्कर्षण के लिए कतारबद्ध।",
+    "verified": "प्रमाणित और पुष्ट रेगुलेटरी डीएनए के अनुरूप।",
+    "incomplete": "आवश्यक पृष्ठ, संलग्नक या फ़ील्ड अनुपलब्ध हैं।",
+    "conflicting": "इसमें ऐसे मान हैं जो किसी अन्य दस्तावेज़ या डीएनए रिकॉर्ड से मेल नहीं खाते।",
+    "rejected": "अस्पष्टता या अमान्य प्रारूप के कारण स्वीकार नहीं किया जा सका।",
+    "expired": "वैधता अवधि समाप्त हो गई है; अद्यतन दस्तावेज़ की आवश्यकता हो सकती है।"
+  },
+  "upload": {
+    "heading": "दस्तावेज़ अपलोड करें",
+    "subtitle": "केवल स्थानीय ब्राउज़र संग्रहण — वास्तविक OCR और बैकएंड साक्ष्य प्रसंस्करण अगले चरण में जोड़े जाएंगे।",
+    "categoryLabel": "दस्तावेज़ श्रेणी",
+    "dropzoneTitle": "PDF, JPG, JPEG, या PNG फ़ाइलें यहां खींचें और छोड़ें",
+    "dropzoneSubtitle": "एक साथ कई फ़ाइलें समर्थित हैं। फ़ाइलें स्थानीय ब्राउज़र संग्रहण में रहती हैं।",
+    "selectFilesButton": "फ़ाइलें चुनें",
+    "supportedTypesLabel": "समर्थित प्रारूप: PDF, JPG, JPEG, PNG (अधिकतम 10 MB प्रति फ़ाइल)",
+    "progressHeading": "अपलोड कतार",
+    "statusUploading": "अपलोड हो रहा है ({progress}%)",
+    "statusSuccess": "स्थानीय रूप से अपलोड किया गया",
+    "statusFailed": "अपलोड विफल",
+    "errorUnsupportedType": "असमर्थित फ़ाइल प्रकार। केवल PDF, JPG, JPEG और PNG फ़ाइलें अनुमत हैं।",
+    "errorFileTooLarge": "फ़ाइल 10 MB की स्थानीय ब्राउज़र सीमा से अधिक है।"
+  },
+  "conflicts": {
+    "heading": "टकराव प्रबंधन",
+    "subtitle": "दस्तावेज़ों के बीच परस्पर विरोधी मानों की समीक्षा करें। विरोधी रिकॉर्ड कभी भी स्वतः अधिलिखित नहीं होते।",
+    "empty": "कोई सक्रिय दस्तावेज़ टकराव चिह्नित नहीं है।",
+    "valueALabel": "दस्तावेज़ संदर्भ A",
+    "valueBLabel": "दस्तावेज़ संदर्भ B",
+    "pageLabel": "पृष्ठ",
+    "businessLabel": "संबद्ध व्यवसाय और जीन",
+    "openDocument": "दस्तावेज़ खोलें",
+    "requestClarification": "स्पष्टीकरण का अनुरोध करें",
+    "clarificationPlaceholder": "स्पष्टीकरण की आवश्यकता वाले बिंदु का विवरण लिखें...",
+    "submitClarification": "स्पष्टीकरण अनुरोध सहेजें",
+    "clarificationSaved": "स्पष्टीकरण अनुरोधित",
+    "markResolved": "सुलझा हुआ चिह्नित करें",
+    "confirmResolvePrompt": "पुष्टि करें कि इस टकराव की समीक्षा कर इसे सुलझा लिया गया है?",
+    "resolutionNotePlaceholder": "वैकल्पिक समाधान टिप्पणी (जैसे: मूल विलेख द्वारा शॉप 21 की पुष्टि)...",
+    "confirmResolveButton": "समाधान की पुष्टि करें",
+    "statuses": {
+      "open": "सक्रिय टकराव",
+      "clarification_requested": "स्पष्टीकरण अनुरोधित",
+      "resolved": "सुलझा हुआ"
+    }
+  },
+  "list": {
+    "heading": "सभी दस्तावेज़",
+    "searchPlaceholder": "फ़ाइल नाम से दस्तावेज़ खोजें...",
+    "sortNewest": "क्रम: नवीनतम पहले",
+    "sortOldest": "क्रम: सबसे पुराने पहले",
+    "countLabel": "{count} दस्तावेज़",
+    "empty": "वर्तमान खोज या फ़िल्टर से कोई दस्तावेज़ मेल नहीं खाता।",
+    "columns": {
+      "name": "दस्तावेज़",
+      "category": "श्रेणी",
+      "uploaded": "अपलोड तिथि",
+      "typeSize": "प्रकार और आकार",
+      "status": "सत्यापन स्थिति",
+      "actions": "कार्रवाई"
+    },
+    "actions": {
+      "viewDetails": "विवरण देखें",
+      "rename": "नाम बदलें",
+      "delete": "हटाएं",
+      "confirmDelete": "हटाने की पुष्टि करें"
+    },
+    "deleteConfirmPrompt": "स्थानीय दस्तावेज़ों से \"{name}\" को हटाएं?",
+    "renameLabel": "दस्तावेज़ का नाम बदलें"
+  },
+  "details": {
+    "backToDocuments": "दस्तावेज़ों पर वापस जाएं",
+    "notFoundTitle": "दस्तावेज़ नहीं मिला",
+    "notFoundSubtitle": "अनुरोधित दस्तावेज़ संभवतः स्थानीय संग्रहण से हटा दिया गया है।",
+    "overviewHeading": "दस्तावेज़ विवरण",
+    "categoryLabel": "श्रेणी",
+    "uploadDateLabel": "अपलोड तिथि",
+    "fileTypeSizeLabel": "फ़ाइल प्रकार और आकार",
+    "statusLabel": "सत्यापन स्थिति",
+    "businessLabel": "संबद्ध व्यवसाय",
+    "previewHeading": "दस्तावेज़ पूर्वावलोकन",
+    "previewMockExcerpt": "संरचित मॉक पूर्वावलोकन (वास्तविक OCR/रेंडरिंग सक्रिय नहीं है)",
+    "previewUnavailable": "इस स्थानीय रूप से सहेजे गए रिकॉर्ड के लिए बाइनरी पूर्वावलोकन उपलब्ध नहीं है।",
+    "genesHeading": "संबंधित रेगुलेटरी डीएनए जीन",
+    "genesSubtitle": "इस दस्तावेज़ को रेगुलेटरी डीएनए के प्रासंगिक व्यावसायिक तथ्यों से जोड़ें।",
+    "saveGenesButton": "संबंध सहेजें",
+    "genesSavedNotice": "संबंध अद्यतन किए गए",
+    "noGenesSelected": "अभी तक कोई रेगुलेटरी डीएनए जीन संबद्ध नहीं है।",
+    "intelligenceHeading": "दस्तावेज़ इंटेलिजेंस और निष्कर्षण समीक्षा",
+    "intelligenceDisclaimer": "मॉक निकाली गई जानकारी — वास्तविक OCR और दस्तावेज़ इंटेलिजेंस अभी जुड़े नहीं हैं। रेगुलेटरी डीएनए अद्यतन करने से पहले समीक्षा करें, संपादित करें और पुष्टि करें।",
+    "noExtractedFields": "इस दस्तावेज़ के लिए कोई मॉक निष्कर्षित फ़ील्ड दर्ज नहीं है।",
+    "pageRefLabel": "पृष्ठ संदर्भ",
+    "confidenceLabel": "विश्वास स्तर",
+    "confidenceLevels": {
+      "high": "उच्च",
+      "medium": "मध्यम",
+      "low": "कम"
+    },
+    "contradictoryTag": "संभावित विरोधाभासी",
+    "confirmedTag": "डीएनए में पुष्ट",
+    "editExtractedLabel": "पुष्टि के लिए मान",
+    "confirmToDnaButton": "पुष्टि करें और रेगुलेटरी डीएनए अद्यतन करें",
+    "missingUnreadableHeading": "अनुपलब्ध या अपठनीय जानकारी",
+    "noMissingUnreadable": "कोई अनुपलब्ध या अपठनीय अनुभाग चिह्नित नहीं है।",
+    "missingItems": {
+      "stampDutySealDate": "पृष्ठ 1: स्कैन पर स्टांप ड्यूटी मुहर की तारीख आंशिक रूप से अपठनीय है।",
+      "wardOfficerSignatureFaint": "पृष्ठ 1: नगर निगम वार्ड अधिकारी के अनुमोदन हस्ताक्षर हल्के हैं।",
+      "auditorUdinAnnexMissing": "पृष्ठ 5: लेखापरीक्षक UDIN सत्यापन संलग्नक जुड़ा नहीं है।"
+    },
+    "historyHeading": "दस्तावेज़ इतिहास",
+    "historyActions": {
+      "uploaded": "दस्तावेज़ अपलोड किया गया",
+      "status_changed": "सत्यापन स्थिति अद्यतन हुई",
+      "renamed": "दस्तावेज़ का नाम बदला गया",
+      "gene_associated": "रेगुलेटरी डीएनए संबंध अद्यतन हुए",
+      "extraction_confirmed": "निष्कर्षित तथ्य रेगुलेटरी डीएनए में पुष्ट हुआ",
+      "conflict_flagged": "दस्तावेज़ों के बीच परस्पर विरोधी मान पाया गया"
+    }
+  }
+}

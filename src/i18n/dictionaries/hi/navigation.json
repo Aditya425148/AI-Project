@@ -1,0 +1,39 @@
+{
+  "items": {
+    "home": "होम",
+    "myBusiness": "मेरा व्यवसाय",
+    "agents": "एजेंट्स",
+    "digitalTwin": "डिजिटल ट्विन",
+    "documents": "दस्तावेज़",
+    "compliance": "अनुपालन",
+    "activity": "गतिविधियां"
+  },
+  "language": {
+    "label": "भाषा",
+    "en": "English",
+    "hi": "हिंदी"
+  },
+  "theme": {
+    "label": "थीम",
+    "switchToDark": "डार्क मोड चालू करें",
+    "switchToLight": "लाइट मोड चालू करें",
+    "lightName": "लाइट मोड",
+    "darkName": "डार्क मोड"
+  },
+  "menuButtonLabel": "साइडबार खोलें या बंद करें",
+  "profile": {
+    "initials": "AK",
+    "name": "आरव कुलकर्णी",
+    "role": "संचालन प्रमुख",
+    "menuLabel": "खाता मेनू",
+    "options": {
+      "myProfile": "मेरी प्रोफ़ाइल",
+      "businessProfile": "मेरा व्यवसाय",
+      "accountSettings": "खाता सेटिंग्स",
+      "compliancePreferences": "अनुपालन प्राथमिकताएं",
+      "signOut": "साइन आउट"
+    },
+    "placeholderNotice": "प्रमाणीकरण जुड़ने के बाद खाता क्रियाएं सक्रिय होंगी।"
+  },
+  "deferredRouteNotice": "\"{section}\" अनुभाग आगामी निर्माण चरण के लिए निर्धारित है और अभी सक्रिय नहीं है।"
+}

@@ -1,0 +1,276 @@
+{
+  "pageTitle": "Compliance & Readiness Centre",
+  "pageSubtitle": "Consolidated view of illustrative regulatory requirements, dependency-ordered action tasks, mock application drafts, evidence tracing, and independent audit checks.",
+  "simulationDisclaimer": "Simulated Frontend Assessment — Statuses below reflect illustrative mock rules and local browser state. No official legal determination or government submission has been executed.",
+  "sectionJump": {
+    "overview": "Overview",
+    "actionPlan": "Action Plan",
+    "requirements": "Requirements",
+    "drafts": "Mock Drafts",
+    "evidenceIndex": "Evidence Index",
+    "auditReport": "Independent Audit",
+    "readinessPack": "Readiness Pack"
+  },
+  "overview": {
+    "heading": "Compliance Overview",
+    "overallStatusLabel": "Overall Readiness Status",
+    "criticalBlockerBanner": "Readiness Blocked — Critical unresolved conditions (open document conflicts or failed/blocked audit checks) prevent a readiness-complete state.",
+    "statuses": {
+      "blocked": "Blocked — Unresolved Critical Conditions",
+      "requires_review": "In Preparation — Requires Review",
+      "simulated_ready": "Prepared for Review (Simulated)"
+    },
+    "metrics": {
+      "applicableRequirements": "Applicable Requirements",
+      "completedRequirements": "Completed Requirements",
+      "pendingRequirements": "Pending Requirements",
+      "missingEvidence": "Missing Evidence",
+      "unresolvedConflicts": "Unresolved Conflicts",
+      "requiresHumanReview": "Requiring Human Review"
+    },
+    "distinctionNote": "Simulated vs Verified: Verified counts reflect corroborated local DNA and document records only; regulatory applicability remains simulated until backend rule engines are connected."
+  },
+  "actionPlan": {
+    "heading": "Unified Action Plan",
+    "subtitle": "Cross-department tasks organized in dependency order. Update task progress locally.",
+    "sequenceLabel": "Step {order}",
+    "prerequisitesLabel": "Prerequisites",
+    "noPrerequisites": "None",
+    "requiredDocsLabel": "Required Documents",
+    "requirementRefLabel": "Requirement",
+    "priorityLabel": "Priority",
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "statuses": {
+      "not_started": "Not Started",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "blocked": "Blocked",
+      "requires_review": "Requires Review"
+    },
+    "tasks": {
+      "tsk01": {
+        "name": "Resolve MIDC Shop 21 vs Shop 12 premises discrepancy",
+        "description": "Reconcile unit number mismatch between the lease deed and municipal trade license scan before submitting civic renewals."
+      },
+      "tsk02": {
+        "name": "Reconcile FY 2024-25 turnover (42.5L vs 48.2L)",
+        "description": "Review onboarding turnover estimate against Audited ITR Summary Schedule BP and confirm verified value in Regulatory DNA."
+      },
+      "tsk03": {
+        "name": "Confirm monthly production capacity for FSSAI filing",
+        "description": "Verify Form-B stated production capacity and attach missing premises endorsement details."
+      },
+      "tsk04": {
+        "name": "Refresh expired Q1 employee muster roll",
+        "description": "Upload current quarter attendance and wage register to replace expired headcount evidence."
+      },
+      "tsk05": {
+        "name": "Archive verified Udyam and Incorporation baseline",
+        "description": "Confirm Udyam MSME identity records match Certificate of Incorporation."
+      },
+      "tsk06": {
+        "name": "Prepare Municipal Trade License renewal mock packet",
+        "description": "Assemble reconciled premises proof and FSSAI reference after prerequisite tasks are cleared."
+      }
+    }
+  },
+  "requirements": {
+    "heading": "Requirement Tracking",
+    "subtitle": "Illustrative regulatory requirements mapped to business facts and available evidence.",
+    "filterApplicability": "Applicability",
+    "filterDepartment": "Department",
+    "allApplicability": "All Applicability States",
+    "allDepartments": "All Departments",
+    "empty": "No requirements match the selected filters.",
+    "applicabilityStates": {
+      "applicable": "Applicable",
+      "conditional": "Conditional",
+      "inapplicable": "Inapplicable",
+      "unresolved": "Unresolved"
+    },
+    "labels": {
+      "ruleReference": "Illustrative Rule Reference",
+      "evidenceRequired": "Evidence Required",
+      "evidenceAvailable": "Evidence Currently Available",
+      "noEvidenceAvailable": "No supporting document linked yet",
+      "outstandingConditions": "Outstanding Conditions",
+      "noneOutstanding": "None"
+    },
+    "items": {
+      "req01": {
+        "title": "Municipal Commercial Premises & Trade License Alignment",
+        "explanation": "Civic trade license renewal requires consistent unit identification across lease and municipal records.",
+        "evidenceRequired": "Verified lease deed / ownership proof and valid Ward trade license receipt.",
+        "outstanding": "Open conflict between Shop 21 (Lease) and Shop 12 (Trade License)."
+      },
+      "req02": {
+        "title": "GST & Indirect Tax Turnover Reconciliation",
+        "explanation": "Annual turnover reported across GST summaries and Income Tax schedules must match before filing.",
+        "evidenceRequired": "GSTR-3B annual summary and Audited ITR Schedule BP.",
+        "outstanding": "Turnover discrepancy (42.5L vs 48.2L) awaiting confirmation."
+      },
+      "req03": {
+        "title": "FSSAI State Manufacturing Capacity Endorsement",
+        "explanation": "Food manufacturing license tier depends on verified daily/monthly output capacity.",
+        "evidenceRequired": "Current State FSSAI License copy and Form-B capacity declaration.",
+        "outstanding": "Production capacity gene currently marked incomplete in confirmed DNA."
+      },
+      "req04": {
+        "title": "Labour & Social Security Headcount Verification",
+        "explanation": "Employee headcount determines EPF, ESIC, and Shops Act registration thresholds.",
+        "evidenceRequired": "Current quarter muster roll and EPF/ESIC challans.",
+        "outstanding": "Q1 employee muster roll document is expired."
+      },
+      "req05": {
+        "title": "MSME Enterprise Identity & Udyam Verification",
+        "explanation": "Corporate legal structure and Udyam classification corroborated against MCA incorporation records.",
+        "evidenceRequired": "Certificate of Incorporation and Udyam Certificate.",
+        "outstanding": "None"
+      },
+      "req06": {
+        "title": "Red-Category Environmental Effluent Clearance",
+        "explanation": "Illustrative determination indicating high-pollution effluent clearance is outside current cold-pressed oil scope.",
+        "evidenceRequired": "Process description confirming non-hazardous discharge.",
+        "outstanding": "None"
+      }
+    }
+  },
+  "drafts": {
+    "heading": "Mock Application Drafts",
+    "subtitle": "Structured application pre-fill drafts. Every item is a MOCK DRAFT — no government portal submission is implemented.",
+    "mockBadge": "MOCK DRAFT",
+    "statusLabel": "Draft Status",
+    "statuses": {
+      "needsMissingFields": "Needs Missing Fields",
+      "readyForPreview": "Ready for Preview"
+    },
+    "missingCount": "{count} missing field(s)",
+    "allFieldsPopulated": "All mapped fields populated",
+    "mappedInfoHeading": "Mapped Business Information",
+    "missingFieldsHeading": "Missing Fields",
+    "supportingDocsHeading": "Supporting Documents",
+    "sourceRefLabel": "Source",
+    "unknownValue": "Unknown / Missing",
+    "actions": {
+      "openDraft": "Open & edit draft",
+      "previewDraft": "Preview mock application",
+      "saveDraft": "Save draft",
+      "closePanel": "Close"
+    },
+    "editorTitle": "Review & Edit Mock Draft Fields",
+    "previewTitle": "Mock Application Preview (Not Submitted)",
+    "previewNotice": "MOCK DRAFT PREVIEW — For internal verification only. No external government submission or e-sign is connected.",
+    "savedNotice": "Draft changes saved locally.",
+    "fields": {
+      "applicantLegalName": "Applicant Legal Name",
+      "legalStructure": "Legal Structure",
+      "premisesAddress": "Premises Address",
+      "existingRegistrationId": "Existing Registration ID",
+      "annualTurnover": "Annual Turnover",
+      "employeeCount": "Employee Count",
+      "productionCapacity": "Production Capacity",
+      "authorizedSignatory": "Authorized Signatory"
+    },
+    "items": {
+      "muniTradeLicense": "Municipal Trade License Renewal Application (MOCK DRAFT)",
+      "fssaiAmendment": "State FSSAI Capacity & Premises Amendment Draft (MOCK DRAFT)",
+      "udyamUpdate": "Udyam Enterprise Turnover & Classification Update (MOCK DRAFT)"
+    }
+  },
+  "evidenceIndex": {
+    "heading": "Evidence Index",
+    "subtitle": "Cross-reference connecting business facts, uploaded documents, page references, and illustrative requirements.",
+    "searchPlaceholder": "Filter evidence index by fact, document, or requirement...",
+    "columns": {
+      "businessFact": "Business Fact (DNA)",
+      "document": "Uploaded Document",
+      "pageRef": "Page Reference",
+      "requirement": "Requirement",
+      "status": "Verification Status"
+    },
+    "noPageRef": "Document level",
+    "noRequirement": "General identity / evidence",
+    "empty": "No evidence links match your filter."
+  },
+  "audit": {
+    "heading": "Independent Audit Report",
+    "subtitle": "Structured mock audit checks modeled on the Virtual Government Officer verification concept.",
+    "disclaimer": "Mock Independent Auditor — Checks below evaluate local frontend state for completeness and conflicts. No actual government officer or AI auditor is running.",
+    "blockedAlert": "Critical Audit Blockers Active — One or more critical checks are Failed or Blocked. Readiness cannot be marked complete until resolved.",
+    "passedAlert": "No critical audit blockers detected in current local state (simulated).",
+    "columns": {
+      "checkId": "Check ID",
+      "description": "Audit Check",
+      "result": "Result",
+      "relatedEvidence": "Related Evidence",
+      "relatedRequirement": "Requirement",
+      "explanation": "Explanation"
+    },
+    "results": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "blocked": "Blocked",
+      "requires_review": "Requires Review"
+    },
+    "checks": {
+      "required_fields": {
+        "description": "Required Business & Regulatory DNA Fields",
+        "explanationPassed": "All tracked Regulatory DNA fields are populated.",
+        "explanationIssue": "One or more Regulatory DNA fields (e.g., Investment, Production Capacity, Rule References) remain explicitly Unknown."
+      },
+      "evidence_availability": {
+        "description": "Supporting Evidence Availability & Currency",
+        "explanationPassed": "All required supporting documents are present and current.",
+        "explanationIssue": "One or more supporting documents are marked Incomplete or Expired."
+      },
+      "business_consistency": {
+        "description": "Cross-Document Business Information Consistency",
+        "explanationPassed": "No contradictory business facts detected across DNA or documents.",
+        "explanationIssue": "Contradictory values exist (Shop 21 vs Shop 12; Turnover 42.5L vs 48.2L)."
+      },
+      "regulatory_prerequisites": {
+        "description": "Regulatory Dependency & Prerequisite Ordering",
+        "explanationPassed": "No prerequisite action plan tasks are currently blocked.",
+        "explanationIssue": "Downstream tasks (TSK-03, TSK-06) depend on resolving blocked prerequisite TSK-01."
+      },
+      "source_version_validity": {
+        "description": "Source Document & DNA Version Validity",
+        "explanationPassed": "All DNA source references are current.",
+        "explanationIssue": "Stale headcount and trade license records require updated source verification."
+      },
+      "unsupported_claims": {
+        "description": "Unsupported User-Reported Claims Check",
+        "explanationPassed": "All business facts are corroborated by linked evidence.",
+        "explanationIssue": "Several DNA entries remain User Reported without corroborated document references."
+      },
+      "unresolved_conflicts": {
+        "description": "Critical Unresolved Document Conflicts",
+        "explanationPassed": "All identified document conflicts have been resolved.",
+        "explanationIssue": "Open document conflicts block readiness sign-off until reviewed and resolved by user confirmation."
+      }
+    }
+  },
+  "readinessPack": {
+    "heading": "Readiness Pack",
+    "subtitle": "Structured compliance bundle prepared for future backend PDF generation. Not a completed government submission.",
+    "includeTwinToggle": "Include Digital Twin scenario comparison ({count} scenario(s))",
+    "previewButton": "Preview Readiness Pack",
+    "hidePreviewButton": "Hide preview",
+    "downloadJsonButton": "Download pack (JSON)",
+    "printPreviewButton": "Print / Save PDF preview",
+    "previewDisclaimer": "READINESS PACK PREVIEW (NOT SUBMITTED) — Structured export schema prepared for future FastAPI PDF generation.",
+    "sections": {
+      "s1": "1. Unified Action Plan",
+      "s2": "2. Mock Application Drafts",
+      "s3": "3. Evidence Index",
+      "s4": "4. Regulatory Rule Trace (Illustrative)",
+      "s5": "5. Independent Audit Report",
+      "s6": "6. Digital Twin Scenario Comparison (Optional)"
+    },
+    "noScenariosIncluded": "No Digital Twin scenarios included or saved for this profile."
+  }
+}

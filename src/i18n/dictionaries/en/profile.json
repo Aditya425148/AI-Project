@@ -1,0 +1,147 @@
+{
+  "pageTitle": "User Profile & Account Settings",
+  "pageSubtitle": "Manage your personal profile, associated businesses, account security placeholders, language, privacy consents, and notification preferences.",
+  "sectionJump": {
+    "personal": "Personal Profile",
+    "businesses": "Business Association",
+    "security": "Account & Security",
+    "preferences": "Language & Preferences",
+    "privacy": "Privacy & Consent",
+    "notifications": "Notifications"
+  },
+  "personal": {
+    "heading": "Personal Profile",
+    "avatarLabel": "Profile Picture",
+    "uploadPhoto": "Upload / change photo",
+    "removePhoto": "Remove photo",
+    "photoHint": "PNG, JPG, or JPEG up to 2 MB (stored locally in browser).",
+    "photoInvalidError": "Unsupported image format or file larger than 2 MB.",
+    "fullNameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "phoneLabel": "Phone Number",
+    "preferredLanguageLabel": "Preferred Language",
+    "accountCreatedLabel": "Account Creation Date",
+    "editButton": "Edit profile",
+    "saveButton": "Save changes",
+    "savedNotice": "Personal profile saved locally.",
+    "validationRequired": "Full name and email address are required."
+  },
+  "businesses": {
+    "heading": "Business Association",
+    "subtitle": "Businesses linked to your account. Business data is read directly from My Business without duplication.",
+    "empty": "No business profiles associated yet. Create one in My Business.",
+    "createInMyBusiness": "Set up in My Business",
+    "roleLabel": "User Role",
+    "defaultRole": "Operations Lead / Authorized Representative",
+    "permissionsLabel": "Access Permissions",
+    "defaultPermissions": "Edit Regulatory DNA, Manage Documents, Review Consents",
+    "activeTag": "Active",
+    "switchButton": "Switch active business",
+    "openButton": "Open in My Business"
+  },
+  "security": {
+    "heading": "Account & Security",
+    "placeholderBanner": "Frontend Placeholder Only — Authentication, password hashing, session revocation, and account deletion will be enabled once FastAPI identity services are connected.",
+    "passwordHeading": "Change Password",
+    "currentPasswordLabel": "Current Password",
+    "newPasswordLabel": "New Password",
+    "confirmPasswordLabel": "Confirm New Password",
+    "updatePasswordButton": "Update password",
+    "passwordMismatchError": "New password and confirmation do not match.",
+    "passwordLengthError": "Enter current password and a new password of at least 8 characters.",
+    "passwordSimulatedNotice": "Password change preview staged — real password updates require backend authentication.",
+    "settingsHeading": "Security Settings",
+    "twoFactorLabel": "Two-factor verification preference (placeholder)",
+    "twoFactorDescription": "Require secondary verification when signing in once backend authentication is enabled.",
+    "sessionTimeoutLabel": "Session Timeout Preference",
+    "timeout30": "30 minutes",
+    "timeout60": "60 minutes",
+    "timeout240": "4 hours",
+    "sessionsHeading": "Active Sessions",
+    "currentSessionTag": "Current session",
+    "revokeSessionButton": "Revoke session",
+    "sessionRevokeNotice": "Session revocation is a frontend placeholder and requires backend token invalidation.",
+    "devices": {
+      "currentBrowser": "Current Browser Session",
+      "officeDesktop": "Secondary Desktop Browser"
+    },
+    "loginActivityHeading": "Login Activity",
+    "loginColumns": {
+      "timestamp": "Timestamp",
+      "method": "Method",
+      "location": "Location",
+      "status": "Status"
+    },
+    "loginMethods": {
+      "passwordLocal": "Password (Placeholder)",
+      "ssoPreview": "Enterprise SSO (Preview)"
+    },
+    "loginStatuses": {
+      "success": "Recorded",
+      "blockedPlaceholder": "Blocked (Unconfigured)"
+    },
+    "accountActionsHeading": "Session & Account Actions",
+    "signOutButton": "Sign out",
+    "signOutNotice": "Sign-out action will clear backend auth sessions once authentication is connected.",
+    "deleteAccountButton": "Delete account",
+    "deleteConfirmPrompt": "Confirm account deletion request? Backend identity integration is required to permanently remove an account.",
+    "confirmDeleteButton": "Confirm deletion request",
+    "deleteStagedNotice": "Account deletion request staged as frontend placeholder — no real account service is connected."
+  },
+  "preferences": {
+    "heading": "Language & Preferences",
+    "activeLanguageLabel": "Active Interface Language",
+    "activeLanguageHelp": "Switching immediately updates the entire interface without reloading.",
+    "defaultLanguageLabel": "Default Startup Language",
+    "voiceHeading": "Voice & Accessibility",
+    "voiceInputLabel": "Enable voice input placeholder controls",
+    "voiceAutoDetectLabel": "Auto-detect Hindi/English speech input (future release)",
+    "highContrastLabel": "High-contrast border emphasis",
+    "reducedMotionLabel": "Minimize interface transitions",
+    "largeTextLabel": "Slightly larger base reading scale",
+    "savedNotice": "Preferences updated locally."
+  },
+  "privacy": {
+    "heading": "Privacy & Consent",
+    "personalDataTitle": "Personal Information Management",
+    "personalDataDesc": "Your personal profile and preference settings are stored locally in your browser under your control.",
+    "exportPersonalButton": "Export personal data (JSON)",
+    "historyTitle": "Consent History & Authorized Access",
+    "historyEmpty": "No consent grant or revocation events recorded for the active business.",
+    "consentActiveState": "Authorized until {date}",
+    "consentRevokedState": "Revoked on {date}",
+    "retentionTitle": "Data Retention Information",
+    "retentionDesc": "In this frontend preview, personal settings, business profiles, and uploaded files remain strictly in browser localStorage. Backend retention schedules and audit policies will apply once FastAPI storage is connected."
+  },
+  "notifications": {
+    "heading": "Notification Settings",
+    "subtitle": "Choose which system and regulatory events surface alerts in the Notification Centre.",
+    "channelsNote": "In-app Notification Centre delivery is active locally; email and SMS channels require backend notification services.",
+    "items": {
+      "agent_updates": {
+        "label": "Agent Updates",
+        "description": "Notifications when department agents initiate, complete, or pause mediation tasks."
+      },
+      "missing_documents": {
+        "label": "Missing Documents",
+        "description": "Alerts when required supporting evidence is missing or expired."
+      },
+      "regulatory_updates": {
+        "label": "Regulatory Requirement Updates",
+        "description": "Alerts for newly identified, conditional, or unresolved regulatory requirements."
+      },
+      "business_profile_changes": {
+        "label": "Business Profile Changes",
+        "description": "Alerts for pending Regulatory DNA confirmations and version commits."
+      },
+      "audit_reports": {
+        "label": "Audit Reports",
+        "description": "Notifications when independent mock audit checks or Readiness Packs update."
+      },
+      "system_notifications": {
+        "label": "Important System Notifications",
+        "description": "Alerts for conflicting business facts, failed executions, and platform notices."
+      }
+    }
+  }
+}
