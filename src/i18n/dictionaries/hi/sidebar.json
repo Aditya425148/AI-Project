@@ -1,0 +1,96 @@
+{
+  "title": "वार्तालाप",
+  "newConversation": "नया वार्तालाप",
+  "collapse": "समेकें",
+  "expand": "खोलें",
+  "openMenu": "इतिहास",
+  "closeMenu": "बंद करें",
+  "pinnedHeading": "पिन किए गए",
+  "recentHeading": "हाल के वार्तालाप",
+  "emptyRecent": "कोई हालिया वार्तालाप नहीं।",
+  "seeMore": "और देखें",
+  "todayLabel": "आज",
+  "pinMenuLabel": "वार्तालाप विकल्प",
+  "pinConversation": "वार्तालाप पिन करें",
+  "unpinConversation": "पिन हटाएं",
+  "pinnedTag": "पिन",
+  "swipeActions": {
+    "toggleLabel": "वार्तालाप क्रियाएं",
+    "archive": "संग्रहित",
+    "pin": "पिन",
+    "unpin": "पिन हटाएं",
+    "delete": "हटाएं",
+    "confirmPrompt": "यह वार्तालाप हटाएं?",
+    "confirmDelete": "हटाएं",
+    "cancel": "रद्द करें"
+  },
+  "departments": {
+    "gst": "जीएसटी",
+    "msme": "एमएसएमई",
+    "foodSafety": "खाद्य सुरक्षा",
+    "municipal": "नगर निगम",
+    "labour": "श्रम",
+    "environment": "पर्यावरण"
+  },
+  "historyModal": {
+    "title": "संपूर्ण चैट इतिहास",
+    "subtitle": "सभी दर्ज व्यवसाय-विभाग मध्यस्थता वार्तालाप।",
+    "searchPlaceholder": "वार्तालाप खोजें...",
+    "empty": "कोई मेल खाने वाला वार्तालाप नहीं मिला।",
+    "pinnedBadge": "पिन",
+    "countLabel": "{count} वार्तालाप"
+  },
+  "activeNotice": "चयनित वार्तालाप पूर्वावलोकन: \"{title}\"। पूर्ण थ्रेड इतिहास लोडिंग बैकएंड के साथ जोड़ी जाएगी।",
+  "conversations": {
+    "gstInputCredit": {
+      "title": "जीएसटी इनपुट टैक्स क्रेडिट मिलान Q3",
+      "department": "जीएसटी",
+      "time": "2 घंटे पहले"
+    },
+    "udyamRenewal": {
+      "title": "उद्यम एमएसएमई प्रमाणपत्र वर्गीकरण अद्यतन",
+      "department": "एमएसएमई",
+      "time": "कल"
+    },
+    "fssaiLabeling": {
+      "title": "एफएसएसएआई पैकेज्ड स्नैक लेबलिंग अनुपालन",
+      "department": "खाद्य सुरक्षा",
+      "time": "2 दिन पहले"
+    },
+    "tradeLicense": {
+      "title": "नगर निगम व्यापार लाइसेंस नवीनीकरण — पुणे वार्ड 4",
+      "department": "नगर निगम",
+      "time": "3 दिन पहले"
+    },
+    "epfChallan": {
+      "title": "मासिक ईपीएफ और ईएसआईसी चालान सत्यापन",
+      "department": "श्रम",
+      "time": "5 दिन पहले"
+    },
+    "pcbConsent": {
+      "title": "राज्य प्रदूषण नियंत्रण बोर्ड सहमति प्रश्न",
+      "department": "पर्यावरण",
+      "time": "1 सप्ताह पहले"
+    },
+    "eWayBill": {
+      "title": "अंतर-राज्य ई-वे बिल सीमा नियम",
+      "department": "जीएसटी",
+      "time": "1 सप्ताह पहले"
+    },
+    "msmeSamadhaan": {
+      "title": "एमएसएमई समाधान के अंतर्गत विलंबित भुगतान आवेदन",
+      "department": "एमएसएमई",
+      "time": "2 सप्ताह पहले"
+    },
+    "shopAct": {
+      "title": "दुकान और स्थापना पंजीकरण संशोधन",
+      "department": "श्रम",
+      "time": "3 सप्ताह पहले"
+    },
+    "waterDischarge": {
+      "title": "अपशिष्ट जल निकासी अनुपालन जांच सूची",
+      "department": "पर्यावरण",
+      "time": "1 माह पहले"
+    }
+  }
+}

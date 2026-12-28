@@ -1,0 +1,317 @@
+{
+  "sectionTitle": "Meet Your AI Department Assistants",
+  "sectionSubtitle": "Specialized department interfaces prepared for upcoming mediation workflows.",
+  "viewDetails": "View details",
+  "availability": {
+    "ready": "Available",
+    "preview": "Preview",
+    "standby": "Standby"
+  },
+  "detailModal": {
+    "departmentLabel": "Department Scope",
+    "statusLabel": "Availability Status",
+    "workflowsLabel": "Planned Capabilities",
+    "placeholderNote": "Frontend preview only. Live department mediation and API integrations will be enabled in subsequent steps."
+  },
+  "detailPage": {
+    "overviewHeading": "Agent Overview",
+    "departmentLabel": "Department",
+    "departmentCodeLabel": "Registry Code",
+    "jurisdictionLabel": "Jurisdiction",
+    "statusLabel": "Availability Status",
+    "purposeLabel": "Purpose and Responsibilities",
+    "jurisdictions": {
+      "national": "Central / National",
+      "state": "State Level",
+      "municipal": "Municipal / Local"
+    },
+    "capabilitiesHeading": "Capabilities",
+    "supportedTasksLabel": "Supported Tasks",
+    "regulatoryCategoriesLabel": "Regulatory Assistance Categories",
+    "acceptedDocumentsLabel": "Documents Supported",
+    "workspaceHeading": "Agent Workspace",
+    "workspaceNotice": "Frontend workspace only — live backend agent execution is not connected yet. Staged prompts are saved locally.",
+    "newSessionButton": "New agent session",
+    "activeThreadBanner": "Active conversation: \"{title}\"",
+    "promptPlaceholder": "Enter a compliance question, filing inquiry, or notice reference for this agent...",
+    "attachDocument": "Attach document",
+    "attachedFilesLabel": "Attached files",
+    "submitPrompt": "Stage prompt",
+    "stagedSubmissionsHeading": "Staged Requests",
+    "stagedBadge": "Saved locally",
+    "emptyWorkspace": "No requests staged in this session yet.",
+    "previousConversationsHeading": "Previous Conversations with This Agent",
+    "noPreviousConversations": "No previous conversations recorded for this agent.",
+    "openThread": "Open",
+    "activityHeading": "Activity",
+    "taskColumn": "Task",
+    "statusColumn": "Status",
+    "lastActivityColumn": "Last Activity",
+    "activityStatuses": {
+      "completed": "Completed",
+      "inReview": "In Review",
+      "drafted": "Drafted",
+      "scheduled": "Scheduled"
+    }
+  },
+  "items": {
+    "gst": {
+      "name": "GST Agent",
+      "shortDescription": "Assists with GST registration, return reconciliation, input tax credit queries, and e-invoicing rules.",
+      "department": "Goods and Services Tax Network & Indirect Tax",
+      "purposeAndResponsibilities": "Mediates indirect tax compliance workflows between businesses and GST authorities, structuring return reconciliations, ITC eligibility checks, and notice responses prior to portal submission.",
+      "workflows": [
+        "GSTR-1, GSTR-2B, and GSTR-3B discrepancy checks",
+        "HSN/SAC code and tax slab verification",
+        "E-Way Bill and e-invoicing threshold guidance"
+      ],
+      "supportedTasks": [
+        "New GSTIN registration and amendment preparation",
+        "GSTR-1 vs GSTR-2B / GSTR-3B mismatch reconciliation",
+        "Input Tax Credit (ITC) reversal and Rule 36(4) checks",
+        "E-Way Bill & e-invoicing applicability verification"
+      ],
+      "regulatoryCategories": [
+        "CGST / SGST / IGST Compliance",
+        "Input Tax Credit Reconciliation",
+        "E-Invoicing & E-Way Bill Rules",
+        "Demand & Show-Cause Notice Structuring"
+      ],
+      "acceptedDocuments": [
+        "GSTR-2B / GSTR-3B PDF & JSON summaries",
+        "Tax invoices and credit/debit notes",
+        "E-Way Bill transport slips",
+        "GST department notices (DRC-01 / ASMT-10)"
+      ],
+      "activities": {
+        "task1": {
+          "title": "Q3 GSTR-2B purchase register reconciliation",
+          "lastActivity": "2 hours ago"
+        },
+        "task2": {
+          "title": "HSN classification check for packaged goods",
+          "lastActivity": "Yesterday"
+        },
+        "task3": {
+          "title": "Inter-state E-Way Bill threshold summary",
+          "lastActivity": "6 days ago"
+        }
+      }
+    },
+    "msme": {
+      "name": "MSME Agent",
+      "shortDescription": "Supports Udyam registration, micro and small enterprise classification, credit schemes, and delayed payment filings.",
+      "department": "Ministry of Micro, Small and Medium Enterprises",
+      "purposeAndResponsibilities": "Guides enterprises through Udyam classification rules, statutory MSME benefits, delayed payment dispute preparation under MSMED Act, and central/state scheme documentation.",
+      "workflows": [
+        "Udyam registration and investment/turnover tier updates",
+        "MSME Samadhaan delayed payment documentation",
+        "Central and state MSME subsidy eligibility checks"
+      ],
+      "supportedTasks": [
+        "Udyam registration and NIC code selection",
+        "Micro, Small, and Medium tier reclassification checks",
+        "MSME Samadhaan delayed payment case dossier drafting",
+        "Public procurement and TReDS onboarding checklists"
+      ],
+      "regulatoryCategories": [
+        "Udyam Registration & Amendments",
+        "MSMED Act Delayed Payment Protection",
+        "Credit Guarantee & Subsidy Schemes",
+        "GeM & Public Procurement Preferences"
+      ],
+      "acceptedDocuments": [
+        "Udyam Registration Certificate",
+        "Audited balance sheet & ITR turnover extracts",
+        "Unpaid buyer invoices and purchase orders",
+        "Partnership deed or Certificate of Incorporation"
+      ],
+      "activities": {
+        "task1": {
+          "title": "Udyam NIC code update verification",
+          "lastActivity": "Yesterday"
+        },
+        "task2": {
+          "title": "MSME Samadhaan delayed payment invoice packet",
+          "lastActivity": "4 days ago"
+        },
+        "task3": {
+          "title": "State capital subsidy eligibility checklist",
+          "lastActivity": "2 weeks ago"
+        }
+      }
+    },
+    "foodSafety": {
+      "name": "Food Safety Agent",
+      "shortDescription": "Guides FSSAI licensing, renewal cycles, packaging and labelling standards, and food hygiene compliance.",
+      "department": "Food Safety and Standards Authority of India (FSSAI)",
+      "purposeAndResponsibilities": "Helps food business operators determine FSSAI license tiers, validate packaging and allergen declarations, and prepare documentation for inspections and annual returns.",
+      "workflows": [
+        "Basic, State, and Central FSSAI license determination",
+        "Packaged food nutritional labelling checklist",
+        "Annual return and inspection readiness tracking"
+      ],
+      "supportedTasks": [
+        "Basic, State, and Central FSSAI license eligibility checks",
+        "Packaging, nutritional panel, and FSSAI logo compliance review",
+        "Form D-1 / D-2 annual return preparation",
+        "Food hygiene audit and recall readiness checklists"
+      ],
+      "regulatoryCategories": [
+        "FSSAI Registration & State/Central Licensing",
+        "Packaging & Labelling Regulations",
+        "Food Hygiene & Sanitary Standards",
+        "Product Recall & Testing Compliance"
+      ],
+      "acceptedDocuments": [
+        "Existing FSSAI Registration/License copy",
+        "Product artwork & ingredient declaration sheets",
+        "NABL lab water and product test reports",
+        "Premises layout plan and FSMS declaration"
+      ],
+      "activities": {
+        "task1": {
+          "title": "Packaged snack nutritional label audit",
+          "lastActivity": "Today"
+        },
+        "task2": {
+          "title": "State FSSAI license renewal document checklist",
+          "lastActivity": "3 days ago"
+        },
+        "task3": {
+          "title": "Annual Form D-1 filing schedule review",
+          "lastActivity": "1 week ago"
+        }
+      }
+    },
+    "municipal": {
+      "name": "Municipal Agent",
+      "shortDescription": "Helps navigate local trade licenses, property assessments, signage approvals, and municipal fire NOCs.",
+      "department": "Urban Local Bodies & Municipal Corporations",
+      "purposeAndResponsibilities": "Coordinates local civic compliance across municipal wards, assisting businesses with trade license applications, commercial signage permissions, health licenses, and fire safety NOCs.",
+      "workflows": [
+        "Trade license application and annual renewal tracking",
+        "Commercial establishment signage and zoning rules",
+        "Municipal health and fire safety NOC checklists"
+      ],
+      "supportedTasks": [
+        "Municipal trade license application and ward renewal",
+        "Hoarding, fascia, and commercial signage permit review",
+        "Municipal fire safety and health NOC checklists",
+        "Commercial property tax assessment reconciliation"
+      ],
+      "regulatoryCategories": [
+        "Trade & Eating House Licensing",
+        "Zoning & Commercial Signage Bylaws",
+        "Fire Safety & Civic Health NOCs",
+        "Municipal Property & Waste Cess"
+      ],
+      "acceptedDocuments": [
+        "Commercial lease agreement or ownership deed",
+        "Previous municipal trade license receipt",
+        "Premises floor plan & fire extinguisher certificates",
+        "Ward property tax receipt"
+      ],
+      "activities": {
+        "task1": {
+          "title": "Ward 4 trade license renewal checklist",
+          "lastActivity": "Yesterday"
+        },
+        "task2": {
+          "title": "Storefront signage dimension compliance check",
+          "lastActivity": "5 days ago"
+        },
+        "task3": {
+          "title": "Annual fire NOC inspection document prep",
+          "lastActivity": "2 weeks ago"
+        }
+      }
+    },
+    "labour": {
+      "name": "Labour Agent",
+      "shortDescription": "Covers Shops and Establishments registration, EPF/ESIC filings, wage registers, and workplace compliance.",
+      "department": "Labour Commissionerate, EPFO & ESIC",
+      "purposeAndResponsibilities": "Supports employers with state Shops and Establishments registrations, statutory social security contributions (EPF/ESIC), contract labour compliance, and inspection register preparedness.",
+      "workflows": [
+        "Shops and Establishments Act registration and amendments",
+        "EPF and ESIC applicability and monthly filing guidance",
+        "Statutory muster roll and contractor compliance checklists"
+      ],
+      "supportedTasks": [
+        "Shops and Establishments registration and headcount updates",
+        "Monthly EPF ECR and ESIC challan reconciliation",
+        "Statutory wage, attendance, and overtime register checks",
+        "CLRA principal employer & contractor compliance checklists"
+      ],
+      "regulatoryCategories": [
+        "Shops & Establishments Act",
+        "EPFO & ESIC Social Security Filings",
+        "Minimum Wages & Payment of Bonus",
+        "Contract Labour & Workplace Safety"
+      ],
+      "acceptedDocuments": [
+        "Shops and Establishments registration certificate",
+        "Monthly EPF/ESIC challans and ECR summaries",
+        "Employee headcount and wage register extracts",
+        "Labour contractor license copies"
+      ],
+      "activities": {
+        "task1": {
+          "title": "Monthly EPF and ESIC challan verification",
+          "lastActivity": "3 days ago"
+        },
+        "task2": {
+          "title": "Shops Act headcount amendment draft",
+          "lastActivity": "1 week ago"
+        },
+        "task3": {
+          "title": "Annual statutory register audit schedule",
+          "lastActivity": "3 weeks ago"
+        }
+      }
+    },
+    "environment": {
+      "name": "Environment Agent",
+      "shortDescription": "Assists with Pollution Control Board consents (CTE/CTO), waste management norms, and environmental clearances.",
+      "department": "Central & State Pollution Control Boards",
+      "purposeAndResponsibilities": "Helps industrial and commercial units identify pollution category classifications, prepare Consent to Establish (CTE) and Consent to Operate (CTO) dossiers, and track EPR and waste returns.",
+      "workflows": [
+        "White, Green, Orange, and Red category classification",
+        "Consent to Establish (CTE) and Operate (CTO) documentation",
+        "E-waste, plastic, and hazardous waste reporting rules"
+      ],
+      "supportedTasks": [
+        "CPCB/SPCB industry category (White/Green/Orange/Red) check",
+        "Consent to Establish (CTE) and Operate (CTO) dossier review",
+        "EPR plastic & e-waste annual return guidance",
+        "Effluent and stack emission monitoring checklists"
+      ],
+      "regulatoryCategories": [
+        "Air & Water Act Consents (CTE / CTO)",
+        "Extended Producer Responsibility (EPR)",
+        "Hazardous & Biomedical Waste Rules",
+        "Environmental Monitoring & Annual Returns"
+      ],
+      "acceptedDocuments": [
+        "Existing SPCB Consent to Operate (CTO) order",
+        "Manufacturing process flow & water balance sheet",
+        "ETP/STP test reports and stack monitoring logs",
+        "Form-IV / EPR annual return filings"
+      ],
+      "activities": {
+        "task1": {
+          "title": "SPCB Green category consent renewal draft",
+          "lastActivity": "5 days ago"
+        },
+        "task2": {
+          "title": "Effluent discharge monitoring checklist review",
+          "lastActivity": "2 weeks ago"
+        },
+        "task3": {
+          "title": "EPR plastic packaging registration summary",
+          "lastActivity": "1 month ago"
+        }
+      }
+    }
+  }
+}

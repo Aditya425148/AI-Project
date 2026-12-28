@@ -1,0 +1,96 @@
+{
+  "title": "Conversations",
+  "newConversation": "New conversation",
+  "collapse": "Collapse",
+  "expand": "Expand",
+  "openMenu": "History",
+  "closeMenu": "Close",
+  "pinnedHeading": "Pinned",
+  "recentHeading": "Recent",
+  "emptyRecent": "No recent conversations.",
+  "seeMore": "See More",
+  "todayLabel": "Today",
+  "pinMenuLabel": "Conversation options",
+  "pinConversation": "Pin conversation",
+  "unpinConversation": "Unpin conversation",
+  "pinnedTag": "Pinned",
+  "swipeActions": {
+    "toggleLabel": "Row actions",
+    "archive": "Archive",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "delete": "Delete",
+    "confirmPrompt": "Delete this conversation?",
+    "confirmDelete": "Delete",
+    "cancel": "Cancel"
+  },
+  "departments": {
+    "gst": "GST",
+    "msme": "MSME",
+    "foodSafety": "Food Safety",
+    "municipal": "Municipal",
+    "labour": "Labour",
+    "environment": "Environment"
+  },
+  "historyModal": {
+    "title": "Complete Chat History",
+    "subtitle": "All recorded business-department mediation threads.",
+    "searchPlaceholder": "Filter conversations...",
+    "empty": "No matching conversations found.",
+    "pinnedBadge": "Pinned",
+    "countLabel": "{count} conversations"
+  },
+  "activeNotice": "Selected conversation preview: \"{title}\". Full thread history loading will be connected with the backend.",
+  "conversations": {
+    "gstInputCredit": {
+      "title": "GST Input Tax Credit reconciliation Q3",
+      "department": "GST",
+      "time": "2h ago"
+    },
+    "udyamRenewal": {
+      "title": "Udyam MSME certificate classification update",
+      "department": "MSME",
+      "time": "Yesterday"
+    },
+    "fssaiLabeling": {
+      "title": "FSSAI packaged snack labelling compliance",
+      "department": "Food Safety",
+      "time": "2d ago"
+    },
+    "tradeLicense": {
+      "title": "Municipal trade license renewal — Pune Ward 4",
+      "department": "Municipal",
+      "time": "3d ago"
+    },
+    "epfChallan": {
+      "title": "Monthly EPF and ESIC challan verification",
+      "department": "Labour",
+      "time": "5d ago"
+    },
+    "pcbConsent": {
+      "title": "State Pollution Control Board consent query",
+      "department": "Environment",
+      "time": "1w ago"
+    },
+    "eWayBill": {
+      "title": "Inter-state E-Way Bill threshold rules",
+      "department": "GST",
+      "time": "1w ago"
+    },
+    "msmeSamadhaan": {
+      "title": "Delayed payment filing under MSME Samadhaan",
+      "department": "MSME",
+      "time": "2w ago"
+    },
+    "shopAct": {
+      "title": "Shops and Establishments registration amendment",
+      "department": "Labour",
+      "time": "3w ago"
+    },
+    "waterDischarge": {
+      "title": "Effluent discharge compliance checklist",
+      "department": "Environment",
+      "time": "1m ago"
+    }
+  }
+}

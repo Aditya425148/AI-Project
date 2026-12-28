@@ -1,0 +1,232 @@
+{
+  "pageTitle": "My Business",
+  "pageSubtitle": "Manage your structured Business Profile, Regulatory DNA records, version snapshots, and sharing consents.",
+  "profileBar": {
+    "activeProfileLabel": "Business profile",
+    "createProfileButton": "New business profile",
+    "deleteProfileButton": "Delete profile",
+    "confirmDeleteProfile": "Delete \"{name}\" from local profiles?",
+    "confirmDeleteButton": "Confirm delete",
+    "profileCount": "{count} profiles"
+  },
+  "sectionJump": {
+    "overview": "Overview",
+    "regulatoryDna": "Regulatory DNA",
+    "versionHistory": "Version History",
+    "consent": "Consent & Sharing"
+  },
+  "overview": {
+    "heading": "Business Overview",
+    "businessName": "Business Name",
+    "industryType": "Business Type / Industry",
+    "legalStructure": "Legal Structure",
+    "registrationInfo": "Business Registration Information",
+    "location": "Business Location",
+    "operatingStatus": "Operating Status",
+    "completionStatus": "Profile Completion",
+    "completionDetail": "{populated} of {total} genes recorded ({percentage}%)",
+    "dnaVersion": "Current Regulatory DNA Version",
+    "unknownValue": "Unknown"
+  },
+  "operatingStatuses": {
+    "active": "Active",
+    "pre_operational": "Pre-operational",
+    "seasonal": "Seasonal",
+    "under_review": "Under Review"
+  },
+  "dna": {
+    "heading": "Regulatory DNA",
+    "subtitle": "Structured, versioned business facts organized across five compliance domains. Missing facts remain explicitly unknown.",
+    "categories": {
+      "identity": "Identity",
+      "financial": "Financial",
+      "operational": "Operational",
+      "regulatory": "Regulatory",
+      "evidence": "Evidence"
+    },
+    "geneStatuses": {
+      "user_reported": "User Reported",
+      "corroborated": "Corroborated",
+      "incomplete": "Incomplete",
+      "conflicting": "Conflicting",
+      "stale": "Stale"
+    },
+    "geneFields": {
+      "businessName": "Business Name",
+      "ownershipDetails": "Ownership Details",
+      "legalStructure": "Legal Structure",
+      "registrationInfo": "Registration Information",
+      "annualTurnover": "Annual Turnover",
+      "investment": "Capital Investment",
+      "reportingPeriod": "Financial Reporting Period",
+      "businessActivities": "Business Activities",
+      "locationPremises": "Location and Premises",
+      "productionCapacity": "Production Capacity",
+      "employeeCount": "Number of Employees",
+      "existingRegistrations": "Existing Registrations",
+      "applicablePathways": "Applicable Regulatory Pathways",
+      "requirementStatus": "Requirement Status",
+      "ruleReferences": "Relevant Rule References",
+      "uploadedDocuments": "Uploaded Documents",
+      "documentReferences": "Document References",
+      "verificationSummary": "Verification Status",
+      "conflictOutdatedNotes": "Conflicting or Outdated Information"
+    },
+    "geneLabels": {
+      "geneId": "Gene ID",
+      "value": "Value",
+      "unit": "Unit",
+      "source": "Source Reference",
+      "status": "Verification Status",
+      "lastUpdated": "Last Updated",
+      "version": "Gene Version",
+      "unknown": "Unknown (Not provided)",
+      "noneSource": "No source recorded",
+      "stagedBadge": "Staged change",
+      "edit": "Edit",
+      "addMissing": "Add information",
+      "revertStaged": "Discard staged edit"
+    },
+    "editor": {
+      "title": "Edit Gene Record",
+      "valueLabel": "Value",
+      "valuePlaceholder": "Leave blank to mark as unknown...",
+      "unitLabel": "Unit (optional)",
+      "unitPlaceholder": "e.g., INR Lakhs, Employees",
+      "sourceLabel": "Source Reference",
+      "sourcePlaceholder": "e.g., GST Certificate, Audited Balance Sheet",
+      "statusLabel": "Verification Status",
+      "stageChange": "Stage change"
+    },
+    "extracted": {
+      "heading": "Extracted Information Review",
+      "subtitle": "Structured facts extracted from uploaded records awaiting your verification before entering Regulatory DNA.",
+      "proposedValue": "Proposed value",
+      "currentValue": "Current value",
+      "source": "Source",
+      "stageReview": "Review & stage",
+      "dismiss": "Dismiss"
+    },
+    "stagingBar": {
+      "pendingCount": "{count} staged change(s) ready for confirmation",
+      "reviewAndConfirm": "Review & confirm changes",
+      "discardAll": "Discard all"
+    },
+    "confirmModal": {
+      "title": "Confirm Regulatory DNA Changes",
+      "subtitle": "Review every modified fact below before creating an immutable snapshot (v{nextVersion}).",
+      "fieldColumn": "Gene / Field",
+      "previousColumn": "Previous",
+      "newColumn": "New",
+      "statusColumn": "Status Change",
+      "summaryLabel": "Change summary note (optional)",
+      "summaryPlaceholder": "Briefly describe why these records were updated...",
+      "confirmButton": "Confirm & save version",
+      "cancelButton": "Back to edit"
+    }
+  },
+  "versions": {
+    "heading": "Version History",
+    "subtitle": "Immutable local snapshots of your Regulatory DNA. Inspect what changed in any saved revision.",
+    "versionLabel": "Version v{version}",
+    "currentTag": "Current",
+    "changedCount": "{count} field(s) updated",
+    "inspectButton": "Inspect snapshot",
+    "hideButton": "Hide snapshot",
+    "diffHeading": "Changes recorded in this version",
+    "noDiff": "No gene changes recorded in this snapshot.",
+    "snapshotGenesHeading": "Full snapshot state at v{version}",
+    "summaries": {
+      "v1SeedSummary": "Initial Regulatory DNA profile seeded from onboarding and certificate records.",
+      "v2SeedSummary": "Corroborated GSTIN and Udyam registration data; flagged turnover discrepancy for review.",
+      "initialCreationSummary": "Initial business profile created through progressive setup.",
+      "manualUpdateSummary": "Confirmed Regulatory DNA updates."
+    }
+  },
+  "consent": {
+    "heading": "Consent & Information Sharing",
+    "subtitle": "Inspect what Regulatory DNA categories are authorized for sharing, why they are shared, and revoke access.",
+    "frontendNotice": "Frontend representation only — external department access enforcement and cryptographic consent tokens will be connected with the FastAPI backend.",
+    "columns": {
+      "information": "Information Shared",
+      "purpose": "Purpose of Sharing",
+      "authorized": "Authorized Access",
+      "status": "Consent Status",
+      "expiry": "Expiry",
+      "action": "Action"
+    },
+    "statuses": {
+      "active": "Active",
+      "expiring_soon": "Expiring Soon",
+      "revoked": "Revoked",
+      "expired": "Expired"
+    },
+    "revokeButton": "Revoke consent",
+    "confirmRevokePrompt": "Revoke sharing access for this scope?",
+    "confirmRevokeButton": "Confirm revoke",
+    "revokedOn": "Revoked on {date}",
+    "empty": "No sharing consent grants recorded for this profile.",
+    "scopes": {
+      "gstIdentityFinancial": "Identity & Financial Genes (GSTIN, Legal Structure, Annual Turnover)",
+      "fssaiOperationalEvidence": "Operational & Evidence Genes (Premises, Activities, FSSAI Certificate)",
+      "msmeRegistrationFinancial": "Identity & Financial Genes (Udyam ID, Reporting Period)"
+    },
+    "purposes": {
+      "gstMediationPurpose": "Prepare GST return reconciliation and notice response context",
+      "fssaiRenewalPurpose": "Pre-fill state food safety license renewal checklist",
+      "msmeFilingPurpose": "Verify micro/small enterprise classification for delayed payment mediation"
+    },
+    "authorizedTargets": {
+      "gstAgentWorkspace": "GST Agent Mediation Workspace",
+      "foodSafetyAgentWorkspace": "Food Safety Agent Mediation Workspace",
+      "msmeAgentWorkspace": "MSME Agent Mediation Workspace"
+    }
+  },
+  "onboarding": {
+    "emptyHeading": "Set Up Your Business Profile",
+    "emptySubtitle": "Create your Regulatory DNA step by step. Leave any unknown fields blank — missing information will remain explicitly marked as unknown.",
+    "createHeading": "Create New Business Profile",
+    "stepIndicator": "Step {step} of {total}",
+    "cancelCreate": "Cancel setup",
+    "nextStep": "Continue",
+    "previousStep": "Previous",
+    "createButton": "Confirm & create profile (v1)",
+    "steps": {
+      "identity": {
+        "title": "Step 1: Business Identity",
+        "description": "Provide basic legal identity and industry classification."
+      },
+      "operations": {
+        "title": "Step 2: Operations & Location",
+        "description": "Describe operating status, location, and scale."
+      },
+      "financial": {
+        "title": "Step 3: Financial & Registrations",
+        "description": "Optionally enter financial figures and existing registrations."
+      },
+      "review": {
+        "title": "Step 4: Review & Confirm",
+        "description": "Verify your initial Regulatory DNA snapshot before saving."
+      }
+    },
+    "fields": {
+      "industryCategory": "Business Type / Industry",
+      "operatingStatus": "Business Operating Status"
+    },
+    "placeholders": {
+      "businessName": "e.g., Sahyadri Naturals Pvt. Ltd.",
+      "ownershipDetails": "e.g., Partner / Director names and shareholding",
+      "legalStructure": "e.g., Proprietorship, Partnership, LLP, Private Limited",
+      "registrationInfo": "e.g., GSTIN, CIN, Udyam Registration Number",
+      "businessActivities": "e.g., Food manufacturing, wholesale distribution",
+      "locationPremises": "e.g., Plot number, industrial area, city, state, PIN",
+      "employeeCount": "e.g., 18",
+      "productionCapacity": "e.g., 12000",
+      "annualTurnover": "e.g., 42.5",
+      "investment": "e.g., 15.0",
+      "reportingPeriod": "e.g., FY 2024-25",
+      "existingRegistrations": "e.g., GST, Udyam MSME, FSSAI"
+    },
+    "reviewNote": "Fields left blank will be stored as Unknown (Incomplete) and can be updated with verification sources later."
+  }
+}

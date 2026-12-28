@@ -1,0 +1,38 @@
+{
+  "welcomeHeading": "Your Business. Every Department. One Conversation.",
+  "titleSteps": {
+    "business": "Your Business.",
+    "department": "Every Department.",
+    "conversation": "One Conversation."
+  },
+  "supportingText": "How can we help your business?",
+  "voice": {
+    "idleLabel": "Tap to speak",
+    "idleHint": "Ask your question by voice, or type below",
+    "listeningLabel": "Listening... Speak now",
+    "speakingLabel": "Hearing your voice...",
+    "processingLabel": "Processing your recording...",
+    "completedLabel": "Voice captured",
+    "stopLabel": "Stop recording",
+    "unsupportedError": "Voice typing is not supported in this browser. Please type your question below.",
+    "permissionError": "Microphone access was blocked. Please allow microphone access or type your question below.",
+    "genericError": "Could not capture voice clearly. Please try again or type your question below."
+  },
+  "prompt": {
+    "label": "Ask a question for your business",
+    "placeholder": "Ask SAMVAY AI",
+    "attachDocument": "Attach file",
+    "thinkMode": "Think",
+    "submit": "Send",
+    "attachedHeading": "Attached files",
+    "draftCaptured": {
+      "title": "Your question is ready",
+      "subtitle": "AI helpers are not connected yet. Here is what you entered:",
+      "promptLabel": "Question",
+      "categoryLabel": "Business type",
+      "descriptionLabel": "About your business",
+      "filesLabel": "Attached files",
+      "noneSelected": "Not selected"
+    }
+  }
+}

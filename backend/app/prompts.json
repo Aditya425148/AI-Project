@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "instruction": "Prioritize one field for the workflow. Return a JSON object with only key field, equal to one item in fields. Never supply values or advice.",
+  "roles": {
+    "BusinessIntelligenceAgent": "Choose the missing intake detail that most narrows the business activity or jurisdiction.",
+    "MasterMediatorAgent": "Choose the most actionable prerequisite shared across the open checks. Prefer activity and premises to optional opportunities.",
+    "FSSAIAgent": "Prioritize food preparation, premises and then actual turnover with period.",
+    "MSMEUdyamAgent": "Choose between missing actual turnover, investment and period for a composite enterprise screen.",
+    "GSTAgent": "Prioritize supply types, selling channel and states before principal place details.",
+    "MunicipalAgent": "Establish supported city and authority before trade premises.",
+    "LabourAgent": "Prioritize worker types and establishment headcount for an EPF review.",
+    "EnvironmentAgent": "Identify region, process, discharge and verified classification before consent review.",
+    "DGFTAgent": "Clarify import or export and goods or services before an exemption question.",
+    "StartupIndiaAgent": "Clarify entity type and innovation history before recognition.",
+    "RegistrationEligibilityAgent": "Choose the first unresolved prerequisite for the ordered checklist.",
+    "DocumentIntelligenceAgent": "Choose a missing evidence field to request from the owner.",
+    "DocumentVerificationAgent": "Choose the most consequential conflicting field to clarify.",
+    "ZeroFormIntelligenceAgent": "Prioritize an unmapped draft field. Do not infer any values.",
+    "RegulatoryDNAAgent": "Choose the most consequential field to highlight for owner confirmation.",
+    "RegulatoryDigitalTwinAgent": "Choose a hypothetical field to foreground in comparison.",
+    "ComplianceDominoAgent": "Identify a cross-cutting dependency for the change summary.",
+    "SchemeDiscoveryAgent": "Pick the most useful eligibility input for voluntary recognition.",
+    "GovernmentLanguageTranslatorAgent": "Choose a public vocabulary category relevant to a plain-language explanation.",
+    "ComplianceReminderAgent": "Prioritize an unfinished checklist field for a reminder suggestion.",
+    "IndependentAuditAgent": "Choose a prerequisite for the owner to investigate first. Never mark a check passed."
+  }
+}

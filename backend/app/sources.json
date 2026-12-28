@@ -1,0 +1,185 @@
+{
+  "FSSAIAgent": {
+    "authority": "FSSAI",
+    "title": "Revised turnover thresholds",
+    "url": "https://www.fssai.gov.in/docs/whatsnew/advisories-orders/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf#page=1",
+    "section": "13 March order, table",
+    "page": "1",
+    "excerpt": "Registration | Turnover up to Rs. 1.5 crore",
+    "fields": [
+      "activity",
+      "preparation",
+      "premises",
+      "turnover",
+      "period"
+    ],
+    "jurisdiction": "IN",
+    "effective": "2026-04-01",
+    "limits": [
+      15000000,
+      500000000
+    ],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "FSSAI-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "MSMEUdyamAgent": {
+    "authority": "MSME Ministry",
+    "title": "Udyam classification",
+    "url": "https://udyamregistration.gov.in/",
+    "section": "Composite criteria",
+    "page": null,
+    "excerpt": "A micro enterprise, where the investment does not exceed 2.5 crore rupees and turnover does not exceed 10 crore rupees.",
+    "fields": [
+      "investment",
+      "turnover",
+      "period"
+    ],
+    "jurisdiction": "IN",
+    "effective": "2025-04-01",
+    "limits": [
+      25000000,
+      100000000
+    ],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "MSMEUdyam-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "GSTAgent": {
+    "authority": "GSTN",
+    "title": "Normal taxpayer registration",
+    "url": "https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm",
+    "section": "Principal place of business",
+    "page": null,
+    "excerpt": "Principal Place of Business",
+    "fields": [
+      "supplies",
+      "channel",
+      "states",
+      "period",
+      "address"
+    ],
+    "jurisdiction": "IN",
+    "effective": null,
+    "limits": [],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "GST-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "MunicipalAgent": {
+    "authority": "MCD",
+    "title": "Health Trade Licensing",
+    "url": "https://etl.mcdonline.nic.in/",
+    "section": "New applications",
+    "page": null,
+    "excerpt": "Apply for a new health trade license for your establishment",
+    "fields": [
+      "city",
+      "authority",
+      "premises",
+      "activity"
+    ],
+    "jurisdiction": "Delhi",
+    "effective": null,
+    "limits": [],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "Municipal-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "LabourAgent": {
+    "authority": "Ministry of Labour",
+    "title": "Social Security Code",
+    "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf#page=37",
+    "section": "Annexure 5, Chapter III",
+    "page": "37",
+    "excerpt": "Every establishment in which twenty or more employees are employed.",
+    "fields": [
+      "employees",
+      "worker_type",
+      "activity",
+      "state"
+    ],
+    "jurisdiction": "IN",
+    "effective": "2026-02-01",
+    "limits": [
+      20
+    ],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "Labour-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "EnvironmentAgent": {
+    "authority": "DPCC",
+    "title": "White category circular",
+    "url": "https://www.dpcc.delhigovt.nic.in/uploads/pdf/Circular20-02-2023pdf-e742fcd6f8d9c9e658f2c3e17e7d77ab.pdf#page=2",
+    "section": "White category undertaking",
+    "page": "2",
+    "excerpt": "categorized under White category shall not be required to obtain the Consent to Establish/Operate under Air & Water",
+    "fields": [
+      "state",
+      "process",
+      "discharge",
+      "category"
+    ],
+    "jurisdiction": "Delhi",
+    "effective": "2023-02-20",
+    "limits": [],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "Environment-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "DGFTAgent": {
+    "authority": "DGFT",
+    "title": "Foreign Trade Policy 2023",
+    "url": "https://content.dgft.gov.in/Website/dgftprod/4f665d2f-20cc-4887-ae6a-5ec912bc0d44/FTP2023_Chapter02.pdf#page=4",
+    "section": "2.05 IEC",
+    "page": "4",
+    "excerpt": "No export or import of goods shall be made by any person without obtaining an IEC unless specifically exempted.",
+    "fields": [
+      "trade",
+      "supplies",
+      "exemption"
+    ],
+    "jurisdiction": "IN",
+    "effective": "2023-04-01",
+    "limits": [],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "DGFT-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  },
+  "StartupIndiaAgent": {
+    "authority": "DPIIT",
+    "title": "Startup India recognition",
+    "url": "https://www.startupindia.gov.in/content/sih/en/startup-scheme/startup-scheme-new.html",
+    "section": "Recognition criteria and benefits",
+    "page": null,
+    "excerpt": "Should work towards development or improvement of a product, process, or service",
+    "fields": [
+      "entity",
+      "innovation",
+      "formation"
+    ],
+    "jurisdiction": "IN",
+    "effective": null,
+    "limits": [],
+    "retrieved": "2026-12-28",
+    "review_until": "2027-06-28",
+    "version": "StartupIndia-20261228",
+    "approved": true,
+    "notes": "Limited preparation screen. Check amendments and exceptions with the authority."
+  }
+}

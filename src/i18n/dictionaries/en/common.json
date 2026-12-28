@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "SAMVAY AI",
+    "tagline": "Business-Government Mediation"
+  },
+  "actions": {
+    "close": "Close",
+    "clear": "Clear",
+    "remove": "Remove",
+    "dismiss": "Dismiss",
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "backToHome": "Back to Home"
+  },
+  "status": {
+    "frontendPreview": "Frontend workspace preview — backend services and live agent routing will be connected in a later phase."
+  },
+  "units": {
+    "inrLakhs": "INR Lakhs",
+    "employees": "Employees",
+    "unitsPerMonth": "Units / month",
+    "documents": "Documents"
+  }
+}
