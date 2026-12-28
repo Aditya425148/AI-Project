@@ -1,0 +1,38 @@
+{
+  "welcomeHeading": "आपका व्यापार। हर विभाग। एक बातचीत।",
+  "titleSteps": {
+    "business": "आपका व्यापार।",
+    "department": "हर विभाग।",
+    "conversation": "एक बातचीत।"
+  },
+  "supportingText": "हम आपके व्यापार में क्या मदद कर सकते हैं?",
+  "voice": {
+    "idleLabel": "बोलने के लिए दबाएं",
+    "idleHint": "बोलकर अपना सवाल पूछें, या नीचे लिखें",
+    "listeningLabel": "सुन रहे हैं... अब बोलें",
+    "speakingLabel": "आपकी आवाज़ आ रही है...",
+    "processingLabel": "आपकी रिकॉर्डिंग प्रोसेस हो रही है...",
+    "completedLabel": "आवाज़ कैप्चर हो गई",
+    "stopLabel": "रिकॉर्डिंग रोकें",
+    "unsupportedError": "इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। कृपया नीचे अपना सवाल लिखें।",
+    "permissionError": "माइक्रोफ़ोन की अनुमति नहीं मिली। कृपया अनुमति दें या नीचे अपना सवाल लिखें।",
+    "genericError": "आवाज़ साफ सुनाई नहीं दी। कृपया फिर से कोशिश करें या नीचे लिखें।"
+  },
+  "prompt": {
+    "label": "अपने व्यापार के लिए सवाल पूछें",
+    "placeholder": "SAMVAY AI से पूछें",
+    "attachDocument": "फ़ाइल जोड़ें",
+    "thinkMode": "सोचें",
+    "submit": "भेजें",
+    "attachedHeading": "जोड़ी गई फ़ाइलें",
+    "draftCaptured": {
+      "title": "आपका सवाल तैयार है",
+      "subtitle": "AI सहायक अभी जुड़े नहीं हैं। आपने यह जानकारी लिखी है:",
+      "promptLabel": "सवाल",
+      "categoryLabel": "व्यापार का प्रकार",
+      "descriptionLabel": "व्यापार के बारे में",
+      "filesLabel": "जोड़ी गई फ़ाइलें",
+      "noneSelected": "चुना नहीं गया"
+    }
+  }
+}

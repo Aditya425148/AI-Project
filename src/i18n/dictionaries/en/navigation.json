@@ -1,0 +1,46 @@
+{
+  "items": {
+    "home": "Home",
+    "myBusiness": "My Business",
+    "agents": "Agents",
+    "digitalTwin": "Digital Twin",
+    "documents": "Documents",
+    "compliance": "Compliance",
+    "activity": "Activity"
+  },
+  "purposes": {
+    "home": "Start a new government-help conversation",
+    "myBusiness": "Manage your business profile and setup",
+    "agents": "Get help from department-specific agents",
+    "digitalTwin": "Test business scenarios before acting",
+    "documents": "Upload and organize business documents"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिंदी"
+  },
+  "theme": {
+    "label": "Theme",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode",
+    "lightName": "Light mode",
+    "darkName": "Dark mode"
+  },
+  "menuButtonLabel": "Toggle navigation sidebar",
+  "profile": {
+    "initials": "AK",
+    "name": "Aarav Kulkarni",
+    "role": "Operations Lead",
+    "menuLabel": "Account menu",
+    "options": {
+      "myProfile": "My Profile",
+      "businessProfile": "My Business",
+      "accountSettings": "Account Settings",
+      "compliancePreferences": "Compliance Preferences",
+      "signOut": "Sign Out"
+    },
+    "placeholderNotice": "Account actions will be enabled after authentication is connected."
+  },
+  "deferredRouteNotice": "\"{section}\" is scheduled for a subsequent build step and is not active yet."
+}

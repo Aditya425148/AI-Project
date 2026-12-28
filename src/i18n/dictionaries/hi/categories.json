@@ -1,0 +1,27 @@
+{
+  "sectionLabel": "व्यापार का प्रकार",
+  "searchPlaceholder": "व्यापार खोजें...",
+  "selectedPrefix": "चुना गया",
+  "noResults": "कोई मिलता-जुलता व्यापार नहीं मिला।",
+  "doneButton": "ठीक है",
+  "customDescription": {
+    "label": "अपने व्यापार के बारे में बताएं",
+    "toggleAdd": "व्यापार के बारे में विवरण जोड़ें",
+    "optionalTag": "वैकल्पिक",
+    "requiredHint": "\"अन्य\" चुनने पर उपयोगी",
+    "placeholder": "आपका व्यापार क्या काम करता है, यहाँ संक्षेप में लिखें..."
+  },
+  "items": {
+    "foodAndBeverage": "खाद्य और पेय पदार्थ",
+    "retailAndWholesale": "खुदरा और थोक दुकान",
+    "manufacturing": "उत्पादन / फैक्ट्री",
+    "agriculture": "खेती और कृषि",
+    "technologyAndIt": "टेक्नोलॉजी और IT",
+    "healthcare": "स्वास्थ्य सेवा",
+    "education": "शिक्षा",
+    "construction": "निर्माण कार्य",
+    "transportationAndLogistics": "परिवहन और माल ढुलाई",
+    "professionalServices": "पेशेवर सेवाएं",
+    "other": "अन्य"
+  }
+}

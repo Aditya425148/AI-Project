@@ -1,0 +1,232 @@
+{
+  "pageTitle": "मेरा व्यवसाय",
+  "pageSubtitle": "अपनी संरचित व्यवसाय प्रोफ़ाइल, रेगुलेटरी डीएनए रिकॉर्ड, संस्करण स्नैपशॉट और साझाकरण सहमति का प्रबंधन करें।",
+  "profileBar": {
+    "activeProfileLabel": "व्यवसाय प्रोफ़ाइल",
+    "createProfileButton": "नई व्यवसाय प्रोफ़ाइल",
+    "deleteProfileButton": "प्रोफ़ाइल हटाएं",
+    "confirmDeleteProfile": "स्थानीय प्रोफ़ाइलों से \"{name}\" को हटाएं?",
+    "confirmDeleteButton": "हटाने की पुष्टि करें",
+    "profileCount": "{count} प्रोफ़ाइल"
+  },
+  "sectionJump": {
+    "overview": "अवलोकन",
+    "regulatoryDna": "रेगुलेटरी डीएनए",
+    "versionHistory": "संस्करण इतिहास",
+    "consent": "सहमति और साझाकरण"
+  },
+  "overview": {
+    "heading": "व्यवसाय अवलोकन",
+    "businessName": "व्यवसाय का नाम",
+    "industryType": "व्यवसाय प्रकार / उद्योग",
+    "legalStructure": "कानूनी संरचना",
+    "registrationInfo": "व्यवसाय पंजीकरण जानकारी",
+    "location": "व्यवसाय स्थान",
+    "operatingStatus": "संचालन स्थिति",
+    "completionStatus": "प्रोफ़ाइल पूर्णता",
+    "completionDetail": "{total} में से {populated} जीन दर्ज ({percentage}%)",
+    "dnaVersion": "वर्तमान रेगुलेटरी डीएनए संस्करण",
+    "unknownValue": "अज्ञात"
+  },
+  "operatingStatuses": {
+    "active": "सक्रिय",
+    "pre_operational": "पूर्व-संचालन",
+    "seasonal": "मौसमी",
+    "under_review": "समीक्षाधीन"
+  },
+  "dna": {
+    "heading": "रेगुलेटरी डीएनए",
+    "subtitle": "पांच अनुपालन श्रेणियों में व्यवस्थित संरचित और संस्करणित व्यावसायिक तथ्य। अनुपलब्ध तथ्य स्पष्ट रूप से अज्ञात रहते हैं।",
+    "categories": {
+      "identity": "पहचान",
+      "financial": "वित्तीय",
+      "operational": "संचालन",
+      "regulatory": "नियामक",
+      "evidence": "साक्ष्य"
+    },
+    "geneStatuses": {
+      "user_reported": "उपयोगकर्ता द्वारा दर्ज",
+      "corroborated": "प्रमाणित",
+      "incomplete": "अपूर्ण",
+      "conflicting": "परस्पर विरोधी",
+      "stale": "पुराना"
+    },
+    "geneFields": {
+      "businessName": "व्यवसाय का नाम",
+      "ownershipDetails": "स्वामित्व विवरण",
+      "legalStructure": "कानूनी संरचना",
+      "registrationInfo": "पंजीकरण जानकारी",
+      "annualTurnover": "वार्षिक टर्नओवर",
+      "investment": "पूंजी निवेश",
+      "reportingPeriod": "वित्तीय रिपोर्टिंग अवधि",
+      "businessActivities": "व्यावसायिक गतिविधियां",
+      "locationPremises": "स्थान और परिसर",
+      "productionCapacity": "उत्पादन क्षमता",
+      "employeeCount": "कर्मचारियों की संख्या",
+      "existingRegistrations": "मौजूदा पंजीकरण",
+      "applicablePathways": "लागू नियामक मार्ग",
+      "requirementStatus": "आवश्यकता स्थिति",
+      "ruleReferences": "प्रासंगिक नियम संदर्भ",
+      "uploadedDocuments": "अपलोड किए गए दस्तावेज़",
+      "documentReferences": "दस्तावेज़ संदर्भ",
+      "verificationSummary": "सत्यापन स्थिति",
+      "conflictOutdatedNotes": "परस्पर विरोधी या पुरानी जानकारी"
+    },
+    "geneLabels": {
+      "geneId": "जीन आईडी",
+      "value": "मान",
+      "unit": "इकाई",
+      "source": "स्रोत संदर्भ",
+      "status": "सत्यापन स्थिति",
+      "lastUpdated": "अंतिम अद्यतन",
+      "version": "जीन संस्करण",
+      "unknown": "अज्ञात (प्रदान नहीं किया गया)",
+      "noneSource": "कोई स्रोत दर्ज नहीं",
+      "stagedBadge": "प्रस्तावित परिवर्तन",
+      "edit": "संपादित करें",
+      "addMissing": "जानकारी जोड़ें",
+      "revertStaged": "प्रस्तावित परिवर्तन हटाएं"
+    },
+    "editor": {
+      "title": "जीन रिकॉर्ड संपादित करें",
+      "valueLabel": "मान",
+      "valuePlaceholder": "अज्ञात के रूप में रखने के लिए खाली छोड़ें...",
+      "unitLabel": "इकाई (वैकल्पिक)",
+      "unitPlaceholder": "जैसे: INR Lakhs, कर्मचारी",
+      "sourceLabel": "स्रोत संदर्भ",
+      "sourcePlaceholder": "जैसे: जीएसटी प्रमाणपत्र, लेखापरीक्षित बैलेंस शीट",
+      "statusLabel": "सत्यापन स्थिति",
+      "stageChange": "परिवर्तन जोड़ें"
+    },
+    "extracted": {
+      "heading": "निकाली गई जानकारी की समीक्षा",
+      "subtitle": "अपलोड किए गए रिकॉर्ड से निकाले गए संरचित तथ्य जो रेगुलेटरी डीएनए में जाने से पहले आपकी पुष्टि की प्रतीक्षा में हैं।",
+      "proposedValue": "प्रस्तावित मान",
+      "currentValue": "वर्तमान मान",
+      "source": "स्रोत",
+      "stageReview": "समीक्षा करें व जोड़ें",
+      "dismiss": "खारिज करें"
+    },
+    "stagingBar": {
+      "pendingCount": "पुष्टि के लिए {count} प्रस्तावित परिवर्तन तैयार हैं",
+      "reviewAndConfirm": "परिवर्तन जांचें और पुष्टि करें",
+      "discardAll": "सभी हटाएं"
+    },
+    "confirmModal": {
+      "title": "रेगुलेटरी डीएनए परिवर्तनों की पुष्टि करें",
+      "subtitle": "अपरिवर्तनीय स्नैपशॉट (v{nextVersion}) बनाने से पहले नीचे दिए गए प्रत्येक संशोधित तथ्य की समीक्षा करें।",
+      "fieldColumn": "जीन / फ़ील्ड",
+      "previousColumn": "पिछला मान",
+      "newColumn": "नया मान",
+      "statusColumn": "स्थिति परिवर्तन",
+      "summaryLabel": "परिवर्तन सारांश टिप्पणी (वैकल्पिक)",
+      "summaryPlaceholder": "संक्षेप में बताएं कि ये रिकॉर्ड क्यों अद्यतन किए गए...",
+      "confirmButton": "पुष्टि करें और संस्करण सहेजें",
+      "cancelButton": "संपादन पर वापस जाएं"
+    }
+  },
+  "versions": {
+    "heading": "संस्करण इतिहास",
+    "subtitle": "आपके रेगुलेटरी डीएनए के अपरिवर्तनीय स्थानीय स्नैपशॉट। किसी भी सहेजे गए संशोधन में हुए बदलावों की जांच करें।",
+    "versionLabel": "संस्करण v{version}",
+    "currentTag": "वर्तमान",
+    "changedCount": "{count} फ़ील्ड अद्यतन",
+    "inspectButton": "स्नैपशॉट देखें",
+    "hideButton": "स्नैपशॉट छिपाएं",
+    "diffHeading": "इस संस्करण में दर्ज परिवर्तन",
+    "noDiff": "इस स्नैपशॉट में कोई जीन परिवर्तन दर्ज नहीं है।",
+    "snapshotGenesHeading": "v{version} पर पूर्ण स्नैपशॉट स्थिति",
+    "summaries": {
+      "v1SeedSummary": "ऑनबोर्डिंग और प्रमाणपत्र रिकॉर्ड से प्रारंभिक रेगुलेटरी डीएनए प्रोफ़ाइल तैयार।",
+      "v2SeedSummary": "जीएसटीआईएन और उद्यम पंजीकरण डेटा प्रमाणित; टर्नओवर अंतर समीक्षा के लिए चिह्नित।",
+      "initialCreationSummary": "प्रगतिशील सेटअप के माध्यम से प्रारंभिक व्यवसाय प्रोफ़ाइल बनाई गई।",
+      "manualUpdateSummary": "पुष्ट रेगुलेटरी डीएनए अद्यतन।"
+    }
+  },
+  "consent": {
+    "heading": "सहमति और जानकारी साझाकरण",
+    "subtitle": "जांचें कि कौन सी रेगुलेटरी डीएनए श्रेणियां साझा करने के लिए अधिकृत हैं, उनका उद्देश्य क्या है, और आवश्यकता होने पर पहुंच रद्द करें।",
+    "frontendNotice": "केवल फ्रंटएंड प्रतिनिधित्व — बाहरी विभाग पहुंच प्रवर्तन और क्रिप्टोग्राफ़िक सहमति टोकन FastAPI बैकएंड के साथ जोड़े जाएंगे।",
+    "columns": {
+      "information": "साझा की गई जानकारी",
+      "purpose": "साझा करने का उद्देश्य",
+      "authorized": "अधिकृत पहुंच",
+      "status": "सहमति स्थिति",
+      "expiry": "समाप्ति",
+      "action": "कार्रवाई"
+    },
+    "statuses": {
+      "active": "सक्रिय",
+      "expiring_soon": "शीघ्र समाप्त",
+      "revoked": "रद्द",
+      "expired": "समाप्त"
+    },
+    "revokeButton": "सहमति रद्द करें",
+    "confirmRevokePrompt": "इस दायरे के लिए साझाकरण पहुंच रद्द करें?",
+    "confirmRevokeButton": "रद्द करने की पुष्टि करें",
+    "revokedOn": "{date} को रद्द किया गया",
+    "empty": "इस प्रोफ़ाइल के लिए कोई साझाकरण सहमति अनुदान दर्ज नहीं है।",
+    "scopes": {
+      "gstIdentityFinancial": "पहचान और वित्तीय जीन (जीएसटीआईएन, कानूनी संरचना, वार्षिक टर्नओवर)",
+      "fssaiOperationalEvidence": "संचालन और साक्ष्य जीन (परिसर, गतिविधियां, एफएसएसएआई प्रमाणपत्र)",
+      "msmeRegistrationFinancial": "पहचान और वित्तीय जीन (उद्यम आईडी, रिपोर्टिंग अवधि)"
+    },
+    "purposes": {
+      "gstMediationPurpose": "जीएसटी रिटर्न मिलान और नोटिस उत्तर संदर्भ तैयार करना",
+      "fssaiRenewalPurpose": "राज्य खाद्य सुरक्षा लाइसेंस नवीनीकरण जांच सूची पूर्व-भरना",
+      "msmeFilingPurpose": "विलंबित भुगतान मध्यस्थता के लिए सूक्ष्म/लघु उद्यम वर्गीकरण सत्यापित करना"
+    },
+    "authorizedTargets": {
+      "gstAgentWorkspace": "जीएसटी एजेंट मध्यस्थता कार्यक्षेत्र",
+      "foodSafetyAgentWorkspace": "खाद्य सुरक्षा एजेंट मध्यस्थता कार्यक्षेत्र",
+      "msmeAgentWorkspace": "एमएसएमई एजेंट मध्यस्थता कार्यक्षेत्र"
+    }
+  },
+  "onboarding": {
+    "emptyHeading": "अपनी व्यवसाय प्रोफ़ाइल सेट करें",
+    "emptySubtitle": "चरणबद्ध तरीके से अपना रेगुलेटरी डीएनए बनाएं। किसी भी अज्ञात फ़ील्ड को खाली छोड़ दें — अनुपलब्ध जानकारी स्पष्ट रूप से अज्ञात के रूप में चिह्नित रहेगी।",
+    "createHeading": "नई व्यवसाय प्रोफ़ाइल बनाएं",
+    "stepIndicator": "चरण {step} / {total}",
+    "cancelCreate": "सेटअप रद्द करें",
+    "nextStep": "आगे बढ़ें",
+    "previousStep": "पिछला",
+    "createButton": "पुष्टि करें और प्रोफ़ाइल बनाएं (v1)",
+    "steps": {
+      "identity": {
+        "title": "चरण 1: व्यवसाय पहचान",
+        "description": "बुनियादी कानूनी पहचान और उद्योग वर्गीकरण प्रदान करें।"
+      },
+      "operations": {
+        "title": "चरण 2: संचालन और स्थान",
+        "description": "संचालन स्थिति, स्थान और पैमाने का विवरण दें।"
+      },
+      "financial": {
+        "title": "चरण 3: वित्तीय और पंजीकरण",
+        "description": "वैकल्पिक रूप से वित्तीय आंकड़े और मौजूदा पंजीकरण दर्ज करें।"
+      },
+      "review": {
+        "title": "चरण 4: समीक्षा और पुष्टि",
+        "description": "सहेजने से पहले अपने प्रारंभिक रेगुलेटरी डीएनए स्नैपशॉट को सत्यापित करें।"
+      }
+    },
+    "fields": {
+      "industryCategory": "व्यवसाय प्रकार / उद्योग",
+      "operatingStatus": "व्यवसाय संचालन स्थिति"
+    },
+    "placeholders": {
+      "businessName": "जैसे: सह्याद्रि नेचुरल्स प्रा. लि.",
+      "ownershipDetails": "जैसे: साझेदार / निदेशक के नाम और हिस्सेदारी",
+      "legalStructure": "जैसे: एकल स्वामित्व, साझेदारी, एलएलपी, प्राइवेट लिमिटेड",
+      "registrationInfo": "जैसे: जीएसटीआईएन, सीआईएन, उद्यम पंजीकरण संख्या",
+      "businessActivities": "जैसे: खाद्य विनिर्माण, थोक वितरण",
+      "locationPremises": "जैसे: प्लॉट संख्या, औद्योगिक क्षेत्र, शहर, राज्य, पिन",
+      "employeeCount": "जैसे: 18",
+      "productionCapacity": "जैसे: 12000",
+      "annualTurnover": "जैसे: 42.5",
+      "investment": "जैसे: 15.0",
+      "reportingPeriod": "जैसे: वित्त वर्ष 2024-25",
+      "existingRegistrations": "जैसे: जीएसटी, उद्यम एमएसएमई, एफएसएसएआई"
+    },
+    "reviewNote": "खाली छोड़े गए फ़ील्ड अज्ञात (अपूर्ण) के रूप में सहेजे जाएंगे और बाद में सत्यापन स्रोतों के साथ अद्यतन किए जा सकते हैं।"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Chat History",
+  "subtitle": "Manage, search, pin, rename, or reopen your business-government mediation conversations.",
+  "searchPlaceholder": "Search conversations by title...",
+  "countLabel": "{count} conversations",
+  "emptySearch": "No conversations match \"{query}\".",
+  "emptyAll": "No conversations recorded yet.",
+  "sections": {
+    "pinned": "Pinned",
+    "recent": "Recent",
+    "archived": "Archived",
+    "pinnedEmpty": "No pinned conversations.",
+    "recentEmpty": "No unpinned recent conversations."
+  },
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "previous7Days": "Previous 7 Days",
+    "older": "Older"
+  },
+  "actions": {
+    "open": "Open",
+    "rename": "Rename",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "delete": "Delete",
+    "confirmDelete": "Confirm delete",
+    "cancelDelete": "Cancel"
+  },
+  "deleteConfirmPrompt": "Delete \"{title}\"?",
+  "renameLabel": "Rename conversation"
+}

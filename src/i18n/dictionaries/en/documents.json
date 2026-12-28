@@ -1,0 +1,153 @@
+{
+  "pageTitle": "Documents & Evidence",
+  "pageSubtitle": "Upload, organize, inspect, and review business documents and evidence before confirming updates to Regulatory DNA.",
+  "overview": {
+    "heading": "Documents Overview",
+    "totalDocuments": "Total Documents",
+    "verifiedDocuments": "Verified",
+    "pendingVerification": "Pending Verification",
+    "conflictingDocuments": "With Conflicts",
+    "recentHeading": "Recently Uploaded",
+    "emptyRecent": "No documents uploaded yet."
+  },
+  "categories": {
+    "all": "All Categories",
+    "business_identity": "Business Identity",
+    "financial_documents": "Financial Documents",
+    "registration_licences": "Registration & Licences",
+    "operational_documents": "Operational Documents",
+    "property_premises": "Property & Premises",
+    "employee_documents": "Employee Documents",
+    "other_documents": "Other Documents"
+  },
+  "statuses": {
+    "all": "All Statuses",
+    "uploaded": "Uploaded",
+    "processing": "Processing",
+    "verified": "Verified",
+    "incomplete": "Incomplete",
+    "conflicting": "Conflicting",
+    "rejected": "Rejected",
+    "expired": "Expired"
+  },
+  "statusDescriptions": {
+    "uploaded": "Stored locally in your browser; awaiting verification pipeline.",
+    "processing": "Queued for future OCR and structured fact extraction.",
+    "verified": "Corroborated and consistent with confirmed Regulatory DNA.",
+    "incomplete": "Required pages, annexures, or fields are missing.",
+    "conflicting": "Contains values that contradict another document or DNA record.",
+    "rejected": "Could not be accepted due to illegibility or invalid format.",
+    "expired": "Validity period has elapsed; an updated document may be needed."
+  },
+  "upload": {
+    "heading": "Upload Documents",
+    "subtitle": "Local browser storage only — real OCR and backend evidence processing will be connected in a later phase.",
+    "categoryLabel": "Document Category",
+    "dropzoneTitle": "Drag and drop PDF, JPG, JPEG, or PNG files here",
+    "dropzoneSubtitle": "Multiple files supported. Files remain in local browser storage.",
+    "selectFilesButton": "Select files",
+    "supportedTypesLabel": "Supported formats: PDF, JPG, JPEG, PNG (max 10 MB per file)",
+    "progressHeading": "Upload Queue",
+    "statusUploading": "Uploading ({progress}%)",
+    "statusSuccess": "Uploaded locally",
+    "statusFailed": "Upload failed",
+    "errorUnsupportedType": "Unsupported file type. Only PDF, JPG, JPEG, and PNG files are allowed.",
+    "errorFileTooLarge": "File exceeds the 10 MB local browser limit."
+  },
+  "conflicts": {
+    "heading": "Conflict Management",
+    "subtitle": "Review contradictory values across documents. Conflicting records are never overwritten automatically.",
+    "empty": "No active document conflicts identified.",
+    "valueALabel": "Document Reference A",
+    "valueBLabel": "Document Reference B",
+    "pageLabel": "Page",
+    "businessLabel": "Associated Business & Gene",
+    "openDocument": "Open document",
+    "requestClarification": "Request clarification",
+    "clarificationPlaceholder": "Enter note describing what needs clarification...",
+    "submitClarification": "Save clarification request",
+    "clarificationSaved": "Clarification requested",
+    "markResolved": "Mark as resolved",
+    "confirmResolvePrompt": "Confirm this conflict has been reviewed and resolved?",
+    "resolutionNotePlaceholder": "Optional resolution note (e.g., Shop 21 confirmed via original deed)...",
+    "confirmResolveButton": "Confirm resolution",
+    "statuses": {
+      "open": "Open Conflict",
+      "clarification_requested": "Clarification Requested",
+      "resolved": "Resolved"
+    }
+  },
+  "list": {
+    "heading": "All Documents",
+    "searchPlaceholder": "Search documents by file name...",
+    "sortNewest": "Sort: Newest first",
+    "sortOldest": "Sort: Oldest first",
+    "countLabel": "{count} document(s)",
+    "empty": "No documents match the current search or filters.",
+    "columns": {
+      "name": "Document",
+      "category": "Category",
+      "uploaded": "Upload Date",
+      "typeSize": "Type & Size",
+      "status": "Verification Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "viewDetails": "View details",
+      "rename": "Rename",
+      "delete": "Delete",
+      "confirmDelete": "Confirm delete"
+    },
+    "deleteConfirmPrompt": "Delete \"{name}\" from local documents?",
+    "renameLabel": "Rename document"
+  },
+  "details": {
+    "backToDocuments": "Back to Documents",
+    "notFoundTitle": "Document Not Found",
+    "notFoundSubtitle": "The requested document may have been deleted from local storage.",
+    "overviewHeading": "Document Details",
+    "categoryLabel": "Category",
+    "uploadDateLabel": "Upload Date",
+    "fileTypeSizeLabel": "File Type & Size",
+    "statusLabel": "Verification Status",
+    "businessLabel": "Associated Business",
+    "previewHeading": "Document Preview",
+    "previewMockExcerpt": "Structured Mock Preview (Actual OCR/rendering is not active)",
+    "previewUnavailable": "Binary preview is not available for this locally stored record.",
+    "genesHeading": "Related Regulatory DNA Genes",
+    "genesSubtitle": "Associate this document with relevant business facts in Regulatory DNA.",
+    "saveGenesButton": "Save associations",
+    "genesSavedNotice": "Associations updated",
+    "noGenesSelected": "No Regulatory DNA genes associated yet.",
+    "intelligenceHeading": "Document Intelligence & Extraction Review",
+    "intelligenceDisclaimer": "Mock Extracted Information — Actual OCR and document intelligence are not connected yet. Review, edit, and confirm before updating Regulatory DNA.",
+    "noExtractedFields": "No mock extracted fields recorded for this document.",
+    "pageRefLabel": "Page Reference",
+    "confidenceLabel": "Confidence",
+    "confidenceLevels": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "contradictoryTag": "Potentially Contradictory",
+    "confirmedTag": "Confirmed to DNA",
+    "editExtractedLabel": "Value to confirm",
+    "confirmToDnaButton": "Confirm & update Regulatory DNA",
+    "missingUnreadableHeading": "Missing or Unreadable Information",
+    "noMissingUnreadable": "No missing or unreadable sections flagged.",
+    "missingItems": {
+      "stampDutySealDate": "Page 1: Stamp duty seal date is partially illegible on scan.",
+      "wardOfficerSignatureFaint": "Page 1: Municipal ward officer endorsement signature is faint.",
+      "auditorUdinAnnexMissing": "Page 5: Auditor UDIN verification annexure is not attached."
+    },
+    "historyHeading": "Document History",
+    "historyActions": {
+      "uploaded": "Document uploaded",
+      "status_changed": "Verification status updated",
+      "renamed": "Document renamed",
+      "gene_associated": "Regulatory DNA associations updated",
+      "extraction_confirmed": "Extracted fact confirmed to Regulatory DNA",
+      "conflict_flagged": "Conflicting value detected across documents"
+    }
+  }
+}

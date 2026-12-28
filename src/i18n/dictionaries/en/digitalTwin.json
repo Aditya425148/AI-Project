@@ -1,0 +1,165 @@
+{
+  "pageTitle": "Regulatory Digital Twin",
+  "pageSubtitle": "Simulate hypothetical business changes against your confirmed Regulatory DNA baseline without modifying real records.",
+  "isolationBanner": {
+    "title": "Baseline Isolation Active",
+    "description": "Hypothetical scenarios never modify your confirmed Regulatory DNA baseline. Only a separately confirmed update in My Business alters real business records."
+  },
+  "noProfile": {
+    "title": "No Active Business Profile",
+    "description": "Set up a business profile in My Business first to create and evaluate Digital Twin scenarios.",
+    "action": "Go to My Business"
+  },
+  "overview": {
+    "heading": "Digital Twin Overview",
+    "baselineBadge": "Confirmed Baseline",
+    "businessLabel": "Business Baseline",
+    "dnaVersionLabel": "Regulatory DNA Version",
+    "lastEvaluationLabel": "Last Evaluation",
+    "notEvaluatedYet": "Not evaluated yet",
+    "savedScenariosLabel": "Saved Scenarios",
+    "newScenarioButton": "New scenario",
+    "conditionsHeading": "Existing Baseline Conditions",
+    "unknownValue": "Unknown"
+  },
+  "scenarios": {
+    "heading": "Saved Scenarios",
+    "empty": "No hypothetical scenarios created for this profile yet.",
+    "copyLabel": "Copy",
+    "baselineRef": "Baseline v{version}",
+    "baselineOutdatedTag": "Baseline updated since evaluation",
+    "statuses": {
+      "draft": "Draft",
+      "evaluated": "Simulated"
+    },
+    "actions": {
+      "select": "Inspect",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "confirmDelete": "Confirm delete",
+      "compareToggle": "Compare"
+    },
+    "deleteConfirmPrompt": "Delete scenario \"{title}\"?",
+    "renameLabel": "Rename scenario",
+    "seeded": {
+      "commercialExpansion": "Commercial Unit & Headcount Expansion",
+      "commercialExpansionDesc": "Evaluate moving operations into a dedicated commercial MIDC unit with 26 employees and higher annual turnover.",
+      "secondFacility": "Second Packaging Facility",
+      "secondFacilityDesc": "Simulate adding a second packaging and warehousing location alongside increased capital investment and capacity."
+    }
+  },
+  "builder": {
+    "headingNew": "Create Hypothetical Scenario",
+    "headingEdit": "Scenario Parameters",
+    "hypotheticalBadge": "Hypothetical — Isolated from Baseline",
+    "titleLabel": "Scenario Name",
+    "titlePlaceholder": "e.g., Pune Commercial Warehouse Expansion",
+    "descriptionLabel": "Scenario Description",
+    "descriptionPlaceholder": "Describe the hypothetical business change you want to simulate...",
+    "financialHeading": "Financial Changes",
+    "operationalHeading": "Operational Changes",
+    "baselineHint": "Baseline: {value}",
+    "fields": {
+      "annualTurnover": "Annual Turnover (INR Lakhs)",
+      "investment": "Capital Investment (INR Lakhs)",
+      "productionCapacity": "Business Capacity (Units / month)",
+      "premisesMode": "Premises Change Type",
+      "locationPremises": "Location / Premises Details",
+      "additionalLocations": "Additional Locations Added",
+      "employeeCount": "Employee Count",
+      "businessActivities": "Business Activities"
+    },
+    "premisesModes": {
+      "unchanged": "Keep baseline premises",
+      "home_to_commercial": "Move from home premises to commercial premises",
+      "add_location": "Add another business location",
+      "custom": "Modify premises description"
+    },
+    "actions": {
+      "discardChanges": "Discard hypothetical changes",
+      "saveDraft": "Save draft",
+      "saveAndEvaluate": "Save & run simulation"
+    }
+  },
+  "evaluation": {
+    "heading": "Scenario Evaluation",
+    "simulatedBadge": "Simulated Result",
+    "disclaimer": "Simulated Evaluation Preview — Outputs below use structured frontend mock mappings only. No official regulatory rules or legal conclusions have been evaluated.",
+    "emptyState": "Run a simulation on a scenario to inspect its simulated Regulatory Evaluation results.",
+    "pipeline": {
+      "baseline": "Baseline",
+      "proposed": "Proposed Changes",
+      "evaluation": "Regulatory Evaluation",
+      "results": "Scenario Results"
+    },
+    "cards": {
+      "changedFacts": "Changed Business Facts",
+      "affectedDepartments": "Potentially Affected Departments",
+      "affectedRequirements": "Potentially Affected Requirements",
+      "missingInformation": "Missing Information",
+      "additionalEvidence": "Additional Evidence That May Be Needed",
+      "reusableDocuments": "Reusable Baseline Documents",
+      "unresolvedConditions": "Unresolved Conditions"
+    },
+    "noneChanged": "No business facts differ from the confirmed baseline.",
+    "noneAffected": "No departments or requirements flagged in this simulation.",
+    "noneMissing": "All tracked simulation inputs are populated.",
+    "noneEvidence": "No additional evidence items flagged.",
+    "noneReusable": "No verified baseline document references recorded yet.",
+    "noneUnresolved": "No conflicting, stale, or pending baseline conditions.",
+    "requirements": {
+      "gstThresholdReview": "Simulated: Review GST e-invoicing and return threshold applicability under updated turnover",
+      "msmeTierReview": "Simulated: Re-check Udyam Micro/Small/Medium enterprise tier against turnover and investment",
+      "epfEsicApplicability": "Simulated: Verify EPF and ESIC headcount coverage under revised employee count",
+      "commercialTradeLicense": "Simulated: Commercial municipal trade license and fire safety NOC applicability check",
+      "multiLocationRegistrations": "Simulated: Additional place of business amendment across GST, FSSAI, and municipal ward records",
+      "spcbCapacityConsent": "Simulated: State Pollution Control Board CTO capacity amendment review",
+      "fssaiPremisesCapacity": "Simulated: FSSAI license capacity slab and premises endorsement check",
+      "activityScopeAmendment": "Simulated: Review business activity classification across municipal and NIC registrations"
+    },
+    "noLongerApplies": {
+      "gstCompositionReduction": "Simulated: Higher-turnover compliance obligations may reduce below threshold",
+      "factoryThresholdBelowLimit": "Simulated: Headcount-linked factory/labour thresholds above 10 employees may no longer trigger"
+    },
+    "evidence": {
+      "provisionalTurnoverStatement": "Provisional turnover statement or CA-certified financial projection",
+      "capitalInvestmentSchedule": "Plant, machinery, and capital investment schedule",
+      "commercialLeaseAndFireNoc": "Commercial lease agreement / ownership deed and municipal fire safety NOC",
+      "branchAddressProof": "Premises proof and utility bill for each added business location",
+      "updatedEmployeeMusterRoll": "Updated employee headcount register and wage roll",
+      "machineryCapacityLayout": "Revised production capacity specification and floor layout",
+      "revisedProcessDescription": "Updated operational process and activity note"
+    },
+    "unresolved": {
+      "conflict": "Baseline gene \"{field}\" is marked Conflicting in confirmed DNA",
+      "stale": "Baseline gene \"{field}\" is marked Stale and may require re-verification",
+      "pendingExtracted": "Pending extracted information reviews remain unconfirmed in My Business"
+    }
+  },
+  "comparison": {
+    "heading": "Scenario Comparison",
+    "subtitle": "Compare your confirmed baseline against one or more hypothetical scenarios side by side.",
+    "selectScenariosLabel": "Select scenarios to compare with baseline",
+    "emptySelection": "Select at least one scenario above to view the side-by-side comparison.",
+    "baselineColumn": "Confirmed Baseline (v{version})",
+    "attributeColumn": "Condition / Dimension",
+    "modifiedTag": "Changed",
+    "unchangedTag": "Unchanged",
+    "rows": {
+      "annualTurnover": "Annual Turnover",
+      "investment": "Capital Investment",
+      "productionCapacity": "Production Capacity",
+      "locationPremises": "Location & Premises",
+      "employeeCount": "Employee Count",
+      "businessActivities": "Business Activities",
+      "changedFactsCount": "Changed Facts",
+      "newlyIdentifiedRequirements": "Newly Identified Requirements (Simulated)",
+      "noLongerApplicable": "Requirements That May No Longer Apply (Simulated)",
+      "additionalEvidence": "Additional Evidence Needed (Simulated)",
+      "unresolvedConditions": "Unresolved Conditions"
+    },
+    "noneLabel": "None identified",
+    "countValue": "{count} item(s)"
+  }
+}

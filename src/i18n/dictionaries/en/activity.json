@@ -1,0 +1,254 @@
+{
+  "pageTitle": "Activity & Audit Logs",
+  "pageSubtitle": "Chronological system activity timeline, mock agent execution monitor, immutable business audit trail, and notification records.",
+  "mockNotice": "Frontend Activity & Audit Preview — Entries below use clearly labelled mock system logs combined with your local DNA, Document, and Digital Twin changes. Live WebSocket event streams will connect with the backend.",
+  "sectionJump": {
+    "timeline": "Activity Timeline",
+    "executionMonitor": "Agent Execution Monitor",
+    "auditTrail": "Audit Trail"
+  },
+  "categories": {
+    "all": "All Categories",
+    "business_dna": "Business & Regulatory DNA",
+    "documents_evidence": "Documents & Evidence",
+    "agent_execution": "Agent Execution",
+    "digital_twin": "Digital Twin",
+    "compliance_audit": "Compliance & Audit"
+  },
+  "statuses": {
+    "all": "All Statuses",
+    "completed": "Completed",
+    "failed": "Failed",
+    "requires_review": "Requires Review",
+    "running": "Running",
+    "queued": "Queued"
+  },
+  "actors": {
+    "userOpsLead": "Aarav Kulkarni (Operations Lead)",
+    "mockAuditor": "Mock Independent Auditor",
+    "twinSimulator": "Digital Twin Simulator",
+    "environmentAgent": "Environment Agent",
+    "foodSafetyAgent": "Food Safety Agent",
+    "msmeAgent": "MSME Agent",
+    "evidenceCheck": "Evidence Consistency Check"
+  },
+  "filters": {
+    "searchPlaceholder": "Search by ID, title, description, trace ID, or reference...",
+    "allDepartments": "All Department Agents",
+    "datePresets": {
+      "all": "All Dates",
+      "today": "Today (Dec 25)",
+      "last7": "Last 7 Days",
+      "last30": "Last 30 Days"
+    },
+    "fromDateLabel": "From date",
+    "toDateLabel": "To date",
+    "sortNewest": "Sort: Newest first",
+    "sortOldest": "Sort: Oldest first",
+    "clearFilters": "Clear filters",
+    "countLabel": "{count} activity record(s)",
+    "empty": "No activity records match your current search or filters."
+  },
+  "timeline": {
+    "heading": "Activity Overview",
+    "mockTag": "Mock Log",
+    "viewDetails": "View details",
+    "traceLabel": "Trace ID"
+  },
+  "detailModal": {
+    "title": "Activity Details",
+    "activityId": "Activity ID",
+    "category": "Category",
+    "timestamp": "Timestamp",
+    "actor": "Associated User / Agent",
+    "business": "Related Business",
+    "relatedRef": "Related Document / Requirement",
+    "status": "Execution Status",
+    "traceId": "Trace ID",
+    "noneValue": "Not applicable",
+    "openRelatedPage": "Open related page"
+  },
+  "events": {
+    "business_profile_updated": {
+      "title": "Business profile updated",
+      "description": "Initial onboarding business profile and core identity fields recorded locally."
+    },
+    "regulatory_dna_version_created": {
+      "title": "Regulatory DNA version created",
+      "description": "Confirmed updates committed to Regulatory DNA snapshot v2 with GSTIN and Udyam corroboration."
+    },
+    "document_uploaded": {
+      "title": "Document uploaded",
+      "description": "FSSAI State License certificate image added to local Documents & Evidence vault."
+    },
+    "document_verified": {
+      "title": "Document verified",
+      "description": "Certificate of Incorporation validated against identity genes in Regulatory DNA."
+    },
+    "document_conflict_detected": {
+      "title": "Document conflict detected",
+      "description": "Unit identifier mismatch flagged between MIDC Lease (Shop 21) and Trade License (Shop 12)."
+    },
+    "agent_task_initiated": {
+      "title": "Agent task initiated",
+      "description": "Food Safety Agent capacity verification task queued against uploaded State FSSAI License."
+    },
+    "agent_task_completed": {
+      "title": "Agent task completed",
+      "description": "MSME Agent completed Udyam classification and COI corroboration check."
+    },
+    "agent_task_failed": {
+      "title": "Agent task failed",
+      "description": "Environment Agent execution halted due to simulated adapter timeout while checking SPCB rules."
+    },
+    "regulatory_evaluation_performed": {
+      "title": "Regulatory evaluation performed",
+      "description": "Simulated Digital Twin evaluation executed against confirmed Baseline v2 without modifying real DNA."
+    },
+    "digital_twin_scenario_created": {
+      "title": "Digital Twin scenario created",
+      "description": "Hypothetical Second Packaging Facility expansion scenario created in isolated Digital Twin store."
+    },
+    "audit_completed": {
+      "title": "Audit completed",
+      "description": "Mock Independent Auditor completed completeness and conflict checks; blockers flagged."
+    },
+    "readiness_pack_generated": {
+      "title": "Readiness pack generated",
+      "description": "Structured Readiness Pack preview schema assembled across action plan, drafts, evidence, and audit."
+    }
+  },
+  "executionMonitor": {
+    "heading": "Agent Execution Monitor",
+    "subtitle": "Structured execution logs ready for future WebSocket live updates. No live AI execution is running.",
+    "websocketReadyBadge": "WebSocket-Ready Schema",
+    "columns": {
+      "agent": "Agent",
+      "task": "Task Description & ID",
+      "state": "Current State",
+      "timing": "Start / Completion Time",
+      "requirements": "Related Requirements",
+      "evidence": "Evidence References",
+      "outcome": "Validation Outcome"
+    },
+    "notStarted": "Pending",
+    "inProgressTime": "In progress",
+    "noEvidence": "None attached",
+    "tasks": {
+      "exe01": "Corroborate Udyam MSME tier against Certificate of Incorporation",
+      "exe02": "Reconcile FY 2024-25 turnover against Audited ITR Schedule BP",
+      "exe03": "Validate FSSAI State License monthly capacity declaration",
+      "exe04": "Check EPF/ESIC applicability from updated employee muster roll",
+      "exe05": "Verify State Pollution Control Board White/Green category mapping"
+    },
+    "outcomes": {
+      "passed": "Passed",
+      "conflict_detected": "Conflict Detected",
+      "missing_evidence": "Missing Evidence",
+      "adapter_timeout": "Simulated Adapter Timeout",
+      "pending_execution": "Awaiting Execution"
+    }
+  },
+  "auditTrail": {
+    "heading": "Business Audit Trail",
+    "subtitle": "Immutable historical log of confirmed Regulatory DNA changes contrasted with isolated Digital Twin hypothetical scenarios.",
+    "filterLabel": "Record Scope",
+    "filters": {
+      "all": "All Records",
+      "confirmed_dna": "Confirmed DNA Changes Only",
+      "hypothetical_twin": "Hypothetical Digital Twin Only"
+    },
+    "kinds": {
+      "confirmed_dna": "Confirmed DNA Snapshot",
+      "hypothetical_twin": "Hypothetical Digital Twin (Isolated)"
+    },
+    "confirmStatuses": {
+      "confirmed": "User Confirmed",
+      "pending_confirmation": "Pending Confirmation",
+      "hypothetical_only": "Hypothetical — Baseline Untouched"
+    },
+    "actors": {
+      "userProfile": "Aarav Kulkarni (User Confirmed)",
+      "systemReview": "Document Review Confirmation",
+      "twinSandbox": "Digital Twin Scenario Sandbox"
+    },
+    "columns": {
+      "recordKind": "Record Type",
+      "change": "Previous → Updated Business Information",
+      "actorTime": "Changed By & Timestamp",
+      "version": "DNA Version Transition",
+      "evidence": "Associated Evidence",
+      "confirmation": "Confirmation Status"
+    },
+    "unknownValue": "Unknown",
+    "noBaselineChange": "v{version} (Baseline Unchanged)"
+  },
+  "notifications": {
+    "buttonLabel": "Notifications",
+    "title": "Notifications",
+    "unreadCountLabel": "{count} unread",
+    "allCaughtUpBadge": "All caught up",
+    "expandStack": "Show all ({count})",
+    "collapseStack": "Collapse",
+    "stackHint": "Hover or tap to see all {count}",
+    "filterAll": "All",
+    "filterUnread": "Unread",
+    "markAllRead": "Mark all read",
+    "markRead": "Mark read",
+    "openPage": "Open",
+    "dismiss": "Dismiss",
+    "emptyAll": "You're all caught up.",
+    "emptyUnread": "No unread notifications right now.",
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "yesterday": "Yesterday",
+      "daysAgo": "{count}d ago"
+    },
+    "types": {
+      "missing_documents": "Document",
+      "conflicting_info": "Mismatch",
+      "agent_task_completed": "Completed",
+      "agent_task_failed": "Needs Check",
+      "pending_confirmation": "Confirm",
+      "expiring_evidence": "Renewal",
+      "new_unresolved_requirements": "Pending Step",
+      "readiness_report_available": "Report Ready"
+    },
+    "items": {
+      "n01": {
+        "title": "Looks like there's a mismatch in your address.",
+        "description": "Your MIDC Lease lists Shop 21, while your Trade License lists Shop 12."
+      },
+      "n02": {
+        "title": "One document is still missing.",
+        "description": "Add or confirm your monthly production capacity on Form-B for FSSAI."
+      },
+      "n03": {
+        "title": "Just one more confirmation needed!",
+        "description": "Two fields read from your documents are waiting for your check in My Business."
+      },
+      "n04": {
+        "title": "The Environment check didn't finish.",
+        "description": "Task EXE-ENV-405 paused due to a simulated connection timeout."
+      },
+      "n05": {
+        "title": "Your staff register needs an update.",
+        "description": "Q1-Employee-Muster-Roll.pdf has expired — please upload the latest register."
+      },
+      "n06": {
+        "title": "One requirement is still on hold.",
+        "description": "Trade license check (REQ-01) stays paused until the shop number mismatch is fixed."
+      },
+      "n07": {
+        "title": "MSME check finished cleanly.",
+        "description": "Your business identity and Udyam details passed verification (EXE-MSME-401)."
+      },
+      "n08": {
+        "title": "Your Readiness Pack is ready to review.",
+        "description": "You can now preview the updated pack in Compliance."
+      }
+    }
+  }
+}
