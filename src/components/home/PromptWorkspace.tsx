@@ -12,6 +12,7 @@ import {
   Schedule,
   Sources,
   type Check,
+  guideText,
   type Doc,
   type Proposal,
 } from "@/lib/live";
@@ -28,6 +29,8 @@ type Payload = {
   agent: string | null;
 };
 type Result = {
+  document_question?: boolean;
+  local_approvals?: boolean;
   answer: string;
   lang: string;
   mode: string;
@@ -43,7 +46,7 @@ type Result = {
     ComplianceDominoAgent?: { affected: string[] };
     IndependentAuditAgent?: { status: string; blockers: string[] };
     ComplianceReminderAgent?: { date: string; label: string };
-    RegulatoryDigitalTwinAgent?: unknown;
+    RegulatoryDigitalTwinAgent?: { id?: string };
     ZeroFormIntelligenceAgent?: unknown;
     DocumentVerificationAgent?: {
       conflicts: { field: string; old: string; new: string }[];
@@ -366,6 +369,9 @@ function Chat({
             {turns.map((m, i) => {
               const r = m.result,
                 a = r?.artifacts;
+              const paragraphs = r?.answer.split("\n\n") ?? [];
+              const followUp = r?.checks.some(c => c.guide) && paragraphs.at(-1)?.includes("?")
+                ? paragraphs.pop() : undefined;
               return (
                 <article key={m.input.client} className="space-y-4">
                   <div className="ml-auto w-fit max-w-[86%] rounded-3xl bg-canvas-muted px-5 py-3 whitespace-pre-wrap">
@@ -385,7 +391,7 @@ function Chat({
                         {r.lang === "hi" ? "Hinglish" : "English"}
                       </small>
                       <div className="space-y-3 leading-6">
-                        {r.answer.split("\n\n").map((p, j) => (
+                        {paragraphs.map((p, j) => (
                           <p key={j}>
                             {p
                               .split("**")
@@ -395,7 +401,20 @@ function Chat({
                           </p>
                         ))}
                       </div>
-                      <Sources checks={r.checks} />
+                      {r.document_question && r.checks.some(c => c.agent === "FSSAIAgent" && c.source) && (
+                        <div className="flex flex-wrap gap-2">
+                          <a className="chip" target="_blank" rel="noreferrer" href="https://foscos.fssai.gov.in/public/assets/docs/DocumentsrequiredforRegistrationCertificate.pdf">Registration checklist ↗</a>
+                          <a className="chip" target="_blank" rel="noreferrer" href="https://foscos.fssai.gov.in/document-required/SL">State licence ↗</a>
+                          <a className="chip" target="_blank" rel="noreferrer" href="https://foscos.fssai.gov.in/document-required/CL">Central licence ↗</a>
+                        </div>
+                      )}
+                      {r.local_approvals && (
+                        <a className="chip" target="_blank" rel="noreferrer" href="https://www.nsws.gov.in/">
+                          NSWS · Know Your Approvals ↗
+                        </a>
+                      )}
+                      <Sources checks={r.checks} hi={r.lang === "hi"} />
+                      {followUp && <p className="font-medium leading-6">{followUp}</p>}
                       <details>
                         <summary>Activity · {r.activity.length}</summary>
                         {r.activity.map((x, j) => (
@@ -447,8 +466,8 @@ function Chat({
                           Review evidence
                         </a>
                       )}
-                      {!!a?.RegulatoryDigitalTwinAgent && (
-                        <a className="chip" href="/digital-twin">
+                      {!!a?.RegulatoryDigitalTwinAgent?.id && (
+                        <a className="chip" href={"/digital-twin#scenario=" + a.RegulatoryDigitalTwinAgent.id}>
                           Compare scenario
                         </a>
                       )}
@@ -468,12 +487,12 @@ function Chat({
                       <div className="flex flex-wrap gap-1">
                         <button
                           onClick={() =>
-                            navigator.clipboard.writeText(r.answer)
+                            navigator.clipboard.writeText([r.answer, guideText(r.checks)].filter(Boolean).join("\n\n"))
                           }
                         >
                           Copy
                         </button>
-                        <button onClick={() => voice.speak(r.answer, r.lang)}>
+                        <button onClick={() => voice.speak([r.answer, guideText(r.checks, false)].join("\n"), r.lang)}>
                           Read aloud
                         </button>
                         <a className="chip" href="/compliance">

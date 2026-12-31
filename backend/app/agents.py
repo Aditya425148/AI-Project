@@ -1,4 +1,4 @@
-"""Five layer workflow. Each registered capability accepts only its declared inputs."""
+﻿"""Five layer workflow. Each registered capability accepts only its declared inputs."""
 
 import re
 from typing import Literal
@@ -66,6 +66,10 @@ class AgentResult(BaseModel):
     next_actions: list[str] = []
     artifact_ids: list[str] = []
     retryable: bool = False
+    purpose: str = ""
+    dependencies: list[str] = Field(default_factory=list)
+    required_inputs: list[str] = Field(default_factory=list)
+    error: str | None = None
 
 
 REGISTRY = {}
@@ -89,7 +93,7 @@ def register(name, tool, params, layer=4):
 
 def language(text, prior="en"):
     if re.search(
-        r"[ऀ-ॿ]|\b(bhai|agar|kya|mein|main(?! (office|branch|business|address|location))|khol\w*|hai|hain|chahiye|mujhe|mera|meri|hun|hoon|khud|karna|kaise|batao|karo|namaste|kitna|ka|ki|ke|aur|toh|nahi|haan)\b",
+        r"[\u0900-\u097F]|\b(bhai|agar|kya|mein|main(?! (office|branch|business|address|location))|khol\w*|hai|hain|chahiye|mujhe|mera|meri|hun|hoon|khud|karna|kaise|batao|karo|namaste|kitna|ka|ki|ke|aur|toh|nahi|haan)\b",
         text,
         re.IGNORECASE,
     ):
@@ -122,25 +126,32 @@ def extract(t):
         }
 
     for k, pattern, value in [
-        ("activity", r"bakery|बेकरी", "bakery"),
-        ("activity", r"restaurant|catering|food|cafe|रेस्टोरेंट", "food"),
+        ("activity", r"bakery|à¤¬à¥‡à¤•à¤°à¥€", "bakery"),
+        ("activity", r"\brestaurants?\b", "restaurant"),
+        ("activity", r"\bcafes?\b", "cafe"),
+        ("activity", r"\bcatering\b", "catering"),
+        ("activity", r"confectionery|confectionary|sweet(?:s)?\s+shop|mithai|dessert(?:s)?\s+shop|ice cream(?: parlou?r)?", "confectionery"),
+        ("activity", r"\bfood(?:\s+(?:business|service|outlet|stall))?\b", "food"),
         ("activity", r"factory|manufacturing", "manufacturing"),
-        ("activity", r"retail|store", "retail"),
+        ("activity", r"cloth(?:ing)?\s*(?:house|shop|store)?|textile|garment(?:s)?|apparel|hardware(?:\s+(?:shop|store|business))?|electricals?(?:\s+(?:shop|store))?|electronics?(?:\s+(?:shop|store))?|grocery(?:\s+(?:shop|store))?|kirana(?:\s+(?:shop|store))?|stationery(?:\s+(?:shop|store))?|furniture(?:\s+(?:shop|store))?|mobile(?:\s+phone)?(?:\s+(?:shop|store))?|retail|store", "retail"),
+        ("activity", r"\b(?:open|start|launch|set up)(?:ing)?\s+(?:a|an|my|the)\s+([a-z][a-z0-9& -]{1,60}?)(?=\s+(?:in|at|with|for|and|to|which|what|where|how)\b|[,.!?]|$)", None),
+        ("activity", r"\b(salon|gym|hotel|pharmacy|clinic|workshop|florist|bookshop|laundry|boutique|repair shop|consulting firm|design studio)\b", None),
         ("name", r"([\w-]+)\s+naam ki|(?:named|called|name is)\s+([\w-]+)", None),
         ("city", r"(Meerut|Noida|Delhi|Mumbai|Pune|Bengaluru|Chennai|Lucknow)", None),
-        ("city", "मेरठ", "Meerut"),
-        ("city", "नोएडा", "Noida"),
-        ("city", "दिल्ली", "Delhi"),
-        ("state", r"uttar pradesh|meerut|noida|मेरठ|नोएडा", "Uttar Pradesh"),
-        ("state", r"delhi|दिल्ली", "Delhi"),
+        ("city", "à¤®à¥‡à¤°à¤ ", "Meerut"),
+        ("city", "à¤¨à¥‹à¤à¤¡à¤¾", "Noida"),
+        ("city", "à¤¦à¤¿à¤²à¥à¤²à¥€", "Delhi"),
+        ("state", r"uttar pradesh|meerut|noida|à¤®à¥‡à¤°à¤ |à¤¨à¥‹à¤à¤¡à¤¾", "Uttar Pradesh"),
+        ("state", r"delhi|à¤¦à¤¿à¤²à¥à¤²à¥€", "Delhi"),
         ("authority", r"\bMCD\b", "MCD"),
         ("address", r"(shop\s*(?:no\.?\s*)?\d+[a-z]?)", None),
-        ("preparation", r"khud|bake (?:them|myself)|make (?:my|them)|खुद", "prepare"),
-        ("preparation", r"resell|resale", "resale"),
-        ("premises", r"commercial|commercial shop|दुकान", "commercial shop"),
-        ("premises", r"home|ghar|घर", "home"),
+        ("preparation", r"khud|bake (?:them|myself)|make (?:my|them)|\b(?:prepare|cook|bake|make)\b(?=.*\b(?:food|meals?|dishes|sweets?|desserts?|products?|on[- ]site|myself)\b)", "prepare"),
+        ("preparation", r"\b(?:resell|resale)\b", "resale"),
+        ("preparation", r"\b(?:sell|selling)\b.*\b(?:packaged|food|products|items)\b|\bpackaged (?:food|products|items)\b", "resale"),
+        ("premises", r"commercial|commercial shop|à¤¦à¥à¤•à¤¾à¤¨", "commercial shop"),
+        ("premises", r"home|ghar|à¤˜à¤°", "home"),
         ("occupancy", r"rented|kiraye", "rented"),
-        ("employees", r"(\d+)\s*(?:employees|workers|staff|log|कर्मचारी)", None),
+        ("employees", r"(\d+)\s*(?:employees|workers|staff|log|à¤•à¤°à¥à¤®à¤šà¤¾à¤°à¥€)", None),
         ("worker_type", r"(contract|permanent|part.time)", None),
         ("period", r"((?:FY\s*)?20\d\d[-/]\d{2,4}|last financial year)", None),
         ("forecast_period", r"first year|pehle saal", "year 1"),
@@ -156,19 +167,22 @@ def extract(t):
     ]:
         m = re.search(pattern, t, re.IGNORECASE)
         if m and k not in refs:
-            put(k, value or next(g for g in m.groups() if g), m)
+            candidate = value or next(g for g in m.groups() if g)
+            if k == "activity" and candidate.casefold() in {"account", "file", "website", "app", "page", "tab", "door"}:
+                continue
+            put(k, candidate, m)
     for m in re.finditer(
-        r"(?:(expected|projected|forecast|estimated)\s+)?(income|turnover|investment|profit|capacity|टर्नओवर)(?:\s+(?:is|of|to|hai|₹|rs\.?|inr))*\s*[:=₹]?\s*([\d,]+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|लाख|करोड़|kg|litres)?",
+        r"(?:(expected|projected|forecast|estimated)\s+)?(income|turnover|investment|profit|capacity|à¤Ÿà¤°à¥à¤¨à¤“à¤µà¤°)(?:\s+(?:is|of|to|hai|â‚¹|rs\.?|inr))*\s*[:=â‚¹]?\s*([\d,]+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|à¤²à¤¾à¤–|à¤•à¤°à¥‹à¤¡à¤¼|kg|litres)?",
         t,
         re.IGNORECASE,
     ):
-        k = "forecast" if m[1] else m[2].lower().replace("टर्नओवर", "turnover")
+        k = "forecast" if m[1] else m[2].lower().replace("à¤Ÿà¤°à¥à¤¨à¤“à¤µà¤°", "turnover")
         unit = (m[4] or "").lower()
         amount = float(m[3].replace(",", "") or "0") * (
             100000
-            if unit.startswith(("la", "लाख"))
+            if unit.startswith(("la", "à¤²à¤¾à¤–"))
             else 10000000
-            if unit.startswith(("cr", "करोड़"))
+            if unit.startswith(("cr", "à¤•à¤°à¥‹à¤¡à¤¼"))
             else 1
         )
         if amount.is_integer() and amount < 10**15:
@@ -191,25 +205,57 @@ def extract(t):
 def intake(text, prior, pending):
     third = bool(
         re.search(
-            r"\b(friend|client|brother|sister|dost|neighbour|his|her|उनका)\b",
+            r"\b(friend|client|brother|sister|dost|neighbour|his|her|à¤‰à¤¨à¤•à¤¾)\b",
             text,
             re.IGNORECASE,
         )
     )
     parts = re.split(
-        r"\b(?:what if|suppose|hypothetical|agar|imagine|if i|scenario)\b|अगर",
+        r"\b(?:what if|suppose|hypothetical|agar|imagine|if i|scenario)\b|à¤…à¤—à¤°",
         text,
         maxsplit=1,
         flags=re.IGNORECASE,
     )
+    if pending == "twin_capacity" and re.match(r"^\s*\d+", text):
+        parts = ["", text]
     refs = {} if third else extract(parts[0])
-    if not third and len(parts) == 1 and pending in ("turnover", "investment"):
+    if not third and len(parts) == 1 and pending in ("supplies", "channel"):
+        t = text.strip().lower().rstrip(".!")
+        value = None
+        if t in ("both", "dono", "both of them"):
+            value = "both"
+        elif pending == "supplies":
+            goods = re.search(r"\b(goods|items|products|locks|screws|samaan|hardware)\b", t)
+            services = re.search(r"\b(services?|installation|fitting|repairs?)\b", t)
+            if services and not re.search(r"\b(no|without|not)\b", t):
+                value = "both" if goods or re.search(r"\b(too|also|bhi)\b", t) else "services"
+            elif goods:
+                value = "goods"
+        elif re.search(r"\b(in person|in store|shop only|only offline|dukaan se)\b", t):
+            value = "offline"
+        if value:
+            refs[pending] = dict(value=value, span=text, source="user", confidence=0.9,
+                                 start=0, end=len(text))
+    if not third and len(parts) == 1 and pending == "preparation" and "preparation" not in refs:
+        reply = re.fullmatch(
+            r"\s*(?:yes[, ]+)?(?:i(?: will|'ll)? |we(?: will|'ll)? )?"
+            r"(?:bake|cook|prepare|make them|myself|ourselves|on[- ]site|"
+            r"(?:bake|cook|prepare) (?:it|them|myself|ourselves))[.! ]*",
+            text, re.IGNORECASE,
+        )
+        if reply:
+            refs[pending] = dict(value="prepare", span=text, source="user",
+                                 confidence=1, start=0, end=len(text))
+    if not third and len(parts) == 1 and pending in ("turnover", "investment", "forecast"):
         amount = re.fullmatch(
-            r"\s*[0-9]+(?:\.\d+)?\s*(?:lakhs?|crores?|lacs?)\s*", text, re.IGNORECASE
+            r"\s*(?:₹|rs\.?|inr)?\s*([0-9]+(?:,\d+)*(?:\.\d+)?\s*(?:lakhs?|crores?|lacs?|cr)?)\s*[.]?",
+            text, re.IGNORECASE
         )
         if amount:
-            refs = extract(pending + " " + text)
-            refs[pending].update(span=text, start=0, end=len(text))
+            label = "expected turnover" if pending == "forecast" else pending
+            refs = extract(label + " " + amount[1])
+            if pending in refs:
+                refs[pending].update(span=text, start=0, end=len(text))
     if (
         not third
         and len(parts) == 1
@@ -277,19 +323,45 @@ def intake(text, prior, pending):
             "source": "user",
             "confidence": 1,
         }
+    opening = None
+    if not third and len(parts) == 1 and re.search(
+        r"\b(?:(?:plan(?:ning)? to|going to|will|want to) (?:open|start|launch)"
+        r"|(?:opening|launching|starting) (?:it )?(?:in 20\d\d|next year)"
+        r"|(?:haven't|have not|not yet) (?:started|opened|launched)"
+        r"|(?:kholunga|kholungi|kholna hai|shuru karunga|shuru karungi))\b",
+        text, re.I,
+    ):
+        year = re.search(r"\b20\d\d\b", text)
+        opening = year[0] if year else "planned"
+    scenario = None
+    if len(parts) > 1 and not third:
+        clause = parts[1]
+        scenario = {k: v["value"] for k, v in extract(clause).items()}
+        if re.search(r"\b(branch|outlet|second location|additional location)\b", clause, re.I):
+            scenario = {"additional_" + k: v for k, v in scenario.items() if k in ("city", "address", "state")}
+            if "additional_city" not in scenario:
+                scenario = {}
+        if re.search(r"\bturnover\b", clause, re.I):
+            amounts = re.findall(r"\b(\d+(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?|cr))\b", clause, re.I)
+            if amounts:
+                scenario["turnover"] = extract("turnover " + amounts[-1])["turnover"]["value"]
+        if "capacity" in clause.lower() or pending == "twin_capacity":
+            quantity = re.search(r"\b(\d+)\s*(kg|kilograms?|litres?|liters?|units?|tonnes?|pieces?)(?:\s*(?:/|per)\s*(?:day|hour|month|week))?\b", clause, re.I)
+            if quantity:
+                scenario.update(capacity=int(quantity[1]), capacity_unit=quantity[0][len(quantity[1]):].strip())
+        scenario = validate(scenario)
     return {
+        "opening": opening,
         "lang": language(text, prior),
         "third": third,
         "refs": refs,
         "changes": validate({k: v["value"] for k, v in refs.items()}),
-        "scenario": validate({k: v["value"] for k, v in extract(parts[1]).items()})
-        if len(parts) > 1
-        else None,
+        "scenario": scenario,
     }
 
 
 PATTERNS = {
-    "FSSAIAgent": "fssai|food|bakery|बेकरी",
+    "FSSAIAgent": "fssai|food|bakery|à¤¬à¥‡à¤•à¤°à¥€",
     "GSTAgent": r"\bgst|reconcil",
     "MSMEUdyamAgent": "msme|udyam",
     "MunicipalAgent": "municipal|trade licen|mcd",
@@ -301,42 +373,33 @@ PATTERNS = {
     "SchemeDiscoveryAgent": "scheme|benefit|yojana",
     "ZeroFormIntelligenceAgent": "draft|prefill|form",
     "ComplianceReminderAgent": "remind|yaad",
-    "RegulatoryDigitalTwinAgent": "scenario|what if|agar|अगर",
+    "RegulatoryDigitalTwinAgent": "scenario|what if|agar|à¤…à¤—à¤°",
     "RegistrationEligibilityAgent": "eligible|eligibility|registration|pending|checklist",
     "IndependentAuditAgent": "audit|ready|readiness",
 }
 
 
-@register("MasterMediator", "route", "text facts focus thinking attached scenario", 2)
-def route(text, facts, focus, thinking, attached, scenario):
-    if (
-        not focus
-        and not attached
-        and re.fullmatch(r"\s*(hi|hello|hey|namaste|नमस्ते)[!. ]*", text, re.IGNORECASE)
-    ):
-        return {"plan": [], "greeting": True}
-    plan = [focus] if focus else []
-    plan.extend(k for k, v in PATTERNS.items() if re.search(v, text, re.IGNORECASE))
-    if scenario is not None:
-        plan += ["RegulatoryDigitalTwinAgent"]
-    if attached:
-        plan += ["DocumentIntelligenceAgent", "DocumentVerificationAgent"]
-    if thinking or "RegistrationEligibilityAgent" in plan or not plan:
-        plan += departments(facts)
-    if thinking:
-        plan += [
-            "ComplianceDominoAgent",
-            "DocumentVerificationAgent",
-            "RegistrationEligibilityAgent",
-        ]
-    if "SchemeDiscoveryAgent" in plan:
-        plan += ["MSMEUdyamAgent", "StartupIndiaAgent"]
-    if "ZeroFormIntelligenceAgent" in plan:
-        plan += ["DocumentVerificationAgent"]
-    if facts:
-        plan += ["RegulatoryDNAAgent"]
-    plan += ["IndependentAuditAgent"]
-    return {"plan": list(dict.fromkeys(plan)), "greeting": False}
+@register("MasterMediator", "route", "text facts focus thinking attached scenario contextual_portals", 2)
+def route(text, facts, focus, thinking, attached, scenario, contextual_portals=()):
+    from .orchestration import create_plan
+
+    planned = create_plan(
+        text=text,
+        facts=facts,
+        registry=set(REGISTRY),
+        contextual_portals=contextual_portals,
+        focus=focus,
+        thinking=thinking,
+        attached=attached,
+        scenario=scenario,
+    )
+    return {
+        "plan": planned.selected_agents,
+        "greeting": planned.greeting,
+        "intents": [planned.primary_intent, *planned.secondary_intents],
+        "reasons": planned.reasons,
+        "dependencies": {task.agent_id: task.dependencies for task in planned.tasks},
+    }
 
 
 def specialist(name):
@@ -392,7 +455,7 @@ def form(snapshot, evidence, edits):
     mapped = {k: f[k] for k in FORM if k in f}
     mapped.update({k: v for k, v in edits.items() if k in FORM})
     return {
-        "label": "MOCK • NOT FOR SUBMISSION",
+        "label": "MOCK â€¢ NOT FOR SUBMISSION",
         "fields": mapped,
         "missing": [k for k in FORM if not mapped.get(k)],
         "provenance": {
@@ -417,30 +480,8 @@ def dna(snapshot, changes):
 
 @register("RegulatoryDigitalTwin", "simulate", "snapshot changes docs")
 def twin(snapshot, changes, docs):
-    f = snapshot["facts"]
-    alt = f | changes
-
-    def evaluate(x):
-        return {a: screen(a, x) for a in departments(x)}
-
-    a, b = evaluate(f), evaluate(alt)
-    return {
-        "version": snapshot["version"],
-        "changes": changes,
-        "baseline": f,
-        "scenario": alt,
-        "new": sorted(b.keys() - a.keys()),
-        "removed": sorted(a.keys() - b.keys()),
-        "changed": sorted(
-            k
-            for k in a.keys() & b.keys()
-            if a[k] != b[k] or set(changes) & set(SOURCES[k]["fields"])
-        ),
-        "unresolved": [k for k, v in b.items() if v["status"] == "unresolved"],
-        "before": list(a.values()),
-        "after": list(b.values()),
-        "evidence": verify(alt, docs)["reused"],
-    }
+    from .twin import simulate
+    return simulate(snapshot, changes, docs)
 
 
 @register("ComplianceDomino", "dependencies", "changes")
@@ -518,7 +559,7 @@ def audit(snapshot, checks, evidence, draft):
             blockers.append("review proposed facts " + c["agent"])
         elif c["status"] == "unresolved" and c["kind"] != "optional":
             blockers.append(
-                c["agent"] + " • " + (", ".join(c["missing"]) or "scope review")
+                c["agent"] + " â€¢ " + (", ".join(c["missing"]) or "scope review")
             )
         else:
             passed.append(c["rule"])
@@ -538,7 +579,7 @@ def audit(snapshot, checks, evidence, draft):
         if snapshot["facts"].get("occupancy") == "rented" and not any(
             x["kind"] == "rent" for x in evidence["reused"]
         ):
-            blockers.append("rented premises workflow • authorised rent agreement")
+            blockers.append("rented premises workflow â€¢ authorised rent agreement")
     return {
         "passed": passed,
         "blockers": list(dict.fromkeys(blockers)),
@@ -593,3 +634,4 @@ def execute(agent, ctx, deadline, tool=None):
         return AgentResult(
             agent_id=agent, task_id=req.task_id, task_status="failed", retryable=True
         )
+

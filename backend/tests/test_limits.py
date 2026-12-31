@@ -1,4 +1,4 @@
-import json
+﻿import json
 
 import httpx
 import pytest
@@ -48,7 +48,8 @@ def test_outages(c, monkeypatch):
         c,
         "I run a bakery called PrivateCompany in Meerut. What registration do I need?",
     )["result"]
-    assert r["mode"] == "limited local" and "Local checks" in r["answer"]
+    assert r["mode"] == "limited local" and "FoSCoS" in r["answer"]
+    assert "Some model steps were unavailable" not in r["answer"]
     assert gateway.state("gemini") == "quota_limited"
     assert gateway.state("groq") == "unavailable"
     assert len(called) <= 5
