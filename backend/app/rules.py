@@ -1,8 +1,8 @@
-import hashlib
+﻿import hashlib
 import json
 import re
 from datetime import date
-from graphlib import TopologicalSorter
+from graphlib import CycleError, TopologicalSorter
 
 from .store import ROOT, db, fail, rows
 
@@ -21,7 +21,7 @@ NUMERIC = {
 FIELDS = sorted(
     {k for s in SOURCES.values() for k in s["fields"]}
     | NUMERIC
-    | {"name", "additional_address", "forecast_period", "capacity_unit", "occupancy"}
+    | {"name", "additional_address", "additional_city", "additional_state", "forecast_period", "capacity_unit", "occupancy"}
 )
 
 
@@ -83,8 +83,13 @@ def search(query, f):
     ]
 
 
+<<<<<<< HEAD
 def screen(agent, f, hi=False, day=None, deva=False):
     s = retrieve(agent, f, day)
+=======
+def screen(agent, f, hi=False, day=None, lookup=None):
+    s = (lookup or retrieve)(agent, f, day)
+>>>>>>> origin/Ai-ka-aloo-paratha
     missing = [k for k in SOURCES[agent]["fields"] if k not in f]
     status = "conditional"
     kind = "conditional"
@@ -103,6 +108,7 @@ def screen(agent, f, hi=False, day=None, deva=False):
         status = "unresolved"
     elif agent == "FSSAIAgent":
         kind = "mandatory"
+<<<<<<< HEAD
         act = f.get("activity")
         if act and act not in ("food", "bakery", "restaurant", "catering"):
             kind = "optional"
@@ -114,6 +120,9 @@ def screen(agent, f, hi=False, day=None, deva=False):
                 "FSSAI पंजीकरण केवल खाद्य व्यवसायों पर लागू होता है; गैर-खाद्य कार्यों के लिए यह आवश्यक नहीं है।",
             )
         elif act not in ("food", "bakery", "restaurant", "catering"):
+=======
+        if f.get("activity") not in ("food", "bakery", "restaurant", "catering", "cafe", "confectionery"):
+>>>>>>> origin/Ai-ka-aloo-paratha
             message = say(
                 "Confirm food activity before using FoSCoS.",
                 "FoSCoS se pehle food activity confirm karein.",
@@ -238,8 +247,12 @@ def screen(agent, f, hi=False, day=None, deva=False):
 
 def departments(f):
     found = []
+<<<<<<< HEAD
     act = f.get("activity")
     if act in ("food", "restaurant", "bakery", "catering"):
+=======
+    if f.get("activity") in ("food", "restaurant", "bakery", "catering", "cafe", "confectionery"):
+>>>>>>> origin/Ai-ka-aloo-paratha
         found += ["FSSAIAgent", "MunicipalAgent"]
     elif act in ("retail", "manufacturing"):
         found.append("MunicipalAgent")
@@ -258,18 +271,27 @@ def departments(f):
     return list(dict.fromkeys(found))
 
 
-def graph(changes):
+def dependency_plan(changes):
     edges = {a: s["fields"] for a, s in SOURCES.items()}
     edges.update(
-        evidence=["address", "occupancy", "city"],
-        draft=["evidence", "name", "address", "activity", *SOURCES],
+        evidence=["address", "occupancy", "city", "state", "additional_city", "additional_address", "additional_state"],
+        draft=["evidence", "name", "address", "activity", "premises", *SOURCES],
         audit=["draft"],
         alerts=["audit"],
     )
     dirty = set(changes)
     ordered = []
-    for k in TopologicalSorter(edges).static_order():
+    missing = sorted(dirty - {field for fields in edges.values() for field in fields})
+    try:
+        order = list(TopologicalSorter(edges).static_order())
+    except CycleError as exc:
+        return {"affected": list(edges), "cycle": exc.args[1], "unmapped": missing}
+    for k in order:
         if k in dirty or dirty.intersection(edges.get(k, [])):
             dirty.add(k)
             ordered.append(k)
-    return ordered
+    return {"affected": list(edges) if missing else ordered, "cycle": [], "unmapped": missing}
+
+
+def graph(changes):
+    return dependency_plan(changes)["affected"]

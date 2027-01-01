@@ -17,7 +17,12 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import gateway, media
+<<<<<<< HEAD
 from .agents import REGISTRY, agent_states, twin
+=======
+from .agents import REGISTRY, twin
+from .portal_guides import attach_guides, business_example
+>>>>>>> origin/Ai-ka-aloo-paratha
 from .rules import FIELDS, validate
 from .store import (
     db,
@@ -39,6 +44,7 @@ from .store import (
     withdraw,
 )
 from .workflow import invalidate, pack, run
+from .twin import state as twin_state, compare as compare_states
 
 
 @asynccontextmanager
@@ -156,6 +162,8 @@ class Label(Input):
 
 
 class Change(Input):
+    scenario_id: str | None = None
+    preview: str | None = None
     version: int
     key: str = Field(min_length=8, max_length=80)
     changes: dict
@@ -190,6 +198,11 @@ class Consent(Input):
 class Scenario(Input):
     version: int
     changes: dict
+
+
+class Pair(Input):
+    left: int | str
+    right: int | str
 
 
 class Reminder(Input):
@@ -314,7 +327,12 @@ def workspace(s=AUTH):
             "businesses": rows(
                 d, "select id,label,version from businesses where owner=?", s["owner"]
             ),
+<<<<<<< HEAD
             "snapshot": cur_snap,
+=======
+            "snapshot": snapshot(d, b),
+            "outlets": records(d, b, "outlet"),
+>>>>>>> origin/Ai-ka-aloo-paratha
             "fields": FIELDS,
             "proposals": [
                 p for p in records(d, b, "proposal") if p.get("version") == cur_snap["version"]
@@ -367,6 +385,12 @@ def confirm(id: str, x: Change, b=B):
         changes = validate(x.changes)
         if not changes:
             fail("empty_changes")
+        if x.reason == "adoption":
+            if not x.scenario_id or not x.preview:
+                fail("review_scenario_first", 409)
+            review = adoption_preview(d, b, x.scenario_id)
+            if review["preview"] != x.preview or changes != review["changes"]:
+                fail("refresh_scenario_preview", 409)
         proposal = record(d, b, "proposal", x.proposal) if x.proposal else {}
         if x.proposal and proposal.get("version") != snap["version"]:
             fail("stale_version", 409)
@@ -378,6 +402,15 @@ def confirm(id: str, x: Change, b=B):
                 x.evidence,
             )
         refs = snap["refs"]
+        if x.reason == "adoption" and "additional_city" in changes:
+            # Keep each confirmed outlet separately. The profile fields summarise the latest.
+            outlet_id = save(d, b, "outlet", {
+                "version": x.version + 1, "scenario_id": x.scenario_id,
+                "facts": {k.removeprefix("additional_"): v for k, v in changes.items()},
+            })
+            for field in ("additional_city", "additional_address", "additional_state"):
+                snap["facts"].pop(field, None)
+                refs.pop(field, None)
         for k, v in changes.items():
             ref = proposal.get("refs", {}).get(k, {})
             refs[k] = dict(
@@ -388,6 +421,10 @@ def confirm(id: str, x: Change, b=B):
                 evidence=x.evidence,
                 status="user-reported",
             )
+            if x.reason == "adoption":
+                refs[k]["scenario_id"] = x.scenario_id
+                if "additional_city" in changes:
+                    refs[k]["outlet_id"] = outlet_id
         v = x.version + 1
         d.execute(
             "insert into snapshots values(?,?,?,?,?,?)",
@@ -511,7 +548,7 @@ def delete_thread(id: str, b=B):
 def messages(id: str, b=B):
     with db() as d:
         one(d, "select id from conversations where b=? and id=?", b, id)
-        return [
+        turns = [
             {
                 "id": r["id"],
                 "conversation": id,
@@ -523,6 +560,19 @@ def messages(id: str, b=B):
                 d, "select * from runs where c=? and b=? order by rowid", id, b
             )
         ]
+    # Add navigation to older messages without modifying stored advice.
+    seen = set()
+    for turn in turns:
+        result = turn["result"] or {}
+        checks = result.get("checks", [])
+        if checks and not any("guide" in check for check in checks) and not turn["input"].get("attachments"):
+            facts = (result.get("proposal") or {}).get("changes", {})
+            text = turn["input"].get("text", "")
+            example = business_example(text, facts.get("activity", "retail"))
+            attach_guides(checks, facts, example if example != "retail" or facts else "business",
+                          result.get("lang") == "hi", seen)
+        seen.update(check["agent"] for check in checks)
+    return turns
 
 
 @app.post("/api/chat/turns")
@@ -755,7 +805,44 @@ def scenario(x: Scenario, b=B):
 @app.get("/api/scenarios/{id}/compare")
 def comparison(id: str, b=B):
     with db() as d:
-        return record(d, b, "scenario", id)
+        saved = record(d, b, "scenario", id)
+        return dict(twin(snapshot(d, b, saved["version"]), saved["changes"], media.files(d, b)), id=id)
+
+
+@app.post("/api/scenarios/compare")
+def compare_pair(pair: Pair, b=B):
+    with db() as d:
+        def resolve(ref):
+            if isinstance(ref, int):
+                return twin_state(snapshot(d, b, ref))
+            saved = record(d, b, "scenario", ref)
+            return twin_state(snapshot(d, b, saved["version"]), saved["changes"])
+        return compare_states(resolve(pair.left), resolve(pair.right), media.files(d, b))
+
+
+def adoption_preview(d, b, id):
+    saved = record(d, b, "scenario", id)
+    live = snapshot(d, b)
+    changes = validate(saved["changes"])
+    if "additional_city" in changes and any(not k.startswith("additional_") for k in changes):
+        fail("separate_branch_changes")
+    if "additional_city" in changes and any(outlet["scenario_id"] == id for outlet in records(d, b, "outlet")):
+        fail("already_applied", 409)
+    if "turnover" in changes and saved["baseline"].get("period") != live["facts"].get("period"):
+        fail("turnover_period_changed", 409)
+    if all(live["facts"].get(k) == v for k, v in changes.items()):
+        fail("already_applied", 409)
+    result = twin(live, changes, media.files(d, b))
+    if result["dependencies"]["cycle"]:
+        fail("review_dependency_cycle", 409)
+    result["preview"] = hashlib.sha256(json.dumps([id, result], sort_keys=True).encode()).hexdigest()
+    return result
+
+
+@app.get("/api/scenarios/{id}/preview")
+def preview_scenario(id: str, b=B):
+    with db() as d:
+        return adoption_preview(d, b, id)
 
 
 @app.delete("/api/scenarios/{id}")

@@ -34,6 +34,7 @@ type Session = {
   fields: string[];
   snapshot: Snapshot;
   versions: Snapshot[];
+  outlets?: { id: string; version: number; facts: Facts }[];
   login: string;
   profile: { name?: string };
   proposals: Proposal[];
@@ -41,6 +42,7 @@ type Session = {
   reminders: Reminder[];
 };
 export type Check = {
+  guide?: { title: string; url: string; steps: string[]; collapsed: boolean };
   agent: string;
   status: string;
   kind: string;
@@ -276,8 +278,32 @@ export async function upload(
     signal,
   );
 }
-export function Sources({ checks }: { checks: Check[] }) {
+export function guideText(checks: Check[], links = true) {
+  return checks.flatMap(({ guide }) => guide ? [
+    guide.title, ...(links ? [guide.url] : []),
+    ...guide.steps.map((step, i) => `${i + 1}. ${step}`),
+  ] : []).join("\n");
+}
+
+export function Sources({ checks, hi = false }: { checks: Check[]; hi?: boolean }) {
   return (
+    <div className="space-y-3">
+      {checks.map(({ agent, guide }) => guide && (
+        <details key={agent} open={!guide.collapsed}
+          className="rounded-xl border border-current/20 px-4 py-3">
+          <summary className="cursor-pointer font-semibold">
+            {guide.title} · {guide.steps.length} steps
+          </summary>
+          <a href={guide.url} target="_blank" rel="noreferrer"
+            className="mt-3 inline-block break-all font-medium underline underline-offset-4">
+            {hi ? "Portal kholein" : "Open portal"} · {new URL(guide.url).hostname} ↗
+          </a>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 leading-6 marker:font-semibold">
+            {guide.steps.map((step, index) => <li key={index} className="pl-1">{step}</li>)}
+          </ol>
+        </details>
+      ))}
+      {checks.some(c => c.source) && <small>{hi ? "Sarkari references" : "Official references"}</small>}
     <div className="flex flex-wrap gap-1">
       {checks.map((c) =>
         c.source ? (
@@ -297,6 +323,7 @@ export function Sources({ checks }: { checks: Check[] }) {
           </span>
         ),
       )}
+    </div>
     </div>
   );
 }

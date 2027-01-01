@@ -60,6 +60,189 @@ def readiness(c):
     return c.get("/api/journeys/current/readiness").json()
 
 
+@pytest.mark.parametrize("reply", ["yes i will bake products by myself", "I bake.", "Myself"])
+def test_bakery_followup(c, reply):
+    first = send(c, "I run a bakery in Meerut. What registration do I need?")
+    cid = first["conversation"]
+    assert first["result"]["pending"] == "preparation"
+    second = send(c, reply, cid)["result"]
+    assert second["pending"] == "premises"
+    assert "Check food registration" not in second["answer"]
+    third = send(c, "At home", cid)["result"]
+    assert third["pending"] not in ("preparation", "premises")
+    assert third["proposal"]["changes"]["preparation"] == "prepare"
+    assert third["proposal"]["changes"]["premises"] == "home"
+
+
+@pytest.mark.parametrize("amount", ["15 lakh", "skip"])
+def test_planned_opening_skips_historical_sales(c, amount):
+    first = send(c, "I run a bakery in Meerut. What registration do I need?")
+    cid = first["conversation"]
+    send(c, "I bake.", cid)
+    send(c, "At home", cid)
+    reply = send(c, "i am planning to open it in 2027", cid)["result"]
+    assert "2027" in reply["answer"]
+    assert "Check food registration" not in reply["answer"]
+    assert reply["pending"] == "forecast"
+    result = send(c, amount, cid)["result"]
+    changes = result["proposal"]["changes"]
+    assert changes.get("forecast") == (None if amount == "skip" else 1500000)
+    assert "period" not in changes and "turnover" not in changes
+    assert result["pending"] not in ("forecast", "period", "turnover")
+    assert "actual annual turnover" not in result["answer"]
+
+
+def test_existing_retail_expansion(c):
+    first = send(c, "i have a cloth house in noida i want to expand my business")
+    cid = first["conversation"]
+    for turn in [first, send(c, "no no i already have a business", cid)]:
+        answer = turn["result"]["answer"]
+        assert "existing retail business in Noida" in answer
+        assert "second branch" in answer
+    assert "marketplace" in send(c, "online", cid)["result"]["answer"]
+
+
+def test_bakery_branch_keeps_locations_separate(c):
+    first = send(c, "i already have a bakery shop in meerut i want to open one more branch in delhi")
+    cid = first["conversation"]
+    assert first["result"]["pending"] == "branch_preparation"
+    second = send(c, "i want to open another branch in delhi", cid)
+    for turn in (first, second):
+        result = turn["result"]
+        assert "Meerut" in result["answer"] and "Delhi" in result["answer"]
+        assert "Where will" not in result["answer"]
+        assert result["proposal"]["changes"]["city"].lower() == "meerut"
+        assert result["proposal"]["changes"]["state"] == "Uttar Pradesh"
+    assert second["result"]["answer"] != first["result"]["answer"]
+    final = send(c, "we will bake on site", cid)["result"]
+    assert "on-site baking" in final["answer"]
+    assert "preparation" not in final["proposal"]["changes"]
+    assert not final["pending"]
+
+
+def test_branch_city_followup(c):
+    first = send(c, "I have a bakery in Meerut and want another branch")
+    assert first["result"]["pending"] == "branch_city"
+    reply = send(c, "Delhi", first["conversation"])["result"]
+    assert reply["pending"] == "branch_preparation"
+    assert "Meerut" in reply["answer"] and "Delhi" in reply["answer"]
+    final = send(c, "only sell cakes from Meerut", first["conversation"])["result"]
+    assert "sales only" in final["answer"] and "Delhi" in final["answer"]
+
+
+def test_business_stage_correction(c):
+    first = send(c, "I want to open a bakery in Noida")
+    cid = first["conversation"]
+    send(c, "no I already have a business", cid)
+    send(c, "I bake", cid)
+    result = send(c, "at home", cid)["result"]
+    assert result["pending"] in ("period", "turnover")
+    assert "first year" not in result["answer"]
+
+
+def test_hardware_portal_steps(c):
+    turn = send(c, "i want to open a hardware shop")
+    r = turn["result"]
+    guides = {x["agent"]: x["guide"] for x in r["checks"]}
+    assert "locks and screws" in r["answer"]
+    assert "Please specify" not in r["answer"]
+    gst = guides["GSTAgent"]
+    assert gst["url"] == "https://www.gst.gov.in/"
+    assert "TRN" in " ".join(gst["steps"])
+    assert "hardware shop" in " ".join(gst["steps"])
+    assert "free" in " ".join(guides["MSMEUdyamAgent"]["steps"])
+    reply = send(c, "only locks and screws", turn["conversation"])["result"]
+    assert reply["pending"] != "supplies"
+    assert all(x["guide"]["collapsed"] for x in reply["checks"])
+    again = send(c, "show me the steps", turn["conversation"])["result"]
+    assert again["checks"] and all(not x["guide"]["collapsed"] for x in again["checks"])
+    specific = send(c, "Udyam registration steps", turn["conversation"])["result"]
+    assert [x["agent"] for x in specific["checks"]] == ["MSMEUdyamAgent"]
+
+
+def test_all_portals_have_bilingual_guides():
+    from app.portal_guides import attach_guides
+    checks = [{"agent": name, "source": source} for name, source in rules.SOURCES.items()]
+    attach_guides(checks, {}, "business", False)
+    for check in checks:
+        guide = check["guide"]
+        assert guide["url"].startswith("https://")
+        assert len(guide["steps"]) >= 3
+        attach_guides([check], {}, "business", True)
+        assert check["guide"]["steps"] != guide["steps"]
+
+
+def test_documents_in_context(c):
+    first = send(c, "I want to open a bakery in Meerut")
+    cid = first["conversation"]
+    reply = send(c, "what documents are required for this process", cid)["result"]
+    assert "FSSAI" in reply["answer"] and "photo ID" in reply["answer"]
+    assert "business address" in reply["answer"] and "manufacturing licence" in reply["answer"]
+    assert "What would you" not in reply["answer"]
+    assert reply["pending"] == "preparation"
+    assert send(c, "I bake", cid)["result"]["pending"] == "premises"
+    docs = send(c, "kya documents chahiye", cid)["result"]
+    assert "sarkari photo ID" in docs["answer"]
+    assert docs["pending"] == "premises"
+    assert send(c, "at home", cid)["result"]["pending"] == "forecast"
+
+
+def test_documents_portal_scope(c):
+    assert "Which application" in send(c, "what documents are required?")["result"]["answer"]
+    first = send(c, "I want to open a hardware shop")
+    cid = first["conversation"]
+    reply = send(c, "Which documents are needed?", cid)["result"]
+    assert "GST" in reply["answer"] and "Udyam" in reply["answer"]
+    specific = send(c, "documents required for GST?", cid)["result"]
+    assert "rent agreement" in specific["answer"] and "Udyam" not in specific["answer"]
+    assert specific["pending"] == first["result"]["pending"]
+
+
+def test_advisor_resume_after_why_and_how(c):
+    first = send(c, "I want to open a bakery in Meerut. What should I do?")
+    cid = first["conversation"]
+    assert "First steps" in first["result"]["answer"]
+    why = send(c, "why should this be done?", cid)["result"]
+    assert "food safety" in why["answer"]
+    assert why["pending"] == "preparation"
+    how = send(c, "how can this be done?", cid)["result"]
+    assert how["checks"][0]["guide"]["collapsed"] is False
+    assert "Kind of Business" in " ".join(how["checks"][0]["guide"]["steps"])
+    assert send(c, "I bake", cid)["result"]["pending"] == "premises"
+
+
+def test_advisor_business_followups(c):
+    first = send(c, "I run a hardware shop in Noida. How can I expand?")
+    cid = first["conversation"]
+    assert "Expansion options" in first["result"]["answer"]
+    assert "extra cost" in send(c, "why?", cid)["result"]["answer"]
+    assert "two columns" in send(c, "how should I do it", cid)["result"]["answer"]
+    budget = send(c, "How much money should I budget?", cid)["result"]
+    assert "break-even" in budget["answer"] and "hardware shop" in budget["answer"]
+    assert "one-time cost" in send(c, "how?", cid)["result"]["answer"]
+    assert "20% margin" in send(c, "how do I set prices?", cid)["result"]["answer"]
+    assert "EPFO" not in send(c, "how can I get more customers?", cid)["result"]["answer"]
+
+
+def test_advisor_direct_questions(c):
+    first = send(c, "I want to start a hardware shop")
+    cid = first["conversation"]
+    why = send(c, "why do I need Udyam?", cid)["result"]
+    assert "optional" in why["answer"]
+    assert [x["agent"] for x in why["checks"]] == ["MSMEUdyamAgent"]
+    how = send(c, "GST registration kaise karu?", cid)["result"]
+    assert "Taxpayer" in " ".join(how["checks"][0]["guide"]["steps"])
+    assert "GST" in how["answer"]
+
+
+def test_advisor_permit_and_fees(c):
+    reply = send(c, "I run a salon in Noida. Which local permits do I need?")["result"]
+    assert reply["local_approvals"] and "Know Your Approvals" in reply["answer"]
+    assert "free" in send(c, "What is the Udyam registration fee?")["result"]["answer"]
+    why = send(c, "GST kyu zaroori hai?")["result"]
+    assert "GST ki zaroorat" in why["answer"]
+
+
 def test_demo(c):
     a = send(
         c,
@@ -366,3 +549,72 @@ def test_live(monkeypatch):
     for p, a in [("groq", "MasterMediatorAgent"), ("gemini", "GSTAgent")]:
         assert gateway.configured(p) == "configured"
         assert gateway.Gateway().choose(a, ["period"], "retail")[1] == p
+
+
+@pytest.mark.parametrize("text", ["i want to open a cloth house", "i want to open a hardware shop", "i want to open an electronics store", "i want to open a grocery shop", "i want to open a stationery shop", "i want to open a furniture store", "i want to start a consulting firm", "i want to launch a clean energy startup"])
+def test_new_retail_business_does_not_reuse_saved_bakery_activity(c, text):
+    confirm(c, 0, {"name": "BakeHouse", "activity": "bakery"})
+
+    turn = send(c, text)
+    result = turn["result"]
+
+    assert all(check["agent"] != "FSSAIAgent" for check in result["checks"])
+    checked = {check["agent"] for check in result["checks"]}
+    assert {"GSTAgent", "MSMEUdyamAgent"} <= checked
+    assert any(check.get("source", {}).get("url", "").startswith("https://tutorial.gst.gov.in/") for check in result["checks"])
+    assert any(check.get("source", {}).get("url", "").startswith("https://udyamregistration.gov.in/") for check in result["checks"])
+    assert "FoSCoS" not in result["answer"]
+    assert "bake the products" not in result["answer"]
+    assert "What does your business do?" not in result["answer"]
+    assert result["proposal"] is None
+    assert c.get("/api/session").json()["snapshot"]["facts"]["activity"] == "bakery"
+
+
+def test_fresh_generic_startup_is_not_asked_to_repeat_its_activity(c):
+    turn = send(c, "I want to start a clean energy startup")
+    result = turn["result"]
+    checked = {check["agent"] for check in result["checks"]}
+
+    assert {"GSTAgent", "MSMEUdyamAgent", "StartupIndiaAgent"} <= checked
+    assert all(check["agent"] != "FSSAIAgent" for check in result["checks"])
+    assert "What does your business do?" not in result["answer"]
+    assert result["proposal"] is None
+    assert c.get("/api/session").json()["snapshot"]["facts"] == {}
+
+
+def test_restaurant_is_not_misidentified_as_bakery(c):
+    turn = send(c, "i want to open a restaurant")
+    result = turn["result"]
+
+    fssai = next(check for check in result["checks"] if check["agent"] == "FSSAIAgent")
+    assert "FoSCoS" in fssai["message"]
+    assert "Will your restaurant prepare and serve food on-site" in result["answer"]
+    assert "bake the products" not in result["answer"]
+    assert result["proposal"] is None
+    assert c.get("/api/session").json()["snapshot"]["facts"] == {}
+
+
+def test_restaurant_preparation_reply_advances_the_food_check(c):
+    first = send(c, "i want to open a restaurant")
+    assert "Will your restaurant prepare and serve food on-site" in first["result"]["answer"]
+
+    followup = send(c, "will prepare food in restaurant", first["conversation"])
+    result = followup["result"]
+
+    assert any(check["agent"] == "FSSAIAgent" for check in result["checks"])
+    assert "Will your restaurant prepare and serve food on-site" not in result["answer"]
+    assert "Review the changes or ask for a registration checklist." not in result["answer"]
+    assert "Got it. Your restaurant will prepare and serve food on-site." in result["answer"]
+
+
+def test_packaged_food_reply_advances_confectionery_check(c):
+    first = send(c, "i want to open a confectionery")
+    assert "Will you make sweets or desserts yourself" in first["result"]["answer"]
+
+    followup = send(c, "i will sell packaged products", first["conversation"])
+    result = followup["result"]
+
+    assert any(check["agent"] == "FSSAIAgent" for check in result["checks"])
+    assert "Will you make sweets or desserts yourself" not in result["answer"]
+    assert "Review the changes or ask for a registration checklist." not in result["answer"]
+    assert "Got it. You plan to resell packaged products." in result["answer"]

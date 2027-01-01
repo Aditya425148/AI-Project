@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import TwinWorkspace from "./digital-twin/TwinWorkspace";
 import { useState, useEffect, type ReactNode } from "react";
 import {
   api,
@@ -69,26 +70,14 @@ function FactsList({ data }: { data: Facts }) {
     </dl>
   );
 }
-function Editor({ twin = false }: { twin?: boolean }) {
-  const { session, act } = useLive();
+function Editor() {
+  const { session } = useLive();
   const [changes, edit] = useState<Facts>({}),
-    [field, choose] = useState("name"),
-    [version, base] = useState(session.snapshot.version);
+    [field, choose] = useState("name");
+  const version = session.snapshot.version;
   return (
     <div className="panel space-y-3">
-      <h2>{twin ? "Scenario builder" : "Update your passport"}</h2>
-      {twin && (
-        <label>
-          Baseline{" "}
-          <select value={version} onChange={(e) => base(+e.target.value)}>
-            {[0, ...session.versions.map((x) => x.version)].map((v) => (
-              <option key={v} value={v}>
-                Version {v}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <h2>Update your passport</h2>
       <form
         className="flex flex-wrap gap-2"
         onSubmit={(e) => {
@@ -113,25 +102,9 @@ function Editor({ twin = false }: { twin?: boolean }) {
         />
         <button>Add change</button>
       </form>
-      {Object.keys(changes).length > 0 &&
-        (twin ? (
-          <>
-            <FactsList data={changes} />
-            <button
-              className="solid"
-              onClick={async () => {
-                if (await act("scenarios", { version, changes })) edit({});
-              }}
-            >
-              Save & compare
-            </button>
-          </>
-        ) : (
-          <Confirm
-            key={JSON.stringify(changes)}
-            proposal={{ id: "", changes, version }}
-          />
-        ))}
+      {Object.keys(changes).length > 0 && (
+        <Confirm key={JSON.stringify(changes)} proposal={{ id: "", changes, version }} />
+      )}
     </div>
   );
 }
@@ -204,71 +177,11 @@ export function Business() {
     </Page>
   );
 }
-type Scenario = {
-  id: string;
-  version: number;
-  changes: Facts;
-  baseline: Facts;
-  scenario: Facts;
-  before: Check[];
-  after: Check[];
-  new: string[];
-  removed: string[];
-  changed: string[];
-  unresolved: string[];
-  evidence: { name: string }[];
-};
 export function Twin() {
-  const [items] = useData<Scenario[]>("scenarios");
-  const { session, act } = useLive();
+  const { session } = useLive();
   return (
     <Page title="Regulatory Digital Twin">
-      <Editor key={session.snapshot.version} twin />
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        {items?.map((x) => (
-          <div key={x.id} className="panel space-y-3">
-            <h2>Scenario · baseline v{x.version}</h2>
-            <FactsList data={x.changes} />
-            <details>
-              <summary>Original profile</summary>
-              <FactsList data={x.baseline} />
-            </details>
-            {(["new", "removed", "changed", "unresolved"] as const).map((k) => (
-              <p key={k}>
-                {k} · {x[k].join(", ") || "—"}
-              </p>
-            ))}
-            <p>
-              Reusable at comparison ·{" "}
-              {x.evidence.map((d) => d.name).join(", ") || "—"}
-            </p>
-            {x.after.map((c) => (
-              <details key={c.agent}>
-                <summary>
-                  {c.agent} · {c.status}
-                </summary>
-                <p>{x.before.find((b) => b.agent === c.agent)?.message}</p>
-                <p>→ {c.message}</p>
-                <Sources checks={[c]} />
-              </details>
-            ))}
-            {x.version === session.snapshot.version && (
-              <details>
-                <summary>Review for adoption</summary>
-                <Confirm
-                  reason="adoption"
-                  proposal={{ id: "", version: x.version, changes: x.changes }}
-                />
-              </details>
-            )}
-            <button
-              onClick={() => act("scenarios/" + x.id, undefined, "DELETE")}
-            >
-              Discard
-            </button>
-          </div>
-        ))}
-      </div>
+      <TwinWorkspace key={session.business} />
     </Page>
   );
 }
