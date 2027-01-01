@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { homedir } from "node:os";
-import { createServer } from "node:net";
+import { createConnection, createServer } from "node:net";
 const demo = process.argv.includes("--demo");
 const windows = process.platform === "win32";
 const python = resolve(
@@ -49,6 +49,29 @@ const api = spawn(
   ],
   { cwd: "backend", stdio: "inherit", windowsHide: true },
 );
+await new Promise((ok, bad) => {
+  const deadline = Date.now() + 30_000;
+  const check = () => {
+    if (api.exitCode !== null) {
+      bad(Error("Backend exited before listening on port 8000."));
+      return;
+    }
+    const socket = createConnection({ host: "127.0.0.1", port: 8000 });
+    socket.once("connect", () => {
+      socket.destroy();
+      ok();
+    });
+    socket.once("error", () => {
+      socket.destroy();
+      if (Date.now() >= deadline) {
+        bad(Error("Timed out waiting for backend on 127.0.0.1:8000."));
+        return;
+      }
+      setTimeout(check, 200);
+    });
+  };
+  check();
+});
 const web = spawn(
   process.execPath,
   [

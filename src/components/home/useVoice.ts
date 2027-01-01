@@ -221,10 +221,14 @@ export function useVoice(
       }
     };
     play(true);
-    const safe = text.replace(
-      /https?:\S+|\S*[*•]{2,}\S*|\b[A-Z0-9]{8,}\b/g,
-      "",
-    );
+    const safe = text
+      .replace(/https?:\S+|\S*[*•]{2,}\S*|\b[A-Z0-9]{8,}\b/g, "")
+      .trim()
+      .slice(0, 3000);
+    if (!safe) {
+      done();
+      return;
+    }
     const voice = window.speechSynthesis
       ?.getVoices()
       .find(

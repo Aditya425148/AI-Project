@@ -1,0 +1,21 @@
+ backend/app/agent_examples.json         | 13546 [32m++++++++++++++++++++++++++++++[m
+ backend/app/agents.py                   |  2825 [32m++++++[m[31m-[m
+ backend/app/gateway.py                  |   430 [32m+[m[31m-[m
+ backend/app/main.py                     |   140 [32m+[m[31m-[m
+ backend/app/prompt_system.py            |   937 [32m+++[m
+ backend/app/prompts.json                |   630 [32m+[m[31m-[m
+ backend/app/rules.py                    |    51 [32m+[m[31m-[m
+ backend/app/store.py                    |    10 [32m+[m[31m-[m
+ backend/app/workflow.py                 |  2581 [32m+++++[m[31m-[m
+ backend/requirements.txt                |     2 [32m+[m[31m-[m
+ backend/tests/test_cil_integration.py   |   796 [32m++[m
+ backend/tests/test_cil_interpreter.py   |   672 [32m++[m
+ backend/tests/test_cil_schema.py        |   471 [32m++[m
+ backend/tests/test_regressions.py       |  2100 [32m+++++[m
+ next.config.ts                          |     9 [32m+[m[31m-[m
+ scripts/local.mjs                       |    25 [32m+[m[31m-[m
+ src/components/WorkspaceViews.tsx       |     5 [32m+[m[31m-[m
+ src/components/home/PromptWorkspace.tsx |   108 [32m+[m[31m-[m
+ src/components/home/useVoice.ts         |    12 [32m+[m[31m-[m
+ src/lib/live.tsx                        |    72 [32m+[m[31m-[m
+ 20 files changed, 24974 insertions(+), 448 deletions(-)

@@ -52,8 +52,15 @@ def rows(d, sql, *args):
     return [dict(v) for v in d.execute(sql, args)]
 
 
+_CIPHERS = {}
+
+
 def cipher():
-    return Fernet((HOME / "vault.key").read_bytes())
+    key = _CIPHERS.get(HOME)
+    if key is None:
+        key = Fernet((HOME / "vault.key").read_bytes())
+        _CIPHERS[HOME] = key
+    return key
 
 
 def seal(value):
@@ -67,6 +74,7 @@ def unseal(value):
 
 
 def init():
+    _CIPHERS.pop(HOME, None)
     HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
     key = HOME / "vault.key"
     if not key.exists():

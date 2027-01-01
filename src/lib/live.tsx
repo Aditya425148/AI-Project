@@ -77,16 +77,26 @@ export async function api<T = unknown>(
     headers: {
       "X-Samvay": "1",
       ...(business && path !== "session" ? { "X-Business": business } : {}),
-      ...(form ? {} : { "Content-Type": "application/json" }),
+      ...(form || body === undefined
+        ? {}
+        : { "Content-Type": "application/json" }),
     },
-    body: form ? body : JSON.stringify(body),
+    body: form ? body : body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
     signal,
   });
-  if (!r.ok)
-    throw Error(
-      (await r.json().catch(() => null))?.detail || "service_unavailable",
-    );
+  if (!r.ok) {
+    const err = await r.json().catch(() => null);
+    const detail = err?.detail;
+    if (detail === "invalid_input" && Array.isArray(err?.errors) && err.errors.length) {
+      const first = err.errors[0];
+      throw Error(first.field ? `${first.field}: ${first.message}` : first.message || detail);
+    }
+    throw Error(detail || "service_unavailable");
+  }
+  if (path === "session" && method === "DELETE" && business && typeof window !== "undefined") {
+    sessionStorage.removeItem("last-" + business);
+  }
   return r.headers.get("content-type")?.includes("audio")
     ? ((await r.blob()) as T)
     : r.json();
@@ -155,16 +165,24 @@ export function SessionGate({ children }: { children: ReactNode }) {
           onSubmit={async (e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
+            const login = String(f.get("login") ?? "").trim();
+            const password = String(f.get("password") ?? "");
             try {
               await api("session", {
-                ...Object.fromEntries(f),
+                login,
+                password,
                 register:
                   (e.nativeEvent as SubmitEvent).submitter?.id === "register",
               });
               report("");
               await refresh();
             } catch (e) {
-              report((e as Error).message);
+              const msg = (e as Error).message;
+              report(
+                msg === "service_unavailable"
+                  ? "Start the local backend and reload."
+                  : msg,
+              );
             }
           }}
         >
@@ -176,6 +194,9 @@ export function SessionGate({ children }: { children: ReactNode }) {
             placeholder="Username"
             required
             minLength={3}
+            maxLength={80}
+            pattern="[a-zA-Z0-9_.@-]{3,80}"
+            title="3-80 characters: letters, numbers, _, ., @, or -"
             autoComplete="username"
           />
           <input
@@ -184,6 +205,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
             name="password"
             placeholder="Password · 10+ characters"
             minLength={10}
+            maxLength={200}
             required
             autoComplete="current-password"
           />
@@ -224,9 +246,18 @@ export function editThread(
   ).then(() => location.reload());
 }
 export function removeThread(id: string) {
-  return api("conversations/" + id, undefined, "DELETE").then(() =>
-    location.replace("/?new=1"),
-  );
+  if (typeof window !== "undefined" && business) {
+    if (sessionStorage.getItem("last-" + business) === id) {
+      sessionStorage.removeItem("last-" + business);
+    }
+  }
+  return api("conversations/" + id, undefined, "DELETE").then(() => {
+    const token =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : String(Date.now());
+    location.replace("/?new=" + encodeURIComponent(token));
+  });
 }
 export async function upload(
   file: File,
@@ -351,10 +382,12 @@ export function Schedule({
       onSubmit={async (e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
+        const dueMs = Date.parse(String(f.get("due")));
+        if (!Number.isFinite(dueMs)) return;
         set(
           await act("reminders", {
-            label: f.get("label"),
-            due: Date.parse(String(f.get("due"))) / 1000,
+            label: String(f.get("label") ?? "").trim(),
+            due: Math.floor(dueMs / 1000),
             lang,
           }),
         );
@@ -422,14 +455,19 @@ export function Bell() {
                       a === "reschedule"
                         ? prompt("New date and time (YYYY-MM-DDTHH:mm)")
                         : "";
-                    if (d !== null)
+                    if (d === null) return;
+                    if (a === "reschedule") {
+                      const dueMs = Date.parse(d);
+                      if (!Number.isFinite(dueMs)) return;
                       void act(
                         "reminders/" +
                           x.id +
-                          "/" +
-                          a +
-                          (d ? "?due=" + Date.parse(d) / 1000 : ""),
+                          "/reschedule?due=" +
+                          Math.floor(dueMs / 1000),
                       );
+                      return;
+                    }
+                    void act("reminders/" + x.id + "/" + a);
                   }}
                 >
                   {a}

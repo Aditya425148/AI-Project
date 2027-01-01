@@ -90,16 +90,49 @@ function AttachmentPreview({
 function Content() {
   const params = useSearchParams();
   const { session } = useLive();
-  const current =
-    params.get("conversation") ||
-    (!params.has("new") && typeof window !== "undefined"
+  const [promoted, setPromoted] = useState<{ from: string; to: string } | null>(
+    null,
+  );
+  const requestedConversation = params.get("conversation");
+  const newToken = params.get("new");
+  const agent = params.get("agent");
+  const stored =
+    !newToken && typeof window !== "undefined"
       ? sessionStorage.getItem("last-" + session.business)
-      : null);
+      : null;
+  const validStored =
+    stored && session.conversations.some((conv) => conv.id === stored)
+      ? stored
+      : null;
+  useEffect(() => {
+    if (stored && !validStored) {
+      sessionStorage.removeItem("last-" + session.business);
+    }
+  }, [stored, validStored, session.business]);
+  const current = requestedConversation || validStored;
+  const candidateKey =
+    session.business +
+    ":" +
+    (requestedConversation
+      ? "conv:" + requestedConversation
+      : newToken
+        ? "new:" + newToken
+        : "last:" + (current || "empty")) +
+    ":" +
+    (agent || "");
+  const activeKey =
+    promoted && promoted.to === candidateKey ? promoted.from : candidateKey;
   return (
     <Chat
-      key={params.toString()}
+      key={activeKey}
       initial={current}
-      agent={params.get("agent")}
+      agent={agent}
+      onCreate={(id) => {
+        setPromoted({
+          from: activeKey,
+          to: session.business + ":conv:" + id + ":" + (agent || ""),
+        });
+      }}
     />
   );
 }
@@ -113,9 +146,11 @@ export function PromptWorkspace() {
 function Chat({
   initial: original,
   agent,
+  onCreate,
 }: {
   initial: string | null;
   agent: string | null;
+  onCreate: (id: string) => void;
 }) {
   const [initial] = useState(original);
   const { session, refresh, report } = useLive(),
@@ -165,8 +200,16 @@ function Chat({
   function remember(id: string) {
     conversation.current = id;
     sessionStorage.setItem(key, id);
-    if (location.search.includes("new="))
-      window.history.replaceState(window.history.state, "", "/");
+    if (location.search.includes("new=") || !location.search.includes("conversation=")) {
+      onCreate(id);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        "/?conversation=" +
+          encodeURIComponent(id) +
+          (agent ? "&agent=" + encodeURIComponent(agent) : ""),
+      );
+    }
   }
   function release() {
     locked.current = false;
@@ -247,8 +290,13 @@ function Chat({
       )
         .then(restore)
         .catch(() => {
-          if (!abort.signal.aborted)
-            show("Could not load conversation. Reload to retry.");
+          if (!abort.signal.aborted) {
+            if (sessionStorage.getItem(key) === initial) {
+              sessionStorage.removeItem(key);
+            }
+            conversation.current = null;
+            show("Could not load conversation. Start a new chat or reload.");
+          }
         })
         .finally(() => {
           if (!abort.signal.aborted) load(false);
@@ -382,18 +430,38 @@ function Chat({
                     <>
                       <small>
                         SAMVAY AI · {r.mode} ·{" "}
-                        {r.lang === "hi" ? "Hinglish" : "English"}
+                        {r.lang === "hi"
+                          ? /[\u0900-\u097f]/.test(r.answer)
+                            ? "हिन्दी"
+                            : "Hinglish"
+                          : "English"}
                       </small>
                       <div className="space-y-3 leading-6">
-                        {r.answer.split("\n\n").map((p, j) => (
-                          <p key={j}>
-                            {p
-                              .split("**")
-                              .map((s, k) =>
-                                k % 2 ? <strong key={k}>{s}</strong> : s,
-                              )}
-                          </p>
-                        ))}
+                        {r.answer.split(/(```[\s\S]*?```)/g).map((seg, bi) => {
+                          if (seg.startsWith("```") && seg.endsWith("```")) {
+                            const codeBody = seg.replace(/^```[^\n]*\n?/, "").replace(/```$/, "");
+                            return (
+                              <pre
+                                key={bi}
+                                className="overflow-x-auto rounded-xl bg-canvas-muted p-3 text-xs leading-5 font-mono"
+                              >
+                                <code>{codeBody}</code>
+                              </pre>
+                            );
+                          }
+                          return seg
+                            .split("\n\n")
+                            .filter(Boolean)
+                            .map((p, j) => (
+                              <p key={`${bi}-${j}`} className="whitespace-pre-wrap">
+                                {p
+                                  .split("**")
+                                  .map((s, k) =>
+                                    k % 2 ? <strong key={k}>{s}</strong> : s,
+                                  )}
+                              </p>
+                            ));
+                        })}
                       </div>
                       <Sources checks={r.checks} />
                       <details>

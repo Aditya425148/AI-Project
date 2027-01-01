@@ -12,11 +12,12 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import BackgroundTasks, Depends, FastAPI, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import gateway, media
-from .agents import REGISTRY, twin
+from .agents import REGISTRY, agent_states, twin
 from .rules import FIELDS, validate
 from .store import (
     db,
@@ -56,19 +57,23 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-origins = os.getenv(
-    "SAMVAY_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
-).split(",")
+origins = [
+    o.strip().rstrip("/")
+    for o in os.getenv(
+        "SAMVAY_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+    ).split(",")
+    if o.strip()
+] or ["http://localhost:3000", "http://127.0.0.1:3000"]
 
 
 @app.middleware("http")
 async def guard(req: Request, call_next):
-    if req.method != "GET" and (
-        req.headers.get("x-samvay") != "1"
-        or req.headers.get("origin", origins[0]) not in origins
+    origin = req.headers.get("origin", origins[0]).rstrip("/")
+    if req.method not in ("GET", "OPTIONS") and (
+        req.headers.get("x-samvay") != "1" or origin not in origins
     ):
         return JSONResponse({"detail": "forbidden"}, 403)
-    if req.method != "GET" and (
+    if req.method not in ("GET", "OPTIONS") and (
         (req.headers.get("transfer-encoding") and not req.headers.get("content-length"))
         or not req.headers.get("content-length", "0").isdigit()
         or int(req.headers.get("content-length", "0")) > 9_000_000
@@ -80,9 +85,25 @@ async def guard(req: Request, call_next):
     return res
 
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid(req, exc):
-    return JSONResponse({"detail": "invalid_input"}, 422)
+    errors = [
+        {
+            "field": ".".join(str(p) for p in err.get("loc", []) if p != "body"),
+            "message": err.get("msg", ""),
+        }
+        for err in exc.errors()
+    ]
+    return JSONResponse({"detail": "invalid_input", "errors": errors}, 422)
 
 
 def token(req):
@@ -114,9 +135,15 @@ class Input(BaseModel):
 
 
 class Account(Input):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
     login: str = Field(pattern=r"^[a-zA-Z0-9_.@-]{3,80}$")
     password: str = Field(min_length=10, max_length=200)
     create: bool = Field(False, alias="register")
+
+    @field_validator("login", mode="before")
+    @classmethod
+    def strip_login(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 
 class Profile(Input):
@@ -279,6 +306,7 @@ def workspace(s=AUTH):
     with db() as d:
         user = one(d, "select login,profile from users where id=?", s["owner"])
         b = s["business"]
+        cur_snap = snapshot(d, b)
         return {
             "login": user["login"],
             "profile": unseal(user["profile"]),
@@ -286,9 +314,11 @@ def workspace(s=AUTH):
             "businesses": rows(
                 d, "select id,label,version from businesses where owner=?", s["owner"]
             ),
-            "snapshot": snapshot(d, b),
+            "snapshot": cur_snap,
             "fields": FIELDS,
-            "proposals": records(d, b, "proposal"),
+            "proposals": [
+                p for p in records(d, b, "proposal") if p.get("version") == cur_snap["version"]
+            ],
             "versions": [
                 snapshot(d, b, x[0])
                 for x in d.execute(
@@ -338,6 +368,8 @@ def confirm(id: str, x: Change, b=B):
         if not changes:
             fail("empty_changes")
         proposal = record(d, b, "proposal", x.proposal) if x.proposal else {}
+        if x.proposal and proposal.get("version") != snap["version"]:
+            fail("stale_version", 409)
         if x.evidence:
             one(
                 d,
@@ -365,10 +397,25 @@ def confirm(id: str, x: Change, b=B):
             "update businesses set version=?,label=coalesce(?,label) where id=?",
             (v, changes.get("name"), b),
         )
-        d.execute(
-            "delete from records where b=? and kind='proposal' and id=?",
-            (b, x.proposal),
-        )
+        if x.proposal:
+            d.execute(
+                "delete from records where b=? and kind='proposal' and id=?",
+                (b, x.proposal),
+            )
+            conv_id = proposal.get("conversation", x.proposal)
+            current = d.execute(
+                "select checkpoint from conversations where id=? and b=?",
+                (conv_id, b),
+            ).fetchone()
+            if current:
+                step = unseal(current["checkpoint"])
+                for k in ("refs", "checks", "inputs", "pending", "pending_tasks", "artifacts", "docs_sig", "docs_facts"):
+                    step.pop(k, None)
+                step["version"] = v
+                d.execute(
+                    "update conversations set checkpoint=? where id=? and b=?",
+                    (seal(step), conv_id, b),
+                )
         invalidate(d, b, changes)
         return snapshot(d, b)
 
@@ -376,17 +423,51 @@ def confirm(id: str, x: Change, b=B):
 @app.delete("/api/proposals/{id}")
 def reject(id: str, b=B):
     with db(True) as d:
+        row = d.execute(
+            "select body from records where b=? and id=? and kind='proposal'",
+            (b, id),
+        ).fetchone()
+        conv_id = (unseal(row["body"]).get("conversation") if row else None) or id
         d.execute("delete from records where b=? and id=? and kind='proposal'", (b, id))
-        current = one(
-            d, "select checkpoint from conversations where id=? and b=?", id, b
-        )
-        step = unseal(current["checkpoint"])
-        for k in ("refs", "checks", "inputs", "pending"):
-            step.pop(k, None)
-        d.execute(
-            "update conversations set checkpoint=? where id=? and b=?",
-            (seal(step), id, b),
-        )
+        current = d.execute(
+            "select checkpoint from conversations where id=? and b=?", (conv_id, b)
+        ).fetchone()
+        if not row and not current:
+            fail("forbidden", 403)
+        if current:
+            step = unseal(current["checkpoint"])
+            prop_body = unseal(row["body"]) if row else {}
+            old_pending = step.get("pending")
+            summary = step.get("semantic_summary")
+            old_last_q = (
+                summary.get("last_question_field") if isinstance(summary, dict) else None
+            )
+            if isinstance(summary, dict):
+                summary["pending_confirmation"] = False
+                summary["last_question_field"] = None
+            step["pending_confirmation"] = False
+            prop_ver = prop_body.get("version")
+            if isinstance(step.get("provisional_refs"), dict):
+                drop_keys = set((prop_body.get("changes") or {}).keys())
+                if old_pending:
+                    drop_keys.add(old_pending)
+                if old_last_q:
+                    drop_keys.add(old_last_q)
+                if prop_ver is None or step.get("provisional_version") == prop_ver:
+                    step.pop("provisional_refs", None)
+                    step.pop("provisional_version", None)
+                else:
+                    for dk in drop_keys:
+                        step["provisional_refs"].pop(dk, None)
+                    if not step["provisional_refs"]:
+                        step.pop("provisional_refs", None)
+                        step.pop("provisional_version", None)
+            for k in ("refs", "checks", "inputs", "pending", "pending_tasks", "artifacts", "docs_sig", "docs_facts"):
+                step.pop(k, None)
+            d.execute(
+                "update conversations set checkpoint=? where id=? and b=?",
+                (seal(step), conv_id, b),
+            )
     return {}
 
 
@@ -417,6 +498,10 @@ def rename(id: str, x: History, b=B):
 @app.delete("/api/conversations/{id}")
 def delete_thread(id: str, b=B):
     with db(True) as d:
+        d.execute(
+            "update runs set status='cancelled' where c=? and b=? and status in ('queued','running')",
+            (id, b),
+        )
         d.execute("delete from conversations where b=? and id=?", (b, id))
         d.execute("delete from records where b=? and id=? and kind='proposal'", (b, id))
     return {}
@@ -525,7 +610,7 @@ def stream(id: str, req: Request, s=AUTH):
                         + "\n\n"
                     )
                 return
-            await asyncio.sleep(0.1)
+            await asyncio.sleep(0.05 if data else 0.2)
 
     return StreamingResponse(
         generate(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"}
@@ -556,6 +641,7 @@ def registry(b=B):
                 {k: v for k, v in a.items() if k not in ("fn", "params")}
                 for a in REGISTRY.values()
             ],
+            "states": agent_states(),
             "activity": [
                 dict(unseal(x["payload"]), stamp=x["stamp"]) for x in activity
             ],

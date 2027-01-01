@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
 
+const backendUrl = (
+  process.env.SAMVAY_BACKEND || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination:
-          (process.env.SAMVAY_BACKEND || "http://127.0.0.1:8000") +
-          "/api/:path*",
+        destination: backendUrl + "/api/:path*",
       },
     ];
   },

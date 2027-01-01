@@ -159,8 +159,8 @@ function Switcher() {
       </select>
       <button
         onClick={() => {
-          const label = prompt("Name for this workspace");
-          if (label) void change("businesses", { label });
+          const label = prompt("Name for this workspace")?.trim();
+          if (label) void change("businesses", { label: label.slice(0, 90) });
         }}
       >
         + New business
@@ -691,6 +691,7 @@ export function Profile() {
         <h2>{session.login}</h2>
         <input
           name="name"
+          maxLength={80}
           defaultValue={session.profile.name}
           placeholder="Display name"
         />
