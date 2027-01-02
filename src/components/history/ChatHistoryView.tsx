@@ -86,7 +86,7 @@ function ConversationHistoryRow({
                   }
                 }}
                 autoFocus
-                className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
               <button
                 type="submit"
@@ -331,7 +331,7 @@ export function ChatHistoryView() {
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder={tHistory("searchPlaceholder")}
           aria-label={tHistory("searchPlaceholder")}
-          className="w-full rounded-md border border-edge bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="w-full rounded-md border border-edge bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
         {searchQuery && (
           <button

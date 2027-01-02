@@ -130,7 +130,7 @@ export function UnifiedActionPlanSection({
                         e.target.value as ActionTaskStatus
                       )
                     }
-                    className="rounded border border-edge bg-canvas px-2 py-1 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                    className="rounded border border-edge bg-canvas px-2 py-1 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {ACTION_TASK_STATUSES.map((st) => (
                       <option key={st} value={st}>

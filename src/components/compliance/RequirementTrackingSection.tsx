@@ -82,7 +82,7 @@ export function RequirementTrackingSection({
             )
           }
           aria-label={tComp("requirements.filterApplicability")}
-          className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <option value="all">
             {tComp("requirements.allApplicability")}
@@ -100,7 +100,7 @@ export function RequirementTrackingSection({
             setDepartmentFilter(e.target.value as AgentRegistryKey | "all")
           }
           aria-label={tComp("requirements.filterDepartment")}
-          className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <option value="all">{tComp("requirements.allDepartments")}</option>
           {AGENT_REGISTRY.map((agent) => (

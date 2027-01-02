@@ -1,10 +1,8 @@
+import {Agents} from "@/components/WorkspaceViews"
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AGENT_REGISTRY, getAgentById } from "@/config/agents";
-import { AgentPageClient } from "@/components/agents/AgentPageClient";
 import { AppShell } from "@/components/layout/AppShell";
-import { AgentDetails } from "@/components/agents/AgentDetails";
 
 export function generateStaticParams() {
   return AGENT_REGISTRY.map((agent) => ({
@@ -48,15 +46,5 @@ export default async function AgentDetailPage({
     notFound();
   }
 
-  return (
-    <Suspense
-      fallback={
-        <AppShell activeNavId="agents" activeConversationId={null}>
-          <AgentDetails agent={agent} activeConversationId={null} />
-        </AppShell>
-      }
-    >
-      <AgentPageClient agent={agent} />
-    </Suspense>
-  );
+return <AppShell activeNavId="agents"><Agents focus={agent.id}/></AppShell>
 }

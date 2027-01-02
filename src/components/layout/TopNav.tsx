@@ -6,11 +6,8 @@ import { useTranslations } from "next-intl";
 import { PROFILE_MENU_OPTIONS } from "@/config/navigation";
 import { useLocaleSwitcher } from "@/components/providers/LocaleProvider";
 import { SUPPORTED_LOCALES } from "@/i18n/types";
-import {
-  getInitialsFromName,
-  useUserProfileStore,
-} from "@/lib/userProfileStore";
-import { NotificationCentre } from "./NotificationCentre";
+import { getInitialsFromName } from "@/lib/userProfileStore";
+import { api, Bell, useLive } from "@/lib/live";
 import { SamvayLogo } from "./SamvayLogo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -30,13 +27,13 @@ export function TopNav({
   const tNav = useTranslations("navigation");
   const tCommon = useTranslations("common");
   const { locale, setLocale } = useLocaleSwitcher();
-  const userAccount = useUserProfileStore();
-
-  const displayName = userAccount.personal.full_name ?? tNav("profile.name");
-  const displayEmail = userAccount.personal.email;
+  const { session } = useLive();
+  const displayName = session.profile.name || session.login;
+  const displayEmail = session.businesses.find(
+    (b) => b.id === session.business,
+  )?.label;
   const displayInitials = getInitialsFromName(displayName);
-  const avatarDataUrl = userAccount.personal.avatar_data_url;
-
+  const avatarDataUrl = null;
   const [profileOpen, setProfileOpen] = useState(false);
   const [profileNotice, setProfileNotice] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -80,15 +77,17 @@ export function TopNav({
 
   return (
     <header className="sticky top-0 z-30">
-      <div className="mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
-        {/* LEFT — Brand identity + hamburger sidebar collapse/expand trigger */}
+      <div className="mx-auto flex h-16 items-center justify-between gap-3 px-3 sm:px-5">
+        {/* LEFT — Brand identity + sidebar collapse/expand trigger */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 rounded-lg"
+            aria-label={tCommon("brand.name")}
+            title={sidebarCollapsed ? tCommon("brand.name") : undefined}
+            className="flex min-w-0 items-center gap-2.5 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
           >
             <SamvayLogo size={32} />
-            <div className="min-w-0">
+            <div className={sidebarCollapsed ? "hidden" : "min-w-0"}>
               <span className="block truncate text-sm font-semibold tracking-wider text-ink leading-tight">
                 {tCommon("brand.name")}
               </span>
@@ -104,33 +103,37 @@ export function TopNav({
             aria-expanded={!sidebarCollapsed || mobileSidebarOpen}
             aria-label={tNav("menuButtonLabel")}
             title={tNav("menuButtonLabel")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-edge bg-card/90 text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-edge bg-card text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.75"
+              strokeWidth="1.6"
               strokeLinecap="round"
+              strokeLinejoin="round"
               className="h-4 w-4"
             >
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
+              <path d="M8 5v14" />
+              {sidebarCollapsed ? (
+                <path d="m13 9 3 3-3 3" />
+              ) : (
+                <path d="m16 9-3 3 3 3" />
+              )}
             </svg>
           </button>
         </div>
 
         {/* RIGHT — Notifications (bell), Theme toggle, Language selector, Circular initials avatar */}
         <div className="flex shrink-0 items-center gap-2">
-          <NotificationCentre />
+          <Bell />
           <ThemeToggle />
 
           <div
             role="group"
             aria-label={tNav("language.label")}
-            className="inline-flex items-center rounded-lg border border-edge bg-card/90 p-0.5"
+            className="inline-flex items-center rounded-lg border border-edge bg-card p-0.5"
           >
             {SUPPORTED_LOCALES.map((loc) => {
               const active = locale === loc;
@@ -163,7 +166,7 @@ export function TopNav({
               aria-haspopup="menu"
               aria-label={tNav("profile.menuLabel")}
               title={displayName}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-card/90 text-xs font-semibold text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-edge bg-card text-xs font-semibold text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {avatarDataUrl ? (
                 <span
@@ -223,7 +226,10 @@ export function TopNav({
                         key={option.id}
                         type="button"
                         role="menuitem"
-                        onClick={() => setProfileNotice(true)}
+                        onClick={async () => {
+                          await api("session", undefined, "DELETE");
+                          location.reload();
+                        }}
                         className="flex w-full items-center px-3.5 py-1.5 text-left text-xs text-ink-secondary transition-colors hover:bg-canvas hover:text-ink"
                       >
                         {tNav(`profile.options.${option.labelKey}`)}

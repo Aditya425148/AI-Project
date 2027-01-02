@@ -95,7 +95,7 @@ export function DocumentDetailsView({
                   value={nameDraft}
                   onChange={(e) => setNameDraft(e.target.value)}
                   autoFocus
-                  className="w-full sm:w-auto sm:min-w-[240px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="w-full sm:w-auto sm:min-w-[240px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
                 <button
                   type="submit"
@@ -285,7 +285,7 @@ export function DocumentDetailsView({
                   key={def.gene_id}
                   className={`flex cursor-pointer items-center gap-2.5 rounded border px-3 py-2 text-xs transition-colors ${
                     checked
-                      ? "border-accent/50 bg-accent-soft/50 font-medium text-accent-ink"
+                      ? "border-accent bg-accent-soft font-medium text-accent-ink"
                       : "border-edge bg-canvas text-ink-secondary hover:border-edge-strong"
                   }`}
                 >
@@ -386,7 +386,7 @@ export function DocumentDetailsView({
                             [field.id]: e.target.value,
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-edge bg-card px-3 py-1.5 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                        className="mt-1 w-full rounded-md border border-edge bg-card px-3 py-1.5 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       />
                     </div>
 

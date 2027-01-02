@@ -19,7 +19,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={actionLabel}
       title={actionLabel}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-edge bg-card/90 text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+      className="flex h-9 w-9 items-center justify-center rounded-lg border border-edge bg-card text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {isDark ? (
         <svg

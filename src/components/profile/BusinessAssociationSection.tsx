@@ -69,7 +69,7 @@ export function BusinessAssociationSection({
               <article
                 key={prof.id}
                 className={`rounded-lg border bg-card p-5 space-y-4 ${
-                  isActive ? "border-accent/50" : "border-edge"
+                  isActive ? "border-accent" : "border-edge"
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

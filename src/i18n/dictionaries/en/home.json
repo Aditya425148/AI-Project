@@ -1,11 +1,18 @@
 {
   "welcomeHeading": "Your Business. Every Department. One Conversation.",
+  "titleSteps": {
+    "business": "Your Business.",
+    "department": "Every Department.",
+    "conversation": "One Conversation."
+  },
   "supportingText": "How can we help your business?",
   "voice": {
     "idleLabel": "Tap to speak",
     "idleHint": "Ask your question by voice, or type below",
     "listeningLabel": "Listening... Speak now",
     "speakingLabel": "Hearing your voice...",
+    "processingLabel": "Processing your recording...",
+    "completedLabel": "Voice captured",
     "stopLabel": "Stop recording",
     "unsupportedError": "Voice typing is not supported in this browser. Please type your question below.",
     "permissionError": "Microphone access was blocked. Please allow microphone access or type your question below.",
@@ -13,8 +20,9 @@
   },
   "prompt": {
     "label": "Ask a question for your business",
-    "placeholder": "Type your question here... (for example, GST, food license, or shop registration)",
+    "placeholder": "Ask SAMVAY AI",
     "attachDocument": "Attach file",
+    "thinkMode": "Think",
     "submit": "Send",
     "attachedHeading": "Attached files",
     "draftCaptured": {

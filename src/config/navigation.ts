@@ -5,9 +5,8 @@ export interface NavItemConfig {
     | "myBusiness"
     | "agents"
     | "digitalTwin"
-    | "documents"
-    | "compliance"
-    | "activity";
+    | "documents";
+  purposeKey: "home" | "myBusiness" | "agents" | "digitalTwin" | "documents";
   href: string;
   implemented: boolean;
 }
@@ -25,43 +24,36 @@ export const TOP_NAVIGATION_ITEMS: readonly NavItemConfig[] = [
   {
     id: "home",
     labelKey: "home",
+    purposeKey: "home",
     href: "/",
     implemented: true,
   },
   {
     id: "my-business",
     labelKey: "myBusiness",
+    purposeKey: "myBusiness",
     href: "/my-business",
     implemented: true,
   },
   {
     id: "agents",
     labelKey: "agents",
+    purposeKey: "agents",
     href: "/agents",
     implemented: true,
   },
   {
     id: "digital-twin",
     labelKey: "digitalTwin",
+    purposeKey: "digitalTwin",
     href: "/digital-twin",
     implemented: true,
   },
   {
     id: "documents",
     labelKey: "documents",
+    purposeKey: "documents",
     href: "/documents",
-    implemented: true,
-  },
-  {
-    id: "compliance",
-    labelKey: "compliance",
-    href: "/compliance",
-    implemented: true,
-  },
-  {
-    id: "activity",
-    labelKey: "activity",
-    href: "/activity",
     implemented: true,
   },
 ] as const;

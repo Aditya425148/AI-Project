@@ -1,36 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <defs>
-    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 120) scale(460)">
-      <stop stop-color="#ECE9E2" stop-opacity="0.85" />
-      <stop offset="1" stop-color="#F8F7F3" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 500) scale(440)">
-      <stop stop-color="#E8DFE1" stop-opacity="0.55" />
-      <stop offset="1" stop-color="#F8F7F3" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#F8F7F3" />
-  <rect width="1200" height="630" fill="url(#glowLeft)" />
-  <rect width="1200" height="630" fill="url(#glowRight)" />
-
-  <rect x="88" y="88" width="1024" height="454" rx="28" fill="#FFFFFF" stroke="#E5E1DC" stroke-width="2" />
+  <rect width="1200" height="630" fill="#151515" />
+  <rect x="88" y="88" width="1024" height="454" rx="28" fill="#3C415C" stroke="#B4A5A5" stroke-width="2" />
 
   <g transform="translate(152 152)">
-    <rect x="2" y="2" width="76" height="76" rx="18" fill="#F8F7F3" stroke="#E5E1DC" stroke-width="2.5" />
-    <path d="M55 22.5H33.75C26.25 22.5 22.5 26.5 22.5 31.5C22.5 36.5 26.5 40 34.5 40H40" stroke="#292725" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M25 57.5H46.25C53.75 57.5 57.5 53.5 57.5 48.5C57.5 43.5 53.5 40 45.5 40H40" stroke="#713B46" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="40" cy="40" r="5" fill="#713B46" />
+    <rect x="2" y="2" width="76" height="76" rx="18" fill="#301B3F" stroke="#B4A5A5" stroke-width="2.5" />
+    <path d="M55 22.5H33.75C26.25 22.5 22.5 26.5 22.5 31.5C22.5 36.5 26.5 40 34.5 40H40" stroke="#B4A5A5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M25 57.5H46.25C53.75 57.5 57.5 53.5 57.5 48.5C57.5 43.5 53.5 40 45.5 40H40" stroke="#301B3F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="40" cy="40" r="5" fill="#301B3F" />
 
-    <text x="104" y="34" fill="#292725" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="2">SAMVAY AI</text>
-    <text x="104" y="64" fill="#77736F" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="500">Business-Government Mediation</text>
+    <text x="104" y="34" fill="#B4A5A5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="2">SAMVAY AI</text>
+    <text x="104" y="64" fill="#B4A5A5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="500">Business-Government Mediation</text>
   </g>
 
-  <text x="152" y="328" fill="#292725" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">Your Business. Every Department.</text>
-  <text x="152" y="388" fill="#713B46" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">One Conversation.</text>
-  <text x="152" y="446" fill="#5B5753" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24">Multilingual AI-powered regulatory guidance, readiness, and documentation.</text>
+  <text x="152" y="328" fill="#B4A5A5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">Your Business. Every Department.</text>
+  <text x="152" y="388" fill="#301B3F" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">One Conversation.</text>
+  <text x="152" y="446" fill="#B4A5A5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24">Multilingual AI-powered regulatory guidance, readiness, and documentation.</text>
 
   <g transform="translate(152 482)">
-    <rect width="144" height="32" rx="16" fill="#F5EDEF" stroke="#E2D4D7" />
-    <text x="72" y="21" text-anchor="middle" fill="#713B46" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">English / हिंदी</text>
+    <rect width="144" height="32" rx="16" fill="#301B3F" stroke="#B4A5A5" />
+    <text x="72" y="21" text-anchor="middle" fill="#B4A5A5" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">English / Hindi</text>
   </g>
 </svg>

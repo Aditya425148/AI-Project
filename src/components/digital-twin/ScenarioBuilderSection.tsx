@@ -128,7 +128,7 @@ export function ScenarioBuilderSection({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={tTwin("builder.titlePlaceholder")}
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function ScenarioBuilderSection({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={tTwin("builder.descriptionPlaceholder")}
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@ export function ScenarioBuilderSection({
                 onChange={(e) =>
                   updateChange("annual_turnover", e.target.value || null)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -186,7 +186,7 @@ export function ScenarioBuilderSection({
                 onChange={(e) =>
                   updateChange("investment", e.target.value || null)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>
@@ -213,7 +213,7 @@ export function ScenarioBuilderSection({
                 onChange={(e) =>
                   updateChange("production_capacity", e.target.value || null)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -232,7 +232,7 @@ export function ScenarioBuilderSection({
                 onChange={(e) =>
                   updateChange("employee_count", e.target.value || null)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>
@@ -255,7 +255,7 @@ export function ScenarioBuilderSection({
                         : 0,
                   }));
                 }}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {PREMISES_MODES.map((mode) => (
                   <option key={mode} value={mode}>
@@ -280,7 +280,7 @@ export function ScenarioBuilderSection({
                     Math.max(0, Number.parseInt(e.target.value || "0", 10) || 0)
                   )
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>
@@ -300,7 +300,7 @@ export function ScenarioBuilderSection({
               onChange={(e) =>
                 updateChange("location_premises", e.target.value || null)
               }
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
 
@@ -319,7 +319,7 @@ export function ScenarioBuilderSection({
               onChange={(e) =>
                 updateChange("business_activities", e.target.value || null)
               }
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
         </div>

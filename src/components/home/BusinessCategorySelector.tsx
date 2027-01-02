@@ -12,6 +12,8 @@ interface BusinessCategorySelectorProps {
   onSelectCategory: (categoryId: BusinessCategoryId | null) => void;
   businessDescription: string;
   onChangeBusinessDescription: (value: string) => void;
+  compact?: boolean;
+  compactLabel?: string;
 }
 
 export function BusinessCategorySelector({
@@ -19,6 +21,8 @@ export function BusinessCategorySelector({
   onSelectCategory,
   businessDescription,
   onChangeBusinessDescription,
+  compact = false,
+  compactLabel,
 }: BusinessCategorySelectorProps) {
   const tCategories = useTranslations("categories");
   const tCommon = useTranslations("common");
@@ -86,26 +90,54 @@ export function BusinessCategorySelector({
         onClick={() => setPopoverOpen((prev) => !prev)}
         aria-expanded={popoverOpen}
         aria-haspopup="dialog"
-        className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-          selectedCategory || businessDescription.trim().length > 0
-            ? "border-accent bg-accent-soft/60 text-accent-ink"
-            : "border-edge bg-canvas text-ink-secondary hover:border-edge-strong hover:bg-canvas-muted hover:text-ink"
-        }`}
+        aria-label={compact ? tCategories("sectionLabel") : undefined}
+        title={compact ? tCategories("sectionLabel") : undefined}
+        className={
+          compact
+            ? `inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm transition-colors ${
+                selectedCategory || businessDescription.trim().length > 0
+                  ? "text-accent-ink"
+                  : "text-ink-secondary hover:bg-canvas-muted hover:text-ink"
+              }`
+            : `inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                selectedCategory || businessDescription.trim().length > 0
+                  ? "border-accent bg-accent-soft text-accent-ink"
+                  : "border-edge bg-canvas text-ink-secondary hover:border-edge-strong hover:bg-canvas-muted hover:text-ink"
+              }`
+        }
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          className="h-3.5 w-3.5 shrink-0"
-        >
-          <rect x="2" y="2" width="5" height="5" rx="1" />
-          <rect x="9" y="2" width="5" height="5" rx="1" />
-          <rect x="2" y="9" width="5" height="5" rx="1" />
-          <rect x="9" y="9" width="5" height="5" rx="1" />
-        </svg>
-        <span className="max-w-[160px] truncate">{selectedLabel}</span>
+        {compact ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5 shrink-0"
+          >
+            <path d="M8 8.5A3.5 3.5 0 0 1 11.5 5h1A3.5 3.5 0 0 1 16 8.5v1a3.5 3.5 0 0 1 2.5 3.35V15a3.5 3.5 0 0 1-3.5 3.5h-6A3.5 3.5 0 0 1 5.5 15v-2.15A3.5 3.5 0 0 1 8 9.5v-1Z" />
+            <path d="M8 12h.01M16 12h.01M9 15.5c1.8 1.1 4.2 1.1 6 0" />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            className="h-3.5 w-3.5 shrink-0"
+          >
+            <rect x="2" y="2" width="5" height="5" rx="1" />
+            <rect x="9" y="2" width="5" height="5" rx="1" />
+            <rect x="2" y="9" width="5" height="5" rx="1" />
+            <rect x="9" y="9" width="5" height="5" rx="1" />
+          </svg>
+        )}
+        <span className={compact ? "hidden sm:inline" : "max-w-[160px] truncate"}>
+          {compact ? compactLabel : selectedLabel}
+        </span>
       </button>
 
       {popoverOpen && (
@@ -140,7 +172,7 @@ export function BusinessCategorySelector({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={tCategories("searchPlaceholder")}
             aria-label={tCategories("searchPlaceholder")}
-            className="w-full rounded-md border border-edge bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="w-full rounded-md border border-edge bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
 
           <ul
@@ -218,7 +250,7 @@ export function BusinessCategorySelector({
                   value={businessDescription}
                   onChange={(e) => onChangeBusinessDescription(e.target.value)}
                   placeholder={tCategories("customDescription.placeholder")}
-                  className="w-full resize-none rounded-md border border-edge bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="w-full resize-none rounded-md border border-edge bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
                 <div className="flex justify-end">
                   <button

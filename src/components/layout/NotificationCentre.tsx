@@ -245,7 +245,7 @@ export function NotificationCentre() {
         aria-haspopup="dialog"
         aria-label={tActivity("notifications.buttonLabel")}
         title={tActivity("notifications.buttonLabel")}
-        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-edge bg-card/90 text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted"
+        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-edge bg-card text-ink transition-colors hover:border-edge-strong hover:bg-canvas-muted"
       >
         <svg
           aria-hidden="true"
@@ -274,7 +274,7 @@ export function NotificationCentre() {
           className="samvay-toast-stack-enter fixed inset-x-3 top-[4.5rem] z-50 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-[420px]"
         >
           {/* Floating compact header strip */}
-          <div className="mb-2.5 rounded-2xl border border-edge bg-card/95 px-4 py-3 shadow-[var(--shadow-popover)] backdrop-blur-md">
+          <div className="mb-2.5 rounded-2xl border border-edge bg-card px-4 py-3 shadow-[var(--shadow-popover)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <h2 className="text-[15px] font-semibold text-ink">

@@ -1,0 +1,86 @@
+.live {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.live h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+.live small,
+.live label {
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  padding: 1.15rem;
+  min-width: 0;
+}
+.live button,
+.live .chip,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin: 0.12rem 0;
+}
+.live button:hover,
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--edge-active);
+}
+.live .solid,
+.live button[aria-pressed="true"] {
+  background: var(--btn-solid);
+  color: var(--btn-solid-text);
+}
+.live input,
+.live select,
+.live textarea {
+  max-width: 100%;
+  border: 1px solid var(--edge-strong);
+  border-radius: 0.6rem;
+  background: var(--canvas);
+  padding: 0.5rem;
+  color: var(--ink);
+  min-width: 0;
+}
+.live summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.live pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+  max-height: 22rem;
+  overflow: auto;
+}
+.live button:disabled {
+  opacity: 0.45;
+}
+.thread {
+  height: calc(100dvh - 8.7rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+}
+@media (max-width: 640px) {
+  .thread {
+    height: calc(100dvh - 7.3rem);
+  }
+  .panel {
+    padding: 0.8rem;
+  }
+}

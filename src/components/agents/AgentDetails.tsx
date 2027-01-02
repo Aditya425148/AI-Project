@@ -325,7 +325,7 @@ export function AgentDetails({
 
               <form
                 onSubmit={handleSubmit}
-                className="rounded-md border border-edge bg-card shadow-[var(--shadow-card)] transition-colors focus-within:border-accent/55 focus-within:ring-2 focus-within:ring-accent/15"
+              className="rounded-md border border-edge bg-canvas transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
               >
                 <label htmlFor={promptInputId} className="sr-only">
                   {tAgents("detailPage.promptPlaceholder")}

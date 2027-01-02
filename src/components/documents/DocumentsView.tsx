@@ -184,7 +184,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
               id="docs-profile-switcher"
               value={activeProfile.id}
               onChange={(e) => setActiveBusinessProfile(e.target.value)}
-              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {profiles.map((prof) => {
                 const name =
@@ -323,7 +323,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={tDocs("list.searchPlaceholder")}
             aria-label={tDocs("list.searchPlaceholder")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 sm:col-span-2 lg:col-span-1"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:col-span-2 lg:col-span-1"
           />
 
           <select
@@ -332,7 +332,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
               setCategoryFilter(e.target.value as DocumentCategory | "all")
             }
             aria-label={tDocs("list.columns.category")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">{tDocs("categories.all")}</option>
             {DOCUMENT_CATEGORIES.map((cat) => (
@@ -350,7 +350,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
               )
             }
             aria-label={tDocs("list.columns.status")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">{tDocs("statuses.all")}</option>
             {DOCUMENT_STATUSES.map((st) => (
@@ -366,7 +366,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
               setSortOrder(e.target.value as "newest" | "oldest")
             }
             aria-label={tDocs("list.columns.uploaded")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="newest">{tDocs("list.sortNewest")}</option>
             <option value="oldest">{tDocs("list.sortOldest")}</option>
@@ -413,7 +413,7 @@ export function DocumentsView({ selectedDocumentId }: DocumentsViewProps) {
                               if (e.key === "Escape") setRenamingId(null);
                             }}
                             autoFocus
-                            className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                            className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           />
                           <button
                             type="submit"

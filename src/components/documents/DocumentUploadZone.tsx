@@ -187,7 +187,7 @@ export function DocumentUploadZone({ profileId }: DocumentUploadZoneProps) {
             onChange={(e) =>
               setSelectedCategory(e.target.value as DocumentCategory)
             }
-            className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {DOCUMENT_CATEGORIES.map((category) => (
               <option key={category} value={category}>

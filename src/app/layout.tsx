@@ -3,6 +3,7 @@ import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/themeStore";
 import "./globals.css";
+import "./live.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://samvay.ai"),

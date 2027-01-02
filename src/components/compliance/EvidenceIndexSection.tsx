@@ -116,7 +116,7 @@ export function EvidenceIndexSection({
         onChange={(e) => setSearch(e.target.value)}
         placeholder={tComp("evidenceIndex.searchPlaceholder")}
         aria-label={tComp("evidenceIndex.searchPlaceholder")}
-        className="w-full rounded-md border border-edge bg-card px-3.5 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+        className="w-full rounded-md border border-edge bg-card px-3.5 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       />
 
       {filtered.length === 0 ? (

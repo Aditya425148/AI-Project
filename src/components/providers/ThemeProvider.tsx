@@ -38,9 +38,6 @@ interface ThemeContextValue {
 interface FallbackInkState {
   id: number;
   targetTheme: AppTheme;
-  x: number;
-  y: number;
-  endSize: number;
   stage: "spread" | "fade";
 }
 
@@ -74,28 +71,6 @@ function isReducedMotionPreferred(): boolean {
   } catch {
     return false;
   }
-}
-
-function resolveOrigin(
-  eventOrOrigin?: ReactMouseEvent<HTMLElement> | ThemeOrigin
-): ThemeOrigin {
-  if (typeof window === "undefined") {
-    return { x: 0, y: 0 };
-  }
-
-  if (!eventOrOrigin) {
-    return { x: Math.max(window.innerWidth - 72, 24), y: 32 };
-  }
-
-  if ("currentTarget" in eventOrOrigin) {
-    const rect = eventOrOrigin.currentTarget.getBoundingClientRect();
-    return {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2,
-    };
-  }
-
-  return eventOrOrigin;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -136,7 +111,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (nextTheme === theme) return;
 
       const root = document.documentElement;
-      const origin = resolveOrigin(explicitOrigin);
+      void explicitOrigin;
 
       if (isReducedMotionPreferred()) {
         activeTransitionRef.current?.skipTransition();
@@ -148,12 +123,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const maxX = Math.max(origin.x, window.innerWidth - origin.x);
-      const maxY = Math.max(origin.y, window.innerHeight - origin.y);
-      const maxRadius = Math.hypot(maxX, maxY);
-      const startSize = 24;
-      const endSize = Math.ceil(maxRadius / 0.25);
-
       const doc = document as DocumentWithViewTransition;
 
       if (typeof doc.startViewTransition === "function") {
@@ -161,10 +130,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         clearFallbackTimers();
         setFallbackInk(null);
 
-        root.style.setProperty("--ink-x", `${origin.x}px`);
-        root.style.setProperty("--ink-y", `${origin.y}px`);
-        root.style.setProperty("--ink-start-size", `${startSize}px`);
-        root.style.setProperty("--ink-end-size", `${endSize}px`);
         root.classList.add("theme-ink-transition");
         setIsTransitioning(true);
 
@@ -191,7 +156,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // Lightweight non-View-Transitions fallback using CSS ink spread wash
+      // Soft organic cloud dissolve fallback for browsers without View Transitions.
       clearFallbackTimers();
       setIsTransitioning(true);
       const transitionId = Date.now();
@@ -200,9 +165,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setFallbackInk({
         id: transitionId,
         targetTheme: nextTheme,
-        x: origin.x,
-        y: origin.y,
-        endSize,
         stage: "spread",
       });
 
@@ -232,9 +194,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(
     (eventOrOrigin?: ReactMouseEvent<HTMLElement> | ThemeOrigin) => {
+      void eventOrOrigin;
       const nextTheme: AppTheme = theme === "dark" ? "light" : "dark";
-      const origin = resolveOrigin(eventOrOrigin);
-      setTheme(nextTheme, origin);
+      setTheme(nextTheme);
     },
     [setTheme, theme]
   );
@@ -253,14 +215,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
             fallbackInk.stage === "fade" ? "opacity-0" : "opacity-100"
           }`}
           style={{
-            backgroundColor:
-              fallbackInk.targetTheme === "dark" ? "#171615" : "#f8f7f3",
-            ["--ink-x" as string]: `${fallbackInk.x}px`,
-            ["--ink-y" as string]: `${fallbackInk.y}px`,
-            ["--ink-start-size" as string]: "24px",
-            ["--ink-end-size" as string]: `${fallbackInk.endSize}px`,
+            ["--theme-transition-color" as string]:
+              fallbackInk.targetTheme === "dark" ? "#151515" : "#f8f7f3",
           }}
-        />
+        >
+          <span className="theme-cloud-transition-shape" />
+          <span className="theme-cloud-transition-shape" />
+        </div>
       )}
     </ThemeContext.Provider>
   );

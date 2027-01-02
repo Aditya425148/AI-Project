@@ -185,7 +185,7 @@ export function ConflictManagementSection({
                       value={clarificationNote}
                       onChange={(e) => setClarificationNote(e.target.value)}
                       placeholder={tDocs("conflicts.clarificationPlaceholder")}
-                      className="w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                      className="w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     />
                     <div className="flex items-center gap-2">
                       <button
@@ -222,7 +222,7 @@ export function ConflictManagementSection({
                       value={resolutionNote}
                       onChange={(e) => setResolutionNote(e.target.value)}
                       placeholder={tDocs("conflicts.resolutionNotePlaceholder")}
-                      className="w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                      className="w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     />
                     <div className="flex items-center gap-2">
                       <button

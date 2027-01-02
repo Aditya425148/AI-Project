@@ -169,7 +169,7 @@ export function ActivityOverviewSection({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={tActivity("filters.searchPlaceholder")}
             aria-label={tActivity("filters.searchPlaceholder")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 sm:col-span-2"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:col-span-2"
           />
 
           <select
@@ -178,7 +178,7 @@ export function ActivityOverviewSection({
               setCategoryFilter(e.target.value as ActivityCategory | "all")
             }
             aria-label={tActivity("categories.all")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">{tActivity("categories.all")}</option>
             {ACTIVITY_CATEGORIES.map((cat) => (
@@ -194,7 +194,7 @@ export function ActivityOverviewSection({
               setDepartmentFilter(e.target.value as AgentRegistryKey | "all")
             }
             aria-label={tActivity("filters.allDepartments")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">{tActivity("filters.allDepartments")}</option>
             {AGENT_REGISTRY.map((agent) => (
@@ -214,7 +214,7 @@ export function ActivityOverviewSection({
               )
             }
             aria-label={tActivity("statuses.all")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">{tActivity("statuses.all")}</option>
             {ACTIVITY_STATUSES.map((st) => (
@@ -228,7 +228,7 @@ export function ActivityOverviewSection({
             value={datePreset}
             onChange={(e) => setDatePreset(e.target.value as DatePreset)}
             aria-label={tActivity("filters.datePresets.all")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="all">
               {tActivity("filters.datePresets.all")}
@@ -249,7 +249,7 @@ export function ActivityOverviewSection({
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             aria-label={tActivity("filters.fromDateLabel")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
 
           <input
@@ -257,7 +257,7 @@ export function ActivityOverviewSection({
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             aria-label={tActivity("filters.toDateLabel")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
 
           <select
@@ -266,7 +266,7 @@ export function ActivityOverviewSection({
               setSortOrder(e.target.value as "newest" | "oldest")
             }
             aria-label={tActivity("filters.sortNewest")}
-            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <option value="newest">{tActivity("filters.sortNewest")}</option>
             <option value="oldest">{tActivity("filters.sortOldest")}</option>

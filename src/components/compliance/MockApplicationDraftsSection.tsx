@@ -218,7 +218,7 @@ export function MockApplicationDraftsSection({
                             }))
                           }
                           placeholder={tComp("drafts.unknownValue")}
-                          className="mt-1 w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                          className="mt-1 w-full rounded border border-edge bg-card px-3 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         />
                       </div>
                     ))}

@@ -9,18 +9,16 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MAX_RECENT_UNPINNED_CONVERSATIONS } from "@/config/conversations";
+import { MAX_RECENT_CONVERSATIONS } from "@/config/conversations";
 import { TOP_NAVIGATION_ITEMS, type NavItemConfig } from "@/config/navigation";
 import {
-  archiveConversation,
-  deleteConversation,
-  togglePinConversation,
-  useConversations,
+  useLive,
   type ConversationRecord,
-} from "@/lib/conversationStore";
-import { getConversationDisplay } from "@/lib/conversationDisplay";
+  editThread,
+  removeThread,
+} from "@/lib/live";
 import { SamvayLogo } from "./SamvayLogo";
 
 interface ChatSidebarProps {
@@ -37,21 +35,48 @@ function SidebarNavGlyph({ id }: { id: string }) {
   switch (id) {
     case "home":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <path d="M3 10.5 12 3l9 7.5" />
           <path d="M5 9.5V20h14V9.5" />
         </svg>
       );
     case "my-business":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <rect x="3" y="7" width="18" height="13" rx="2" />
           <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
         </svg>
       );
     case "agents":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
           <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
           <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
@@ -60,7 +85,16 @@ function SidebarNavGlyph({ id }: { id: string }) {
       );
     case "digital-twin":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <polygon points="12 3 21 8 12 13 3 8 12 3" />
           <polyline points="3 12.5 12 17.5 21 12.5" />
           <polyline points="3 16.5 12 21.5 21 16.5" />
@@ -68,21 +102,48 @@ function SidebarNavGlyph({ id }: { id: string }) {
       );
     case "documents":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
           <polyline points="14 3 14 9 20 9" />
         </svg>
       );
     case "compliance":
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <path d="M12 3 4.5 6.5v5.5c0 4.5 3.2 8.2 7.5 9.2 4.3-1 7.5-4.7 7.5-9.2V6.5L12 3Z" />
           <polyline points="9 12.5 11.2 14.7 15.5 10" />
         </svg>
       );
     default:
       return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
           <polyline points="3 12 7.5 12 10 5 14 19 16.5 12 21 12" />
         </svg>
       );
@@ -118,13 +179,9 @@ function ConversationListItem({
   onNavigate: () => void;
 }) {
   const tSidebar = useTranslations("sidebar");
-  const tAgents = useTranslations("agents");
-  const { title, department, timeLabel } = getConversationDisplay(
-    conversation,
-    tSidebar,
-    tAgents
-  );
-
+  const title = conversation.title,
+    department = "SAMVAY AI",
+    timeLabel = new Date(conversation.stamp * 1000).toLocaleDateString();
   const rowContainerRef = useRef<HTMLDivElement>(null);
   const actionTrayRef = useRef<HTMLDivElement>(null);
 
@@ -186,12 +243,18 @@ function ConversationListItem({
       const dy = moveEvent.clientY - startY;
 
       if (lockedAxis === null) {
-        if (Math.abs(dy) > SWIPE_LOCK_THRESHOLD_PX && Math.abs(dy) >= Math.abs(dx)) {
+        if (
+          Math.abs(dy) > SWIPE_LOCK_THRESHOLD_PX &&
+          Math.abs(dy) >= Math.abs(dx)
+        ) {
           lockedAxis = "y";
           cleanupListeners();
           return;
         }
-        if (Math.abs(dx) > SWIPE_LOCK_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+        if (
+          Math.abs(dx) > SWIPE_LOCK_THRESHOLD_PX &&
+          Math.abs(dx) > Math.abs(dy)
+        ) {
           lockedAxis = "x";
           movedHorizontally = true;
           suppressClickRef.current = true;
@@ -333,7 +396,7 @@ function ConversationListItem({
           type="button"
           tabIndex={actionsRevealed ? 0 : -1}
           onClick={() => {
-            archiveConversation(conversation.id);
+            void editThread(conversation, { archived: true });
             onCloseSwipe();
           }}
           className="flex h-[calc(100%-8px)] shrink-0 items-center whitespace-nowrap rounded border border-edge bg-canvas-muted px-2 text-[11px] font-medium text-ink-secondary transition-colors hover:bg-edge hover:text-ink"
@@ -344,7 +407,7 @@ function ConversationListItem({
           type="button"
           tabIndex={actionsRevealed ? 0 : -1}
           onClick={onRequestDelete}
-          className="flex h-[calc(100%-8px)] shrink-0 items-center whitespace-nowrap rounded border border-status-danger-border bg-status-danger-bg px-2 text-[11px] font-medium text-status-danger-ink transition-colors hover:bg-status-danger-border/40"
+          className="flex h-[calc(100%-8px)] shrink-0 items-center whitespace-nowrap rounded border border-status-danger-border bg-status-danger-bg px-2 text-[11px] font-medium text-status-danger-ink transition-colors hover:bg-status-danger-border"
         >
           {tSidebar("swipeActions.delete")}
         </button>
@@ -352,7 +415,7 @@ function ConversationListItem({
           type="button"
           tabIndex={actionsRevealed ? 0 : -1}
           onClick={() => {
-            togglePinConversation(conversation.id);
+            void editThread(conversation, { pinned: !conversation.pinned });
             onCloseSwipe();
           }}
           className={`flex h-[calc(100%-8px)] shrink-0 items-center whitespace-nowrap rounded px-2 text-[11px] font-medium transition-colors ${
@@ -380,17 +443,17 @@ function ConversationListItem({
         }}
         className={`relative z-10 rounded-md border ${
           isSelected
-            ? "border-accent/40 bg-card"
+            ? "border-accent bg-card"
             : "border-transparent bg-canvas group-hover:bg-canvas-muted"
         }`}
       >
         <div className="flex items-start gap-1.5 px-2.5 pt-2.5 pb-1">
           <Link
-            href={`/agents/${conversation.agentId}?conversation=${conversation.id}`}
+            href={`/?conversation=${conversation.id}`}
             draggable={false}
             onDragStart={preventNativeLinkDrag}
             onClick={handleLinkClick}
-            className="min-w-0 flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="min-w-0 flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <p className="truncate text-[13.5px] font-normal leading-snug text-ink">
               {title}
@@ -398,8 +461,19 @@ function ConversationListItem({
           </Link>
 
           {conversation.pinned && (
-            <span className="shrink-0 rounded border border-accent-soft-border bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium leading-none text-accent-ink">
-              {tSidebar("pinnedTag")}
+            <span
+              className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-ink-muted"
+              aria-label={tSidebar("pinnedTag")}
+              title={tSidebar("pinnedTag")}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-3.5 w-3.5"
+              >
+                <path d="M16 3H8a1 1 0 0 0-.8 1.6l2.3 3.07v4.08l-2.2 3.3A1 1 0 0 0 8.13 16H11v5a1 1 0 0 0 2 0v-5h2.87a1 1 0 0 0 .83-1.55l-2.2-3.3V7.67l2.3-3.07A1 1 0 0 0 16 3Z" />
+              </svg>
             </span>
           )}
 
@@ -429,11 +503,11 @@ function ConversationListItem({
         </div>
 
         <Link
-          href={`/agents/${conversation.agentId}?conversation=${conversation.id}`}
+          href={`/?conversation=${conversation.id}`}
           draggable={false}
           onDragStart={preventNativeLinkDrag}
           onClick={handleLinkClick}
-          className="flex items-center justify-between gap-3 px-2.5 pb-2.5 text-[11.5px] font-normal leading-tight text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="flex items-center justify-between gap-3 px-2.5 pb-2.5 text-[11.5px] font-normal leading-tight text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span className="truncate">{department}</span>
           <span className="shrink-0">{timeLabel}</span>
@@ -456,7 +530,9 @@ export function ChatSidebar({
   const tNav = useTranslations("navigation");
   const tCommon = useTranslations("common");
   const pathname = usePathname();
-  const conversations = useConversations();
+  const router = useRouter();
+  const newThread = () => router.push("/?new=" + crypto.randomUUID());
+  const conversations = useLive().session.conversations;
   const [openSwipeKey, setOpenSwipeKey] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
@@ -464,20 +540,21 @@ export function ChatSidebar({
   const pinnedConversations = activeConversations.filter((c) => c.pinned);
   const latestUnpinnedConversations = activeConversations
     .filter((c) => !c.pinned)
-    .slice(0, MAX_RECENT_UNPINNED_CONVERSATIONS);
+    .slice(0, MAX_RECENT_CONVERSATIONS);
 
   const visibleConversations = [
     ...pinnedConversations,
     ...latestUnpinnedConversations,
-  ];
+  ].slice(0, MAX_RECENT_CONVERSATIONS);
 
   const isHistoryPage = pathname === "/history";
 
   const renderExpandedNavItem = (item: NavItemConfig, isMobile: boolean) => {
     const isActive = item.id === activeNavId;
     const label = tNav(`items.${item.labelKey}`);
+    const purpose = tNav(`purposes.${item.purposeKey}`);
 
-    const className = `flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 ${
+    const className = `flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
       isActive
         ? "bg-accent-soft font-medium text-accent-ink"
         : "text-ink-secondary hover:bg-canvas-muted hover:text-ink"
@@ -496,7 +573,18 @@ export function ChatSidebar({
           }}
           className={className}
         >
-          <span>{label}</span>
+          <span className="min-w-0">
+            <span className="block truncate">{label}</span>
+            {isActive && (
+              <span
+                className={`mt-0.5 block truncate text-[11px] font-normal ${
+                  isActive ? "text-accent-ink" : "text-ink-muted"
+                }`}
+              >
+                {purpose}
+              </span>
+            )}
+          </span>
           {isActive && (
             <span
               aria-hidden="true"
@@ -526,7 +614,7 @@ export function ChatSidebar({
     const isActive = item.id === activeNavId;
     const label = tNav(`items.${item.labelKey}`);
 
-    const className = `flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 ${
+    const className = `flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
       isActive
         ? "bg-accent-soft text-accent-ink"
         : "text-ink-secondary hover:bg-canvas-muted hover:text-ink"
@@ -568,7 +656,7 @@ export function ChatSidebar({
           <Link
             href="/"
             onClick={onMobileClose}
-            className="flex min-w-0 items-center gap-2 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 rounded-lg"
+            className="flex min-w-0 items-center gap-2 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
           >
             <SamvayLogo size={28} />
             <span className="truncate text-sm font-semibold tracking-wider text-ink">
@@ -578,7 +666,7 @@ export function ChatSidebar({
           <button
             type="button"
             onClick={onMobileClose}
-            className="rounded border border-edge bg-card px-2 py-1 text-[11px] font-medium text-ink-secondary hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+            className="rounded border border-edge bg-card px-2 py-1 text-[11px] font-medium text-ink-secondary hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {tSidebar("closeMenu")}
           </button>
@@ -590,7 +678,9 @@ export function ChatSidebar({
         aria-label="Primary navigation"
         className="shrink-0 space-y-0.5 px-3 pt-2.5 pb-2"
       >
-        {TOP_NAVIGATION_ITEMS.map((item) => renderExpandedNavItem(item, isMobile))}
+        {TOP_NAVIGATION_ITEMS.map((item) =>
+          renderExpandedNavItem(item, isMobile),
+        )}
       </nav>
 
       {/* BOTTOM — Conversations section moved closer to navigation */}
@@ -607,7 +697,7 @@ export function ChatSidebar({
                 setConfirmDeleteId(null);
                 onToggleCollapse();
               }}
-              className="rounded px-1.5 py-0.5 text-[11px] font-normal text-ink-muted hover:bg-canvas-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="rounded px-1.5 py-0.5 text-[11px] font-normal text-ink-muted hover:bg-canvas-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {tSidebar("collapse")}
             </button>
@@ -615,15 +705,19 @@ export function ChatSidebar({
         </div>
 
         <Link
-          href="/"
-          onClick={() => {
+          href="/?new=1"
+          onClick={(e) => {
+            e.preventDefault();
+            newThread();
             setOpenSwipeKey(null);
             setConfirmDeleteId(null);
             if (isMobile) onMobileClose();
           }}
-          className="inline-flex w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-[13px] font-medium text-accent-ink transition-colors hover:bg-accent-soft/50 hover:text-accent-ink-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="inline-flex w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-[13px] font-medium text-accent-ink transition-colors hover:bg-accent-soft hover:text-accent-ink-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span aria-hidden="true" className="text-sm leading-none">+</span>
+          <span aria-hidden="true" className="text-sm leading-none">
+            +
+          </span>
           <span>{tSidebar("newConversation")}</span>
         </Link>
       </div>
@@ -658,16 +752,14 @@ export function ChatSidebar({
                       setOpenSwipeKey(rowKey);
                     }}
                     onCloseSwipe={() =>
-                      setOpenSwipeKey((prev) =>
-                        prev === rowKey ? null : prev
-                      )
+                      setOpenSwipeKey((prev) => (prev === rowKey ? null : prev))
                     }
                     onRequestDelete={() => {
                       setOpenSwipeKey(null);
                       setConfirmDeleteId(conv.id);
                     }}
                     onConfirmDelete={() => {
-                      deleteConversation(conv.id);
+                      void removeThread(conv.id);
                       setConfirmDeleteId(null);
                       setOpenSwipeKey(null);
                     }}
@@ -708,55 +800,74 @@ export function ChatSidebar({
 
   return (
     <>
-      {collapsed ? (
-        <aside className="hidden lg:sticky lg:top-0 lg:z-20 lg:-mt-16 lg:flex lg:h-svh lg:w-14 lg:shrink-0 lg:self-start lg:flex-col items-center justify-between border-r border-edge bg-canvas lg:pt-20 pb-3">
-          <nav
-            aria-label="Primary navigation"
-            className="flex flex-col items-center gap-1"
-          >
-            {TOP_NAVIGATION_ITEMS.map((item) => renderCollapsedNavItem(item))}
-          </nav>
+      <div
+        className={`samvay-sidebar hidden lg:sticky lg:top-0 lg:z-20 lg:-mt-16 lg:flex lg:h-svh lg:shrink-0 lg:self-start lg:flex-col border-r border-edge overflow-hidden transition-[width] duration-300 ease-out ${
+          collapsed
+            ? "lg:w-14 lg:items-center lg:justify-between lg:pt-20 lg:pb-3"
+            : "lg:w-72 lg:pt-16"
+        }`}
+      >
+        {collapsed ? (
+          <>
+            <nav
+              aria-label="Primary navigation"
+              className="flex flex-col items-center gap-1"
+            >
+              {TOP_NAVIGATION_ITEMS.map((item) => renderCollapsedNavItem(item))}
+            </nav>
 
-          <div className="flex flex-col items-center gap-1.5 pt-2">
-            <Link
-              href="/"
-              aria-label={tSidebar("newConversation")}
-              title={tSidebar("newConversation")}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-edge-strong bg-card text-sm font-medium text-ink transition-colors hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
-            >
-              +
-            </Link>
-            <Link
-              href="/history"
-              aria-label={tSidebar("seeMore")}
-              title={tSidebar("seeMore")}
-              aria-current={isHistoryPage ? "page" : undefined}
-              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 ${
-                isHistoryPage
-                  ? "bg-accent-soft text-accent-ink"
-                  : "text-ink-secondary hover:bg-canvas-muted hover:text-ink"
-              }`}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-            </Link>
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label={tSidebar("expand")}
-              title={tSidebar("expand")}
-              className="flex h-8 w-9 items-center justify-center rounded-lg border border-edge bg-card text-[11px] font-medium text-ink-secondary transition-colors hover:border-edge-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
-            >
-              ›
-            </button>
-          </div>
-        </aside>
-      ) : (
-        <aside className="hidden lg:sticky lg:top-0 lg:z-20 lg:-mt-16 lg:flex lg:h-svh lg:w-72 lg:shrink-0 lg:self-start lg:flex-col border-r border-edge bg-canvas lg:pt-16">
-          {sidebarContent(false)}
-        </aside>
-      )}
+            <div className="flex flex-col items-center gap-1.5 pt-2">
+              <Link
+                href="/?new=1"
+                onClick={(e) => {
+                  e.preventDefault();
+                  newThread();
+                }}
+                aria-label={tSidebar("newConversation")}
+                title={tSidebar("newConversation")}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-edge-strong bg-card text-sm font-medium text-ink transition-colors hover:bg-canvas-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                +
+              </Link>
+              <Link
+                href="/history"
+                aria-label={tSidebar("seeMore")}
+                title={tSidebar("seeMore")}
+                aria-current={isHistoryPage ? "page" : undefined}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  isHistoryPage
+                    ? "bg-accent-soft text-accent-ink"
+                    : "text-ink-secondary hover:bg-canvas-muted hover:text-ink"
+                }`}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4"
+                >
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </Link>
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                aria-label={tSidebar("expand")}
+                title={tSidebar("expand")}
+                className="flex h-8 w-9 items-center justify-center rounded-lg border border-edge bg-card text-[11px] font-medium text-ink-secondary transition-colors hover:border-edge-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                ›
+              </button>
+            </div>
+          </>
+        ) : (
+          sidebarContent(false)
+        )}
+      </div>
 
       {mobileOpen && (
         <div
@@ -765,11 +876,8 @@ export function ChatSidebar({
           aria-modal="true"
           aria-label={tSidebar("title")}
         >
-          <div
-            className="fixed inset-0 bg-backdrop"
-            onClick={onMobileClose}
-          />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-edge bg-canvas">
+          <div className="fixed inset-0 bg-backdrop" onClick={onMobileClose} />
+          <aside className="samvay-sidebar relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-edge">
             {sidebarContent(true)}
           </aside>
         </div>

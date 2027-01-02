@@ -97,7 +97,7 @@ export function MyBusinessView() {
                 setConfirmDeleteOpen(false);
                 setActiveBusinessProfile(event.target.value);
               }}
-              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {profiles.map((prof) => {
                 const name =

@@ -82,7 +82,7 @@ export function NotificationToastCard({
   return (
     <div
       className={`rounded-2xl border bg-card p-4 shadow-[var(--shadow-popover)] transition-all duration-200 ${
-        isUnread ? "border-edge-strong/80" : "border-edge"
+        isUnread ? "border-edge-strong" : "border-edge"
       } ${
         isInteractive
           ? "hover:border-edge-strong"

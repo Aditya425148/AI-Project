@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/AppShell";
-import { ProfileView } from "@/components/profile/ProfileView";
-
+import { Profile } from "@/components/WorkspaceViews";
 export const metadata: Metadata = {
   title: "Profile & Settings",
   description:
     "Manage your personal profile, associated businesses, language preferences, notifications, privacy consent, and security settings.",
 };
 
-export default function ProfilePage() {
+export default function Page() {
   return (
-    <AppShell activeNavId="">
-      <ProfileView />
+    <AppShell activeNavId="profile">
+      <Profile />
     </AppShell>
   );
 }

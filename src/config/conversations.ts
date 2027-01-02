@@ -27,7 +27,7 @@ export interface ConversationConfig {
   orderTimestamp: number;
 }
 
-export const MAX_RECENT_UNPINNED_CONVERSATIONS = 5;
+export const MAX_RECENT_CONVERSATIONS = 3;
 
 const SEED_BASE_MS = 1_766_650_000_000;
 const DAY_MS = 86_400_000;

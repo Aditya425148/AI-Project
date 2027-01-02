@@ -145,7 +145,7 @@ export function DigitalTwinView() {
                 setManualCompareIds(null);
                 setIsCreatingNew(false);
               }}
-              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="rounded border border-edge bg-canvas px-2.5 py-1 text-xs font-medium text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {profiles.map((prof) => {
                 const name =
@@ -225,7 +225,7 @@ export function DigitalTwinView() {
                               if (e.key === "Escape") setRenamingId(null);
                             }}
                             autoFocus
-                            className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                            className="w-full sm:w-auto sm:min-w-[220px] flex-1 rounded-md border border-edge-active bg-card px-3 py-1.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           />
                           <button
                             type="submit"
@@ -310,7 +310,7 @@ export function DigitalTwinView() {
                           aria-pressed={effectiveCompareIds.includes(scen.id)}
                           className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${
                             effectiveCompareIds.includes(scen.id)
-                              ? "border-accent/50 bg-accent-soft/60 text-accent-ink"
+                              ? "border-accent bg-accent-soft text-accent-ink"
                               : "border-edge bg-card text-ink-secondary hover:text-ink"
                           }`}
                         >

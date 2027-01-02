@@ -89,7 +89,7 @@ export function LanguagePreferencesSection({
                 updateToggle({ default_locale: next });
                 setLocale(next);
               }}
-              className="mt-2 w-full rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-2 w-full rounded-md border border-edge bg-card px-3 py-2 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {SUPPORTED_LOCALES.map((loc) => (
                 <option key={loc} value={loc}>

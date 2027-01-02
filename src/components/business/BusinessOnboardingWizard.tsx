@@ -181,7 +181,7 @@ export function BusinessOnboardingWizard({
                   updateField("dna.identity.business_name", e.target.value)
                 }
                 placeholder={tBusiness("onboarding.placeholders.businessName")}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -195,7 +195,7 @@ export function BusinessOnboardingWizard({
                   onChange={(e) =>
                     setIndustryCategoryId(e.target.value as BusinessCategoryId)
                   }
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {BUSINESS_CATEGORIES.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -218,7 +218,7 @@ export function BusinessOnboardingWizard({
                   placeholder={tBusiness(
                     "onboarding.placeholders.legalStructure"
                   )}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
             </div>
@@ -236,7 +236,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.ownershipDetails"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -253,7 +253,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.registrationInfo"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>
@@ -270,7 +270,7 @@ export function BusinessOnboardingWizard({
                 onChange={(e) =>
                   setOperatingStatus(e.target.value as BusinessOperatingStatus)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {OPERATING_STATUS_VALUES.map((st) => (
                   <option key={st} value={st}>
@@ -296,7 +296,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.businessActivities"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -316,7 +316,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.locationPremises"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -334,7 +334,7 @@ export function BusinessOnboardingWizard({
                   placeholder={tBusiness(
                     "onboarding.placeholders.employeeCount"
                   )}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -354,7 +354,7 @@ export function BusinessOnboardingWizard({
                   placeholder={tBusiness(
                     "onboarding.placeholders.productionCapacity"
                   )}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
             </div>
@@ -378,7 +378,7 @@ export function BusinessOnboardingWizard({
                   placeholder={tBusiness(
                     "onboarding.placeholders.annualTurnover"
                   )}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -394,7 +394,7 @@ export function BusinessOnboardingWizard({
                     updateField("dna.financial.investment", e.target.value)
                   }
                   placeholder={tBusiness("onboarding.placeholders.investment")}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
             </div>
@@ -412,7 +412,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.reportingPeriod"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -432,7 +432,7 @@ export function BusinessOnboardingWizard({
                 placeholder={tBusiness(
                   "onboarding.placeholders.existingRegistrations"
                 )}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>

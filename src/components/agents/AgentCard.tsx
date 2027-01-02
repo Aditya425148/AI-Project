@@ -24,7 +24,7 @@ export function AgentCard({ agent }: AgentCardProps) {
   return (
     <Link
       href={`/agents/${agent.id}`}
-      className="group flex flex-col justify-between rounded-lg border border-edge bg-card shadow-[var(--shadow-card)] p-5 transition-colors hover:border-edge-strong focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+      className="group flex flex-col justify-between rounded-lg border border-edge bg-card shadow-[var(--shadow-card)] p-5 transition-colors hover:border-edge-strong focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div>
         <div className="flex items-start justify-between gap-3">

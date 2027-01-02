@@ -155,7 +155,7 @@ export function AuditTrailSection({
             setScopeFilter(e.target.value as "all" | AuditRecordKind)
           }
           aria-label={tActivity("auditTrail.filterLabel")}
-          className="rounded-md border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+          className="rounded-md border border-edge bg-card px-3 py-1.5 text-xs text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <option value="all">{tActivity("auditTrail.filters.all")}</option>
           <option value="confirmed_dna">

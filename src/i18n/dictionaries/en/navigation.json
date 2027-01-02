@@ -8,6 +8,13 @@
     "compliance": "Compliance",
     "activity": "Activity"
   },
+  "purposes": {
+    "home": "Start a new government-help conversation",
+    "myBusiness": "Manage your business profile and setup",
+    "agents": "Get help from department-specific agents",
+    "digitalTwin": "Test business scenarios before acting",
+    "documents": "Upload and organize business documents"
+  },
   "language": {
     "label": "Language",
     "en": "English",

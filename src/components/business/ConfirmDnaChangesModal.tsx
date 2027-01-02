@@ -146,7 +146,7 @@ export function ConfirmDnaChangesModal({
                 value={summaryNote}
                 onChange={(event) => setSummaryNote(event.target.value)}
                 placeholder={tBusiness("dna.confirmModal.summaryPlaceholder")}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
           </div>

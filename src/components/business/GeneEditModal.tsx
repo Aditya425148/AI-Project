@@ -126,7 +126,7 @@ export function GeneEditModal({
               value={value}
               onChange={(event) => setValue(event.target.value)}
               placeholder={tBusiness("dna.editor.valuePlaceholder")}
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
 
@@ -144,7 +144,7 @@ export function GeneEditModal({
                 value={unit}
                 onChange={(event) => setUnit(event.target.value)}
                 placeholder={tBusiness("dna.editor.unitPlaceholder")}
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
 
@@ -162,7 +162,7 @@ export function GeneEditModal({
                 onChange={(event) =>
                   setStatus(event.target.value as GeneVerificationStatus)
                 }
-                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65 disabled:bg-canvas disabled:text-ink-muted"
+                className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:bg-canvas disabled:text-ink-muted"
               >
                 {GENE_STATUS_VALUES.map((st) => (
                   <option key={st} value={st}>
@@ -186,7 +186,7 @@ export function GeneEditModal({
               value={sourceReference}
               onChange={(event) => setSourceReference(event.target.value)}
               placeholder={tBusiness("dna.editor.sourcePlaceholder")}
-              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+              className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
 

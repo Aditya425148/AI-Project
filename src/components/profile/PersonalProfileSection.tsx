@@ -206,7 +206,7 @@ export function PersonalProfileSection({
                   type="text"
                   value={nameDraft}
                   onChange={(e) => setNameDraft(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -218,7 +218,7 @@ export function PersonalProfileSection({
                   type="email"
                   value={emailDraft}
                   onChange={(e) => setEmailDraft(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export function PersonalProfileSection({
                   type="text"
                   value={phoneDraft}
                   onChange={(e) => setPhoneDraft(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3.5 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -241,7 +241,7 @@ export function PersonalProfileSection({
                 <select
                   value={locale}
                   onChange={(e) => setLocale(e.target.value as AppLocale)}
-                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/65"
+                  className="mt-1.5 w-full rounded-md border border-edge bg-card px-3 py-2 text-sm text-ink focus:border-edge-active focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {SUPPORTED_LOCALES.map((loc) => (
                     <option key={loc} value={loc}>
