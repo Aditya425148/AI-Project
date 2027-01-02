@@ -20,7 +20,7 @@ from pydantic import (
 from .rules import FIELDS, NUMERIC, SOURCES
 from .store import ROOT
 
-SAFE_ACTIVITIES = ("bakery", "food", "manufacturing", "retail", "services")
+SAFE_ACTIVITIES = ("bakery", "food", "restaurant", "cafe", "confectionery", "catering", "manufacturing", "retail", "services")
 SAFE_SUBTYPES = {
     "computer shop",
     "laptop shop",

@@ -3,12 +3,12 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-<<<<<<< HEAD
 from .agents import (
     REGISTRY,
     UTILITY_FOCUSED,
     AgentResult,
     TurnContext,
+    _activities_compatible,
     _cil_explicit_topics,
     acquire_agent,
     analyze_intent,
@@ -20,14 +20,11 @@ from .agents import (
     interpret_turn,
     release_agent,
 )
-=======
-from .agents import REGISTRY, AgentResult, TurnContext, audit, eligibility, execute, extract, form
 from .advisor import BUSINESS_TOPICS, advice, continuation, intent, portal_reason
->>>>>>> origin/Ai-ka-aloo-paratha
 from .gateway import Gateway, limit
 from .portal_guides import attach_guides, business_example, asks_for_documents, document_list
 from .media import files, verify
-<<<<<<< HEAD
+from .orchestration import business_context
 from .prompt_system import (
     SENSITIVE_LOCAL_KEYS,
     sanitize_outbound_text,
@@ -45,11 +42,6 @@ from .rules import (
     validate,
 )
 from .store import db, event, now, one, records, save, seal, snapshot, uid, unseal
-=======
-from .orchestration import MasterAgentState, business_context, create_plan, ready_batches, requested_portals
-from .rules import SOURCES, departments, graph, retrieve, screen, search
-from .store import db, event, now, one, records, save, seal, snapshot, unseal
->>>>>>> origin/Ai-ka-aloo-paratha
 
 
 def pack(d, b, edits=None):
@@ -221,14 +213,12 @@ def _process_with_gateway(
     ctx = {
         "text": text,
         "prior": context.reply_language,
-<<<<<<< HEAD
-        "pending": None if stale else last.get("pending"),
+        "pending": "twin_capacity"
+        if (not stale and last.get("awaiting_capacity"))
+        else (None if stale else last.get("pending")),
         "has_prior_checks": bool(
-            last.get("checks") or last.get("pending") or last.get("pending_tasks")
-=======
-        "pending": "twin_capacity" if last.get("awaiting_capacity") else (
-            None if document_question or topic in ("why", "how", "plan") else last.get("pending")
->>>>>>> origin/Ai-ka-aloo-paratha
+            not stale
+            and (last.get("checks") or last.get("pending") or last.get("pending_tasks"))
         ),
         "snapshot": snap,
         "docs": docs,
@@ -240,18 +230,15 @@ def _process_with_gateway(
         "draft": None,
     }
     activity = []
-<<<<<<< HEAD
     task_results = {}
     specialist_decisions = {}
     failed_agents = []
     emit_lock = threading.Lock()
     pending_events = []
     agents = []
-=======
     execution_results = {}
     execution_errors = {}
     execution_plan = None
->>>>>>> origin/Ai-ka-aloo-paratha
 
     def emit(result, buffered=False):
         payload = result.model_dump(
@@ -275,7 +262,6 @@ def _process_with_gateway(
         task_results[result.agent_id] = result
         activity.append(entry)
 
-<<<<<<< HEAD
     def flush_events(d=None):
         if not pending_events:
             return
@@ -378,18 +364,11 @@ def _process_with_gateway(
             ):
                 continue
             break
-        if res.task_status == "failed":
-            if critical:
-                raise ValueError(name)
-            res.execution_mode = "local"
-            emit(res, buffered=buffered)
-            return None
-=======
-    def call(name):
-        res = execute(name, ctx, deadline)
-        task = next(
-            (x for x in execution_plan.tasks if x.agent_id == name), None
-        ) if execution_plan else None
+        task = (
+            next((x for x in execution_plan.tasks if x.agent_id == name), None)
+            if execution_plan
+            else None
+        )
         if task:
             res.purpose = task.purpose
             res.dependencies = [
@@ -399,14 +378,20 @@ def _process_with_gateway(
             res.required_inputs = list(task.required_inputs)
         if res.task_status == "failed":
             res.error = "agent_execution_failed"
-            execution_errors[name] = {
-                "agent_id": name,
-                "task_id": res.task_id,
-                "status": "failed",
-                "error": res.error,
-                "retryable": res.retryable,
-            }
->>>>>>> origin/Ai-ka-aloo-paratha
+            with emit_lock:
+                execution_errors[name] = {
+                    "agent_id": name,
+                    "task_id": res.task_id,
+                    "status": "failed",
+                    "error": res.error,
+                    "retryable": res.retryable,
+                }
+                execution_results[name] = res.model_dump()
+            if critical:
+                raise ValueError(name)
+            res.execution_mode = "local"
+            emit(res, buffered=buffered)
+            return None
         if name != "MasterMediatorAgent":
             missing = list(res.missing_facts)
             if name == "DocumentVerificationAgent":
@@ -448,7 +433,6 @@ def _process_with_gateway(
                     for k in ["activity", "city", "premises"]
                     if k not in (snap["facts"] | res.findings["changes"])
                 ]
-<<<<<<< HEAD
             prioritized_fields = [k for k in FIELDS if k in missing]
             if len(prioritized_fields) > 1 and not (
                 name in SOURCES
@@ -485,10 +469,11 @@ def _process_with_gateway(
             res.execution_mode = mode
             if field:
                 res.next_actions = [field]
-            if field:
                 res.findings["priority"] = field
             if name in SOURCES and field:
                 res.findings["missing"].sort(key=lambda k: k != field)
+        with emit_lock:
+            execution_results[name] = res.model_dump()
         emit(res, buffered=buffered)
         return res.findings
 
@@ -516,6 +501,8 @@ def _process_with_gateway(
         "provisional_version": last_prov_ver,
         "confirmed_version": snap["version"],
         "pending_field": None if stale else last.get("pending"),
+        "awaiting_capacity": bool(not stale and last.get("awaiting_capacity")),
+        "advisor_topic": None if stale else last.get("advisor_topic"),
         "skipped_fields": [] if stale else list(last.get("skipped_fields") or []),
         "open_checks": [] if stale else list((last.get("checks") or {}).keys()),
         "focus": item.get("agent"),
@@ -526,7 +513,6 @@ def _process_with_gateway(
         "docs_count": len(docs),
         "evidence_kinds": [d["kind"] for d in docs if d.get("kind")],
     }
-    # Deterministic fast-path for simple explicit 1-department status checks (no pending, new facts, or nuanced cues)
     active_pending_pre = None if stale else last.get("pending")
     local_quick_intent = (
         analyze_intent(
@@ -600,167 +586,22 @@ def _process_with_gateway(
             "forecast_period" if rf is cil_refs.get("forecast") else "period", {}
         ).get("value")
 
-    info_scenario = None
-=======
-            if res.task_status != "failed":
-                field, mode = gateway.choose(
-                    name,
-                    missing,
-                    ctx.get("facts", res.findings.get("changes", {})).get("activity"),
-                )
-                res.execution_mode = mode
-                if field:
-                    res.next_actions = [field]
-                    res.findings["priority"] = field
-                if name in SOURCES and field:
-                    res.findings["missing"].sort(key=lambda k: k != field)
-        emit(res)
-        execution_results[name] = res.model_dump()
-        if res.task_status == "failed":
-            return {
-                "agent": name,
-                "status": "unresolved",
-                "kind": "unresolved",
-                "message": "This specialist check did not complete.",
-                "missing": [],
-                "source": None,
-                "rule": None,
-            }
-        return res.findings
-
-    info = call("BusinessIntelligenceAgent")
     need_capacity = False
-    if item.get("agent") == "RegulatoryDigitalTwinAgent" and info["scenario"] is None:
-        info["scenario"] = info["changes"]
-        info["changes"] = {}
-        info["refs"] = {}
-    if info["scenario"] is not None:
-        hypothetical = info["scenario"]
-        need_capacity = ("capacity" in text.lower() or last.get("awaiting_capacity")) and not (
-            hypothetical.get("capacity") and hypothetical.get("capacity_unit")
+    opening_year = None
+    if cil_decision.scope == "self_business":
+        year_m = re.search(
+            r"\b(?:(?:plan(?:ning)? to|going to|will|want to) (?:open|start|launch)"
+            r"|(?:opening|launching|starting) (?:it )?(?:in 20\d\d|next year)"
+            r"|(?:haven't|have not|not yet) (?:started|opened|launched)"
+            r"|(?:kholunga|kholungi|kholna hai|shuru karunga|shuru karungi))\b",
+            text,
+            re.I,
         )
-        if need_capacity:
-            info["scenario"] = {}
-    hi = info["lang"] == "hi"
+        if year_m:
+            ym = re.search(r"\b20\d\d\b", text)
+            opening_year = ym[0] if ym else "planned"
 
-    def tr(a, b):
-        return b if hi else a
-
-    refs = (
-        dict(last.get("refs", {}))
-        if last.get("version") == snap["version"] and not info["third"]
-        else {}
-    )
-    personal = not info["third"] and info["scenario"] is None
-    document_question = document_question and personal
-    if not personal or document_question or item.get("agent") not in (None, *SOURCES):
-        topic = None
-    named = requested_portals(text)
-    if named and topic in BUSINESS_TOPICS:
-        topic = "how"
-    branch, branch_turn = (branch_details(text, info, last) if personal and not document_question
-                           else (last.get("branch", {}), False))
-    signal, expand = business_context(text, snap["facts"] | info["changes"]) if personal else (None, False)
-    if expand and re.search(r"\b(branch|outlet|location)\b", str(info["changes"].get("activity", "")), re.I):
-        info["changes"].pop("activity")
-        info["refs"].pop("activity", None)
-    refs.update(info["refs"])
-    changes = {
-        k: v["value"] for k, v in refs.items() if v["value"] != snap["facts"].get(k)
-    }
-    launches_new_activity = (
-        bool(re.search(r"\b(open(?:ing)?|start(?:ing)?|launch(?:ing)?|set up)\b", text, re.I))
-        and signal != "existing"
-        and bool(info["changes"].get("activity"))
-        and info["changes"]["activity"] != snap["facts"].get("activity")
-    )
-    separate_business_activity = (
-        changes.get("activity") if launches_new_activity else last.get("separate_business_activity")
-    )
-    if info["third"]:
-        facts = {}
-    elif separate_business_activity:
-        facts = {"activity": separate_business_activity, **changes}
-        # A new venture is scoped to this conversation; it must not rewrite the
-        # currently selected business profile (for example, a saved bakery).
-        changes = {}
-    else:
-        facts = snap["facts"] | changes
-    opening = None if launches_new_activity else last.get("opening")
-    stage = None if launches_new_activity else last.get("business_stage")
-    expansion = False if launches_new_activity else last.get("expansion", False)
-    if personal:
-        if launches_new_activity:
-            branch = {}
-        if signal == "existing" or "turnover" in info["changes"]:
-            stage = "existing"
-            opening = None
-            expansion = expansion or expand
-        elif (info.get("opening") or signal == "planned") and not (
-            stage == "existing" and re.search(r"\b(branch|outlet|online|location)\b", text, re.I)
-        ):
-            stage = "planned"
-            opening = info.get("opening") or opening or "planned"
-            expansion = False
-        elif not stage and (facts.get("turnover") is not None or facts.get("period")):
-            stage = "existing"
-        if stage == "existing" and re.search(r"\b(online|e-commerce|branch|outlet|larger shop|bigger shop)\b", text, re.I):
-            expansion = "online" if re.search(r"online|e-commerce", text, re.I) else "premises"
-    example = business_example(text, facts.get("activity"), None if launches_new_activity else last.get("example"))
-    wants_steps = personal and (topic == "how" or re.search(r"\b(steps?|guide|how to apply|kaise|portal|website)\b", text, re.I))
-    planning = personal and opening and "turnover" not in facts
-    previous_topic = None if launches_new_activity else last.get("advisor_topic")
-    follow_business = (
-        previous_topic in BUSINESS_TOPICS and topic in ("why", "how", "plan")
-        and not named and not item.get("agent") and not info["changes"]
-        and not re.search(r"register|licen[cs]e|approval|permit|tax|compliance|documents?", text, re.I)
-    )
-    contextual = []
-    if topic in ("why", "how", "plan", "fees") and not follow_business and not named and not item.get("agent"):
-        if not launches_new_activity:
-            contextual = [a for a in last.get("checks", {}) if a in SOURCES]
-        if not contextual and facts.get("activity") and (planning or re.search(r"register|licen[cs]e|approval|permit", text, re.I)):
-            contextual = (["FSSAIAgent"] if "FSSAIAgent" in departments(facts)
-                          else ["GSTAgent", "MSMEUdyamAgent"])
-    ctx["contextual_portals"] = contextual
-    defer_forecast = stage != "existing" and not launches_new_activity and last.get("defer_forecast", False)
-    skipping = planning and last.get("pending") == "forecast" and re.fullmatch(
-        r"\s*(?:skip|not sure|no idea|i don['’]?t know|unknown|pata nahi)(?: yet)?[.! ]*", text, re.I
-    )
-    if skipping:
-        defer_forecast = True
-    ctx.update(facts=facts, hi=hi, changes=changes, scenario=info["scenario"])
-    plan = call("MasterMediatorAgent")
-    execution_plan = create_plan(
-        text=text,
-        facts=facts,
-        registry=set(REGISTRY),
-        focus=item.get("agent"),
-        thinking=item["think"],
-        attached=bool(ids),
-        scenario=info["scenario"],
-        pending=last.get("pending"),
-        snapshot_version=snap["version"],
-        contextual_portals=contextual,
-    )
-    if plan.get("greeting") != execution_plan.greeting:
-        execution_plan.greeting = bool(plan.get("greeting"))
-    agents = list(execution_plan.selected_agents)
-    # Accept only IDs registered by agents.py even when a planner implementation changes.
-    agents = [agent for agent in agents if agent in REGISTRY]
-    if document_question:
-        targets = requested_portals(text)
-        if not targets and item.get("agent") in SOURCES:
-            targets = [item["agent"]]
-        if not targets:
-            targets = [a for a in last.get("checks", {}) if a in SOURCES]
-        if not targets:
-            targets = [a for a in agents if a in SOURCES]
-            if not targets and "FSSAIAgent" in departments(facts):
-                targets = ["FSSAIAgent"]
-        agents = [a for a in agents if a not in SOURCES] + list(dict.fromkeys(targets))
-    ready_batches(execution_plan)
->>>>>>> origin/Ai-ka-aloo-paratha
+    info_scenario = None
     if (
         cil_decision.scope == "hypothetical"
         or cil_decision.utility_target == "RegulatoryDigitalTwinAgent"
@@ -773,7 +614,33 @@ def _process_with_gateway(
             flags=re.IGNORECASE,
         )
         scen_raw = hyp_split[1] if len(hyp_split) > 1 else text
-        info_scenario = validate({k: v["value"] for k, v in extract(scen_raw).items()})
+        raw_scen = {k: v["value"] for k, v in extract(scen_raw).items()}
+        if re.search(r"\b(branch|outlet|second location|additional location)\b", scen_raw, re.I):
+            raw_scen = {
+                "additional_" + k: v
+                for k, v in raw_scen.items()
+                if k in ("city", "address", "state")
+            }
+            if "additional_city" not in raw_scen:
+                raw_scen = {}
+        if re.search(r"\bturnover\b", scen_raw, re.I):
+            amounts = re.findall(
+                r"\b(\d+(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?|cr))\b", scen_raw, re.I
+            )
+            if amounts:
+                raw_scen["turnover"] = extract("turnover " + amounts[-1])["turnover"]["value"]
+        if "capacity" in scen_raw.lower() or last.get("awaiting_capacity"):
+            quantity = re.search(
+                r"\b(\d+)\s*(kg|kilograms?|litres?|liters?|units?|tonnes?|pieces?)(?:\s*(?:/|per)\s*(?:day|hour|month|week))?\b",
+                scen_raw,
+                re.I,
+            )
+            if quantity:
+                raw_scen.update(
+                    capacity=int(quantity[1]),
+                    capacity_unit=quantity[0][len(quantity[1]) :].strip(),
+                )
+        info_scenario = validate(raw_scen)
         if item.get("agent") == "RegulatoryDigitalTwinAgent":
             info_scenario = (info_scenario or {}) | accepted_map
             accepted_map = {}
@@ -852,7 +719,16 @@ def _process_with_gateway(
         else ("additional" if cil_decision.switch_handling == "additional_business" else "unspecified"),
         "uncertain": cil_decision.pending_resolution.status == "uncertain_skip",
     }
+    if info_scenario is not None:
+        need_capacity = (
+            "capacity" in text.lower() or (not stale and last.get("awaiting_capacity"))
+        ) and not (
+            info_scenario.get("capacity") and info_scenario.get("capacity_unit")
+        )
+        if need_capacity:
+            info_scenario = {}
     info = {
+        "opening": opening_year,
         "lang": cil_decision.language,
         "third": cil_decision.scope == "third_party",
         "refs": cil_refs,
@@ -860,6 +736,22 @@ def _process_with_gateway(
         "scenario": info_scenario,
         "intent": turn_intent,
     }
+    personal = not info["third"] and info["scenario"] is None
+    document_question = document_question and personal
+    if not personal or document_question or item.get("agent") not in (None, *SOURCES):
+        topic = None
+    named = [a for a in _cil_explicit_topics(text) if a in SOURCES]
+    if named and topic in BUSINESS_TOPICS:
+        topic = "how"
+    branch, branch_turn = (
+        branch_details(text, info, {} if stale else last)
+        if personal and not document_question
+        else (({} if stale else last.get("branch", {})), False)
+    )
+    signal, expand = business_context(text, snap["facts"] | info["changes"]) if personal else (None, False)
+    if expand and re.search(r"\b(branch|outlet|location)\b", str(info["changes"].get("activity", "")), re.I):
+        info["changes"].pop("activity", None)
+        info["refs"].pop("activity", None)
     emit(
         AgentResult(
             agent_id="BusinessIntelligenceAgent",
@@ -919,15 +811,17 @@ def _process_with_gateway(
     old_facts = {} if stale else prev_facts_map
     confirmed_act = snap["facts"].get("activity")
     switch_mode = turn_intent.get("switch_mode", "unspecified")
+    new_act_input = info["refs"].get("activity", {}).get("value") or raw_local_refs.get("activity", {}).get("value")
     activity_conflict_mode = None
     if (
         confirmed_act
         and new_act_input
-        and new_act_input != confirmed_act
+        and not _activities_compatible(confirmed_act, new_act_input)
         and info["scenario"] is None
         and not item.get("agent")
         and not info["third"]
         and switch_mode != "correction"
+        and not branch_turn
     ):
         activity_conflict_mode = (
             "additional" if switch_mode == "additional" else "ambiguous_confirmed"
@@ -972,7 +866,13 @@ def _process_with_gateway(
         corrected_keys = [
             k
             for k in info.get("changes", {})
-            if k in old_facts and old_facts[k] != facts.get(k) and k not in ("state", "supplies", "forecast_period")
+            if k in old_facts
+            and not (
+                _activities_compatible(old_facts[k], facts.get(k))
+                if k == "activity"
+                else old_facts[k] == facts.get(k)
+            )
+            and k not in ("state", "supplies", "forecast_period")
         ]
         added_keys = [
             k
@@ -993,6 +893,71 @@ def _process_with_gateway(
             "confidence": pr.confidence,
         }
     prov_version = snap["version"]
+
+    exploratory_preview = (
+        not activity_conflict_mode
+        and not snap["facts"].get("activity")
+        and signal != "existing"
+        and bool(re.search(r"\b(?:open(?:ing)?|start(?:ing)?|launch(?:ing)?|set up)\b", text, re.I))
+        and bool(info["changes"].get("activity"))
+        and turn_intent.get("subtype") != "computer shop"
+        and not info["changes"].get("city")
+        and not info["changes"].get("name")
+        and len(info["changes"]) <= 1
+    )
+    opening = None if (activity_conflict_mode or exploratory_preview or stale) else last.get("opening")
+    stage = None if (activity_conflict_mode or exploratory_preview or stale) else last.get("business_stage")
+    expansion = False if (activity_conflict_mode or exploratory_preview or stale) else last.get("expansion", False)
+    if personal:
+        if activity_conflict_mode or exploratory_preview:
+            branch = {}
+        if signal == "existing" or "turnover" in info["changes"]:
+            stage = "existing"
+            opening = None
+            expansion = expansion or expand
+        elif (info.get("opening") or signal == "planned") and not (
+            stage == "existing" and re.search(r"\b(branch|outlet|online|location)\b", text, re.I)
+        ):
+            stage = "planned"
+            opening = info.get("opening") or opening or "planned"
+            expansion = False
+        elif not stage and (facts.get("turnover") is not None or facts.get("period")):
+            stage = "existing"
+        if stage == "existing" and re.search(r"\b(online|e-commerce|branch|outlet|larger shop|bigger shop)\b", text, re.I):
+            expansion = "online" if re.search(r"online|e-commerce", text, re.I) else "premises"
+    example = business_example(
+        text,
+        facts.get("activity"),
+        None if (activity_conflict_mode or exploratory_preview or stale) else last.get("example"),
+    )
+    wants_steps = personal and (
+        topic == "how"
+        or bool(re.search(r"\b(steps?|guide|how to apply|kaise|portal|website)\b", text, re.I))
+    )
+    planning = bool(personal and opening and "turnover" not in facts)
+    previous_topic = None if (activity_conflict_mode or exploratory_preview or stale) else last.get("advisor_topic")
+    follow_business = bool(
+        previous_topic in BUSINESS_TOPICS
+        and topic in ("why", "how", "plan")
+        and not named
+        and not item.get("agent")
+        and not info["changes"]
+        and not re.search(r"register|licen[cs]e|approval|permit|tax|compliance|documents?", text, re.I)
+    )
+    defer_forecast = stage != "existing" and not exploratory_preview and not stale and last.get("defer_forecast", False)
+    skipping = bool(
+        planning
+        and not stale
+        and last.get("pending") == "forecast"
+        and re.fullmatch(
+            r"\s*(?:skip|not sure|no idea|i don['’]?t know|unknown|pata nahi)(?: yet)?[.! ]*",
+            text,
+            re.I,
+        )
+    )
+    if skipping:
+        defer_forecast = True
+    targets = []
 
     def _sensitive_local_values() -> tuple[str, ...]:
         vals: list[str] = []
@@ -1045,13 +1010,42 @@ def _process_with_gateway(
         )
     )
     is_greeting = cil_decision.intent == "greeting" and not item.get("agent") and not ids and not item["think"]
+    is_info_query = bool(
+        re.match(r"^\s*(?:what\s+is|what's|explain|tell\s+me\s+about|i\s+need\s+\w+\s+info)\b", text, re.I)
+        or re.search(r"\bkya\s+(?:hai|hota|hoti|hote)\b", text, re.I)
+    )
+    has_budget_value = bool(topic == "cost" and info["changes"].get("investment") and not text.strip().endswith("?"))
+    is_advisor_turn = bool(
+        not is_greeting
+        and cil_decision.intent not in ("greeting", "capability", "business_knowledge", "business_exploration", "out_of_scope", "language_preference")
+        and (
+            document_question
+            or branch_turn
+            or bool(info.get("opening"))
+            or skipping
+            or (personal and stage == "existing" and expansion)
+            or (topic in BUSINESS_TOPICS and not has_budget_value and (facts.get("activity") or stage or previous_topic))
+            or follow_business
+            or topic in ("fees", "approvals")
+            or (topic == "why" and not is_info_query and (facts.get("activity") or named))
+            or (topic == "how" and not is_info_query and (facts.get("activity") or named))
+            or (
+                topic == "plan"
+                and facts.get("activity")
+                and not is_info_query
+                and not re.search(r"\b(?:what\s+(?:registrations?|licen[cs]es?|checks?|should\s+i\s+prepare)|kya\s+registration|kya\s+chahiye|chahiye)\b", text, re.I)
+            )
+        )
+    )
     provisional_clarify = bool(
-        (cil_decision.provisional_facts or cil_decision.action == "confirm_switch_or_clarify")
-        and not activity_conflict_mode
-        and not stale_resume_yes
+        not ids
         and not item.get("agent")
-        and not ids
         and not item["think"]
+        and (cil_decision.provisional_facts or cil_decision.action == "confirm_switch_or_clarify")
+        and not activity_conflict_mode
+        and not is_advisor_turn
+        and not exploratory_preview
+        and not stale_resume_yes
         and cil_decision.intent != "ambiguous"
     )
     is_conv = (
@@ -1062,6 +1056,7 @@ def _process_with_gateway(
                 and cil_decision.intent == "ambiguous"
             )
         )
+        and not is_advisor_turn
         and not stale_resume_yes
         and not provisional_clarify
         and not item.get("agent")
@@ -1151,6 +1146,20 @@ def _process_with_gateway(
                 if dept not in agents:
                     agents.append(dept)
 
+    if not is_conv and not is_greeting and not info["third"] and not provisional_clarify:
+        if document_question:
+            targets = [a for a in _cil_explicit_topics(text) if a in SOURCES]
+            if not targets and item.get("agent") in SOURCES:
+                targets = [item["agent"]]
+            if not targets and not stale:
+                targets = [a for a in last.get("checks", {}) if a in SOURCES]
+            if not targets:
+                targets = [a for a in agents if a in SOURCES]
+                if not targets and "FSSAIAgent" in departments(facts):
+                    targets = ["FSSAIAgent"]
+            agents = [a for a in agents if a not in SOURCES] + list(dict.fromkeys(targets))
+        elif named and not item.get("agent") and not item["think"] and not info["changes"] and (topic in ("why", "how", "plan", "fees") or wants_steps):
+            agents = [a for a in named if a in REGISTRY]
     emit(
         AgentResult(
             agent_id="MasterMediatorAgent",
@@ -1173,8 +1182,13 @@ def _process_with_gateway(
         and not is_greeting
         and not info["third"]
         and not info["scenario"]
-<<<<<<< HEAD
         and not stale
+        and not branch_turn
+        and not document_question
+        and topic not in BUSINESS_TOPICS
+        and topic != "approvals"
+        and not follow_business
+        and not named
         and (
             not item.get("agent")
             or item["think"]
@@ -1182,19 +1196,12 @@ def _process_with_gateway(
         )
         and (
             info["changes"]
-            or ids
-            or cil_decision.action == "resume_pending_tasks"
-=======
-        and not branch_turn
-        and not document_question
-        and topic not in BUSINESS_TOPICS and topic != "approvals" and not follow_business and not named
-        and (
-            info["changes"]
             or signal
             or info.get("opening")
             or skipping
             or wants_steps
->>>>>>> origin/Ai-ka-aloo-paratha
+            or ids
+            or cil_decision.action == "resume_pending_tasks"
             or re.search(r"\b(resume|continue|pending|haan|yes)\b", text, re.IGNORECASE)
         )
     ):
@@ -1690,7 +1697,6 @@ def _process_with_gateway(
                     info["scenario"] = {}
                 wave1_specs.append((name, {"changes": info["scenario"]}))
             else:
-<<<<<<< HEAD
                 wave1_specs.append((name, None))
         if wave1_specs:
             wave1_out = [None] * len(wave1_specs)
@@ -1782,6 +1788,9 @@ def _process_with_gateway(
                 and not (non_delhi and k == "authority")
             )
         )
+        if facts.get("activity") == "retail" and "supplies" in essential_missing:
+            essential_missing.remove("supplies")
+            essential_missing.insert(0, "supplies")
         explicit_req_agents = set(_cil_explicit_topics(text)) | (
             {item["agent"]} if item.get("agent") else set()
         )
@@ -1803,6 +1812,10 @@ def _process_with_gateway(
             and not (non_delhi and k == "authority")
         ]
         missing = essential_missing or fallback_missing
+        if planning and "turnover" in missing:
+            missing = [k for k in missing if k not in ("turnover", "period")]
+            if "forecast" not in facts and not defer_forecast:
+                missing.append("forecast")
         if not checks and facts and not item.get("agent") and not ids and not info.get("scenario"):
             onboarding_order = (
                 "activity",
@@ -1827,21 +1840,6 @@ def _process_with_gateway(
             and last_pending not in skipped_fields
         ):
             missing = [last_pending]
-=======
-                data = call(name)
-            if name == "ZeroFormIntelligenceAgent":
-                ctx["draft"] = data
-            artifacts[name] = data
-        if "IndependentAuditAgent" in agents:
-            audited = call("IndependentAuditAgent")
-            artifacts["IndependentAuditAgent"] = audited
-        missing = eligibility(checks)["missing"]
-        # Only change the conversation prompts. Eligibility still needs actuals.
-        if planning and "turnover" in missing:
-            missing = [k for k in missing if k not in ("turnover", "period")]
-            if "forecast" not in facts and not defer_forecast:
-                missing.append("forecast")
->>>>>>> origin/Ai-ka-aloo-paratha
         if not facts and not missing:
             missing = ["activity"]
         cil_authoritative_pending = (
@@ -1919,28 +1917,6 @@ def _process_with_gateway(
             pending = "premises" if hi else "preparation"
         activity_name = facts.get("activity", "")
         questions = {
-            "supplies": tr(
-                f"At your {example}, will you only sell items like locks and screws, offer paid fitting too, or only provide services?"
-                if example == "hardware shop" else "Do you sell goods, provide services, or do both?",
-                "Aap sirf samaan bechenge, fitting jaisi paid services denge, ya dono?",
-            ),
-            "channel": tr("Will you sell in person, online, or both?", "Dukaan se bechenge, online ya dono?"),
-            "states": tr("Which states will you sell to?", "Kin states mein bechenge?"),
-            "address": tr("What is the main business address?", "Business ka main address kya hai?"),
-            "period": tr("Which financial year do those sales cover?", "Ye sales kis financial year ki hain?"),
-            "city": tr("Which city is the premises in?", "Business kis shehar mein hai?"),
-            "authority": tr("Which local authority covers the address?", "Address kis local authority ke andar hai?"),
-            "employees": tr("How many people work for you?", "Kitne log kaam karte hain?"),
-            "worker_type": tr("Are they direct employees, contract staff, or both?", "Direct employees hain, contract staff ya dono?"),
-            "state": tr("Which state is the business in?", "Business kis state mein hai?"),
-            "process": tr("What work happens at the site, such as dyeing or printing?", "Site par dyeing, printing ya aur kya kaam hota hai?"),
-            "discharge": tr("Does the process generate wastewater?", "Kya kaam se wastewater nikalta hai?"),
-            "category": tr("Has the pollution board confirmed an industry category?", "Pollution board ne kaunsi industry category confirm ki hai?"),
-            "trade": tr("Are you importing, exporting, or both?", "Import karenge, export ya dono?"),
-            "exemption": tr("Has DGFT confirmed an IEC exemption for you?", "DGFT ne IEC ki chhoot confirm ki hai?"),
-            "entity": tr("How is the business set up, for example an LLP or company?", "Business LLP, company ya kis type ka hai?"),
-            "innovation": tr("What makes your product or business model different?", "Product ya business model mein kya naya hai?"),
-            "formation": tr("Was the enterprise formed from an existing business?", "Kya enterprise kisi existing business se bana hai?"),
             "forecast": tr(
                 "Roughly how much do you expect to sell in your first year (in INR)? You can say “skip” if you're unsure.",
                 "Pehle saal mein lagbhag kitne rupaye ki sales ki ummeed hai? Pata nahi toh “skip” likhein.",
@@ -2025,7 +2001,7 @@ def _process_with_gateway(
                 "क्या आपके कर्मचारी स्थायी (permanent), कॉन्ट्रैक्ट पर, या पार्ट-टाइम हैं?",
             ),
             "supplies": tr(
-                "Do you supply goods, services, or both?",
+                f"At your {example}, will you only sell items like locks and screws, offer paid fitting too, or only provide services?" if example == "hardware shop" else "Do you supply goods, services, or both?",
                 "Aap goods supply karte hain, services, ya dono?",
                 "आप माल (goods) की आपूर्ति करते हैं, सेवाओं (services) की, या दोनों की?",
             ),
@@ -2080,7 +2056,37 @@ def _process_with_gateway(
                 "क्या यह एक नई निगमित इकाई है या किसी मौजूदा व्यवसाय का पुनर्गठन?",
             ),
         }
-<<<<<<< HEAD
+        food_activity = facts.get("activity")
+        if food_activity == "restaurant":
+            questions["preparation"] = tr(
+                "Will your restaurant prepare and serve food on-site (prepare the food products yourself), or only resell packaged food?",
+                "Restaurant mein food ka kaam / khana wahin prepare aur serve hoga ya sirf packaged food resell hoga?",
+                "क्या आपके रेस्टोरेंट में खाना वहीं तैयार और परोसा जाएगा, या केवल पैकेट बंद खाद्य उत्पाद बेचे जाएंगे?",
+            )
+            questions["premises"] = tr(
+                "Will the restaurant operate from commercial premises?",
+                "Restaurant mein food ka kaam ghar se ya commercial premises se chalega?",
+                "क्या यह रेस्टोरेंट कमर्शियल परिसर से संचालित होगा?",
+            )
+        elif food_activity == "cafe":
+            questions["preparation"] = tr(
+                "Will your cafe prepare drinks or food on-site, or only resell packaged items?",
+                "Cafe mein drinks ya food wahin prepare honge, ya sirf packaged items resell honge?",
+                "क्या आपके कैफे में पेय या भोजन वहीं तैयार होगा, या केवल पैकेट बंद सामान बेचा जाएगा?",
+            )
+        elif food_activity == "confectionery":
+            questions["preparation"] = tr(
+                "Will you make sweets or desserts yourself, or resell packaged products?",
+                "Mithai ya desserts khud banayenge, ya packaged products resell karenge?",
+                "क्या आप मिठाइयाँ या डेज़र्ट स्वयं बनाएंगे, या पैकेट बंद उत्पाद बेचेंगे?",
+            )
+        elif food_activity == "catering":
+            questions["preparation"] = tr(
+                "Will you prepare the catered food yourself or resell food prepared by another business?",
+                "Catering ka khana khud prepare karenge ya kisi aur business ka prepared food resell karenge?",
+                "क्या आप कैटरिंग का खाना स्वयं तैयार करेंगे या किसी अन्य व्यवसाय द्वारा तैयार भोजन बेचेंगे?",
+            )
+
         def _safe_followup(raw_q):
             if not raw_q or not isinstance(raw_q, str):
                 return ""
@@ -2103,39 +2109,6 @@ def _process_with_gateway(
                     x["agent"]
                     for x in checks
                     if pending in (x.get("missing") or [])
-=======
-        food_activity = facts.get("activity")
-        if food_activity == "restaurant":
-            questions["preparation"] = tr(
-                "Will your restaurant prepare and serve food on-site, or only resell packaged food?",
-                "Restaurant mein khana wahin prepare/serve hoga ya sirf packaged food resell hoga?",
-            )
-            questions["premises"] = tr(
-                "Will the restaurant operate from commercial premises?",
-                "Restaurant commercial premises se chalega?",
-            )
-        elif food_activity == "cafe":
-            questions["preparation"] = tr(
-                "Will your cafe prepare drinks or food on-site, or only resell packaged items?",
-                "Cafe mein drinks ya food wahin prepare honge, ya sirf packaged items resell honge?",
-            )
-        elif food_activity == "confectionery":
-            questions["preparation"] = tr(
-                "Will you make sweets or desserts yourself, or resell packaged products?",
-                "Mithai ya desserts khud banayenge, ya packaged products resell karenge?",
-            )
-        elif food_activity == "catering":
-            questions["preparation"] = tr(
-                "Will you prepare the catered food yourself or resell food prepared by another business?",
-                "Catering ka khana khud prepare karenge ya kisi aur business ka prepared food resell karenge?",
-            )
-        question = (
-            questions.get(
-                pending,
-                tr(
-                    f"Please specify {pending} for this check.",
-                    f"Is check ke liye {pending} batayein.",
->>>>>>> origin/Ai-ka-aloo-paratha
                 ),
                 *(aid for aid in specialist_decisions if aid != "MasterMediatorAgent"),
             ]
@@ -2166,7 +2139,6 @@ def _process_with_gateway(
             if pending
             else structured_fq
         )
-<<<<<<< HEAD
         dept_labels = {
             "FSSAIAgent": "FSSAI",
             "MSMEUdyamAgent": "MSME / Udyam",
@@ -2222,6 +2194,8 @@ def _process_with_gateway(
             "bakery": "बेकरी",
             "food": "खाद्य व्यवसाय",
             "restaurant": "रेस्टोरेंट",
+            "cafe": "कैफे",
+            "confectionery": "मिठाई व बेकरी",
             "catering": "कैटरिंग",
             "manufacturing": "निर्माण इकाई",
             "retail": "खुदरा व्यापार",
@@ -2405,8 +2379,23 @@ def _process_with_gateway(
                             f"आपके {hi_sub}{hi_loc} के लिए अनुपालन मार्गदर्शन:",
                         )
                     )
+                answered_pending = (
+                    (bool(pending) or planning)
+                    and not stale
+                    and (last.get("pending") in info["refs"] or bool(info.get("opening")) or skipping)
+                    and personal
+                    and item.get("agent") != "RegistrationEligibilityAgent"
+                    and turn_intent.get("goal") != "registration_checklist"
+                )
+                shown_rel = (
+                    [x for x in relevant if check_changed(x)]
+                    if answered_pending
+                    else relevant
+                )
+                if answered_pending and not shown_rel and subtype and lines:
+                    lines.pop()
                 lines.extend(
-                    f"{i}. {fmt_check(x)}" for i, x in enumerate(relevant, 1)
+                    f"{i}. {fmt_check(x)}" for i, x in enumerate(shown_rel, 1)
                 )
             else:
                 lines = [
@@ -2450,7 +2439,13 @@ def _process_with_gateway(
                     )
                 )
             lines.extend(fmt_check(x) for x in show_checks)
-            if not is_followup and len(lines) <= (1 if (checks and subtype) else 0):
+            answered_pending_else = (
+                not stale
+                and (last.get("pending") in info["refs"] or bool(info.get("opening")) or skipping)
+                and personal
+                and turn_intent.get("goal") != "registration_checklist"
+            )
+            if not is_followup and not answered_pending_else and len(lines) <= (1 if (checks and subtype) else 0):
                 lines.extend(fmt_check(x) for x in checks[:2])
             if (
                 checks
@@ -2531,16 +2526,6 @@ def _process_with_gateway(
                 if op["message"] not in " ".join(lines)
             ]
             lines.extend(scheme_msgs)
-=======
-        lines = [x["message"] for x in checks if x.get("message")]
-        if (question or planning) and (last.get("pending") in info["refs"] or info.get("opening") or skipping or wants_steps) and personal:
-            # Keep changed advice and the final summary, skip unchanged interim guidance.
-            previous = last.get("checks", {})
-            lines = [
-                x["message"] for x in checks if x.get("message")
-                and previous.get(x["agent"], {}).get("message") != x["message"]
-            ]
->>>>>>> origin/Ai-ka-aloo-paratha
         if (
             item["think"]
             and "ComplianceDominoAgent" in artifacts
@@ -2569,7 +2554,7 @@ def _process_with_gateway(
                 )
             ]
             question = ""
-        if not ids and changes and checks and not is_followup:
+        if not ids and changes and checks and not is_followup and not (not stale and last.get("pending") in info["refs"]):
             lines.append(
                 tr(
                     "Based on proposed details. Confirm them before relying on the checklist.",
@@ -2584,7 +2569,6 @@ def _process_with_gateway(
                 if not any(x["scope"] == "task" for x in docs) and not changes
                 else verify(snap["facts"], premises_docs)
             )
-<<<<<<< HEAD
             snap_depts = departments(snap["facts"])
             if not changes and {x["agent"] for x in checks} >= set(snap_depts):
                 by_agent = {x["agent"]: x for x in checks}
@@ -2612,10 +2596,7 @@ def _process_with_gateway(
                 text_b = text_b.replace(raw_id, lbl)
             return text_b.replace(" • ", ": ")
 
-        if "IndependentAuditAgent" == item["agent"] or re.search(
-=======
         if ("IndependentAuditAgent" in agents or item["agent"] == "IndependentAuditAgent") and re.search(
->>>>>>> origin/Ai-ka-aloo-paratha
             r"\b(audit|readiness)\b", text, re.IGNORECASE
         ):
             review_audit = current_audit()
@@ -2637,12 +2618,8 @@ def _process_with_gateway(
                 lines = [tr("What is the proposed production quantity and unit, for example 100 kg/day?",
                             "Nayi production quantity aur unit batayein, jaise 100 kg/day.")]
         elif "RegulatoryDigitalTwinAgent" in artifacts:
-<<<<<<< HEAD
             twin_data = artifacts["RegulatoryDigitalTwinAgent"]
-            city = info["scenario"].get("city", "")
-=======
             city = info["scenario"].get("additional_city") or info["scenario"].get("city", "")
->>>>>>> origin/Ai-ka-aloo-paratha
             city = city if re.fullmatch("[A-Za-z ]+", city) else ""
             lines = [
                 tr(
@@ -2650,38 +2627,53 @@ def _process_with_gateway(
                     "Simulation alag save hui. Aapki confirmed profile same hai.",
                 )
             ]
-<<<<<<< HEAD
-            delta_parts = []
-            for label_key, heading in (
-                ("new", tr("New", "Naye")),
-                ("changed", tr("Changed", "Badle")),
-                ("removed", tr("Removed", "Hate")),
-                ("unresolved", tr("Needs review", "Check karein")),
-            ):
-                vals = twin_data.get(label_key) or []
-                if vals:
-                    delta_parts.append(
-                        f"{heading}: {', '.join(clean_label(v) for v in vals)}"
-                    )
-            if delta_parts:
-                lines.append(" · ".join(delta_parts))
-=======
-            simulation = artifacts["RegulatoryDigitalTwinAgent"]
+            simulation = twin_data
             if "additional_city" in info["scenario"] and simulation.get("right"):
-                origin = snap["facts"].get("city") or tr("Your existing outlet", "Purani branch")
-                lines.append(tr(f"{origin} stays open. The additional outlet is in {city}.",
-                                f"{origin} chalu rahega. Nayi branch {city} mein hai."))
+                origin = snap["facts"].get("city") or tr(
+                    "Your existing outlet", "Purani branch"
+                )
+                lines.append(
+                    tr(
+                        f"{origin} stays open. The additional outlet is in {city}.",
+                        f"{origin} chalu rahega. Nayi branch {city} mein hai.",
+                    )
+                )
             if simulation.get("right"):
                 gaps = simulation["right"]["gaps"]
                 if gaps:
-                    lines.append(tr("Still needed", "Abhi baaki") + f" ({city or 'scenario'}) · " + ", ".join(gaps))
+                    lines.append(
+                        tr("Still needed", "Abhi baaki")
+                        + f" ({city or 'scenario'}) · "
+                        + ", ".join(gaps)
+                    )
                 lines.extend(simulation["warnings"])
-                lines.append(tr("Open Digital Twin for the side-by-side comparison.",
-                                "Dono results dekhne ke liye Digital Twin kholein."))
+                delta_parts = []
+                for label_key, heading in (
+                    ("new", tr("New", "Naye")),
+                    ("changed", tr("Changed", "Badle")),
+                    ("removed", tr("Removed", "Hate")),
+                    ("unresolved", tr("Needs review", "Check karein")),
+                ):
+                    vals = simulation.get(label_key) or []
+                    if vals:
+                        delta_parts.append(
+                            f"{heading}: {', '.join(clean_label(v) for v in vals)}"
+                        )
+                if delta_parts:
+                    lines.append(" · ".join(delta_parts))
+                lines.append(
+                    tr(
+                        "Open Digital Twin for the side-by-side comparison.",
+                        "Dono results dekhne ke liye Digital Twin kholein.",
+                    )
+                )
             else:
-                lines = [tr("The simulation could not be checked. Review the inputs and reporting year.",
-                            "Simulation check nahi hui. Inputs aur financial year dekhein.")]
->>>>>>> origin/Ai-ka-aloo-paratha
+                lines = [
+                    tr(
+                        "The simulation could not be checked. Review the inputs and reporting year.",
+                        "Simulation check nahi hui. Inputs aur financial year dekhein.",
+                    )
+                ]
             question = ""
         elif ids:
             lines = [
@@ -2730,21 +2722,11 @@ def _process_with_gateway(
                     "Aage reuse ke liye Documents mein permission dein.",
                 )
         elif re.search("pending|unfinished", text, re.IGNORECASE):
-<<<<<<< HEAD
             remaining = [clean_blocker(b) for b in current_audit()["blockers"]]
             pending_line = tr("Pending review — ", "Review baaki hai — ") + ", ".join(
                 remaining or ["none"]
             )
             lines = (lines + [pending_line]) if info["changes"] else [pending_line]
-=======
-            with db() as d:
-                current = pack(d, b)
-            remaining = current["audit"]["blockers"]
-            lines = [
-                tr("Pending review â€” ", "Review baaki hai â€” ")
-                + ", ".join(remaining or ["none"])
-            ]
->>>>>>> origin/Ai-ka-aloo-paratha
         elif "ZeroFormIntelligenceAgent" in artifacts:
             lines = [
                 tr(
@@ -2778,14 +2760,292 @@ def _process_with_gateway(
             ]
         for a in ("GovernmentLanguageTranslatorAgent", "ComplianceReminderAgent"):
             if a in artifacts:
-<<<<<<< HEAD
                 msg = artifacts[a]["message"]
                 if item.get("agent") == a or not checks:
                     lines = [msg]
                     question = ""
                 else:
                     lines.append(msg)
-        if not facts and not checks and not ids and not artifacts and not failed_agents:
+        if skipping:
+            lines.insert(
+                0,
+                tr(
+                    "We can leave the sales estimate open for now.",
+                    "Sales ka estimate baad mein de sakte hain.",
+                ),
+            )
+        if planning and info.get("opening"):
+            lines.insert(
+                0,
+                tr(
+                    f"You're planning to open in {opening}. We can skip past sales for now."
+                    if str(opening).isdigit()
+                    else "You haven't opened yet. We can skip past sales for now.",
+                    f"Aap {opening} mein shuru karenge. Abhi pichhli sales ki zaroorat nahi hai."
+                    if str(opening).isdigit()
+                    else "Business abhi shuru nahi hua hai. Pichhli sales abhi zaroori nahi hain.",
+                ),
+            )
+        if planning and "forecast" in info["changes"]:
+            estimate = info["changes"]["forecast"]
+            lines.insert(
+                0,
+                tr(
+                    f"I'll treat ₹{estimate:,} as an estimate. The turnover check will stay open until you have actual sales.",
+                    f"₹{estimate:,} aapka estimate hai. Actual sales milne tak turnover check baaki rahega.",
+                ),
+            )
+        preparation_answer = info["changes"].get("preparation")
+        if preparation_answer == "prepare":
+            if facts.get("activity") == "restaurant":
+                acknowledgement = tr(
+                    "Got it. Your restaurant will prepare and serve food on-site.",
+                    "Samajh gaya. Aapke restaurant mein khana wahin prepare aur serve hoga.",
+                )
+            elif facts.get("activity") == "cafe":
+                acknowledgement = tr(
+                    "Got it. Your cafe will prepare food or drinks on-site.",
+                    "Samajh gaya. Aapke cafe mein food ya drinks wahin prepare honge.",
+                )
+            else:
+                acknowledgement = tr(
+                    "Got it. You will prepare the food/products yourself.",
+                    "Samajh gaya. Aap food/products khud prepare karenge.",
+                )
+            if acknowledgement not in lines:
+                lines.insert(0, acknowledgement)
+        elif preparation_answer == "resale":
+            ack_resale = tr(
+                "Got it. You plan to resell packaged products.",
+                "Samajh gaya. Aap packaged products resell karenge.",
+            )
+            if ack_resale not in lines:
+                lines.insert(0, ack_resale)
+        if wants_steps and any(x.get("source") for x in checks):
+            lines.insert(
+                0,
+                tr(
+                    "Follow the numbered steps below. Enter identity details and OTPs only on the official portal.",
+                    "Neeche diye steps follow karein. ID details aur OTP sirf official portal par daalein.",
+                ),
+            )
+        if personal and stage == "existing" and expansion:
+            kind = facts.get("activity", "")
+            place = str(facts.get("city", "")).title()
+            label = f"{kind} business".strip()
+            if expansion == "online":
+                question = tr(
+                    "Will you sell through your own website or a marketplace, and will you ship outside your state?",
+                    "Apni website ya marketplace par bechenge? Kya doosre states mein bhi bhejenge?",
+                )
+            elif expansion == "premises":
+                target = branch.get("city")
+                if not target:
+                    pending = "branch_city"
+                    question = tr("Which city is the new location in?", "Nayi branch kis shehar mein hogi?")
+                elif "keep" not in branch:
+                    pending = "branch_keep"
+                    question = tr(
+                        f"Will you keep the current shop open when you open in {target}?",
+                        f"{target} mein kholne ke baad purani dukaan bhi chalu rahegi?",
+                    )
+                else:
+                    current = place or tr("your current shop", "purani dukaan")
+                    if branch["keep"]:
+                        lines = [
+                            tr(
+                                f"You'll keep the {current} shop open and add a branch in {target}."
+                                if place
+                                else f"You'll keep your current shop open and add a branch in {target}.",
+                                f"{current} ki dukaan chalu rahegi aur {target} mein ek aur branch khulegi.",
+                            )
+                        ]
+                    else:
+                        lines = [
+                            tr(
+                                f"You're moving from {current} to {target}.",
+                                f"Aap {current} se {target} shift kar rahe hain.",
+                            )
+                        ]
+                    if kind == "bakery" and not branch.get("mode"):
+                        pending = "branch_preparation"
+                        question = tr(
+                            f"Will you bake on-site in {target} or only sell products made elsewhere?",
+                            f"{target} mein baking bhi hogi ya sirf bahar bane products bechenge?",
+                        )
+                        if last.get("pending") == pending and branch == last.get("branch"):
+                            question = ""
+                            lines.append(
+                                tr(
+                                    "The branch location is clear. The remaining detail is whether it will have a kitchen.",
+                                    "Branch ki jagah clear hai. Bas kitchen ka plan baaki hai.",
+                                )
+                            )
+                    elif branch.get("mode"):
+                        pending = None
+                        question = ""
+                        lines.append(
+                            tr(
+                                "Branch activity: "
+                                + ("on-site baking." if branch["mode"] == "baking" else "sales only."),
+                                "Branch ka kaam: "
+                                + ("wahin baking." if branch["mode"] == "baking" else "sirf sales."),
+                            )
+                        )
+                        lines.append(
+                            tr(
+                                "Next, prepare the new site's address and premises documents separately.",
+                                "Ab nayi jagah ka address aur documents alag taiyar rakhein.",
+                            )
+                        )
+                    else:
+                        lines.append(
+                            tr(
+                                "Prepare the new site's address and list the activities planned there.",
+                                "Nayi jagah ka address aur wahan hone wale kaam ki list taiyar rakhein.",
+                            )
+                        )
+            else:
+                lines = [
+                    tr(
+                        f"You want to expand your existing {label}"
+                        + (f" in {place}" if place else "")
+                        + ".",
+                        f"Aap apna maujooda {label} badhana chahte hain.",
+                    )
+                ]
+                question = tr(
+                    "Are you planning a second branch, a larger shop, or online sales?",
+                    "Doosri branch kholni hai, dukaan badi karni hai ya online bechna hai?",
+                )
+        advisory = (
+            personal
+            and not ids
+            and not document_question
+            and not (
+                set(artifacts)
+                & {
+                    "ZeroFormIntelligenceAgent",
+                    "GovernmentLanguageTranslatorAgent",
+                    "ComplianceReminderAgent",
+                    "RegulatoryDigitalTwinAgent",
+                }
+            )
+            and not is_greeting
+            and not branch_turn
+            and (
+                (topic in BUSINESS_TOPICS and not has_budget_value and (facts.get("activity") or stage or previous_topic))
+                or follow_business
+                or topic in ("fees", "approvals")
+                or (
+                    topic in ("why", "how", "plan")
+                    and not is_info_query
+                    and (
+                        bool(named)
+                        or (
+                            bool(facts.get("activity"))
+                            and not re.search(r"\b(?:what\s+(?:registrations?|licen[cs]es?|checks?|should\s+i\s+prepare)|kya\s+registration|kya\s+chahiye|chahiye)\b", text, re.I)
+                        )
+                    )
+                )
+            )
+        )
+        if advisory:
+            available = [
+                x for x in checks if x.get("source") and x.get("status") != "inapplicable"
+            ]
+            if topic == "fees":
+                lines = [
+                    tr(
+                        "I cannot verify a live fee or processing time here. Choose the application type and location on the official portal. Check the fee preview and service timeline before paying. Track a submitted application with its reference number.",
+                        "Live fee ya processing time yahan verify nahi hai. Official portal par application type aur location chunein. Payment se pehle fee aur timeline dekhein. Submit karne ke baad reference number se track karein.",
+                    )
+                ]
+                if any(x["agent"] == "MSMEUdyamAgent" for x in available) or "udyam" in text.lower():
+                    lines.insert(0, tr("Udyam registration itself is free.", "Udyam registration free hai."))
+                question = (
+                    ""
+                    if (available or "udyam" in text.lower())
+                    else tr("Which registration and state do you mean?", "Kaunsa registration aur state hai?")
+                )
+                pending = last.get("pending") if not stale else None
+            elif topic == "approvals" and not named:
+                local_approvals = True
+                lines = [
+                    tr(
+                        "I cannot confirm the local permit from these details. Use **Know Your Approvals** on the National Single Window System.",
+                        "In details se local permit confirm nahi hai. National Single Window System par **Know Your Approvals** kholein.",
+                    ),
+                    tr(
+                        "1. Choose your state and business activity. Answer the questions about the premises and operations.",
+                        "1. State aur business activity chunein. Premises aur kaam ke sawaalon ka jawab dein.",
+                    ),
+                    tr(
+                        "2. Review the suggested central and state approvals. Confirm documents and deadlines with the issuing department. The list is indicative.",
+                        "2. Suggested central aur state approvals dekhein. Issuing department se documents aur deadline confirm karein. Ye preliminary list hai.",
+                    ),
+                ]
+                question = "" if facts.get("city") else tr("Which city is the site in?", "Site kis city mein hai?")
+                pending = last.get("pending") if not stale else None
+            elif follow_business and not checks:
+                lines = [continuation(previous_topic, topic, hi)]
+                question = ""
+                pending = last.get("pending") if not stale else None
+            elif topic in BUSINESS_TOPICS and (facts.get("activity") or stage or previous_topic):
+                extra = advice(topic, stage, example, facts.get("city"), hi, expansion, branch)
+                if topic == "expand":
+                    lines = (
+                        lines + extra + ([x["message"] for x in checks] if checks else [])
+                        if expansion
+                        else extra
+                    )
+                else:
+                    lines = extra + ([x["message"] for x in checks] if checks else [])
+                    if not checks:
+                        question = ""
+                        pending = last.get("pending") if not stale else None
+            elif available and (topic in ("why", "how", "plan") or named):
+                explanations = [portal_reason(x["agent"], hi) for x in available]
+                if topic == "why":
+                    lines = explanations + [
+                        x["message"] for x in checks if x not in available or not x.get("missing")
+                    ]
+                    question = ""
+                    pending = (last.get("pending") if not stale else None) or pending
+                else:
+                    if topic == "plan":
+                        lines = advice(topic, stage, example, facts.get("city"), hi, expansion, branch) + lines
+                    lines.extend(explanations)
+                    if topic == "how" and not stale and last.get("pending") and not info["changes"] and not named:
+                        question = ""
+                        pending = last.get("pending")
+            elif topic in ("why", "how", "plan") and not checks and facts.get("activity") and not branch_turn:
+                lines = advice("plan", stage, example, facts.get("city"), hi, expansion, branch)
+                if stage:
+                    question = ""
+                pending = last.get("pending") if not stale else None
+        if document_question:
+            lines = []
+            question = ""
+            pending = (last.get("pending") if not stale else None) or (pending if checks else None)
+            for check in checks:
+                if check.get("source") and check.get("status") != "inapplicable":
+                    lines.extend(document_list(check["agent"], facts, hi))
+                elif check.get("message"):
+                    lines.append(check["message"])
+            if not lines:
+                question = tr(
+                    "Which application do you mean, for example FSSAI, GST or Udyam?",
+                    "Kis application ke documents chahiye, jaise FSSAI, GST ya Udyam?",
+                )
+            else:
+                lines.append(
+                    tr(
+                        "Keep IDs and OTPs private. Use the official portal for uploads.",
+                        "ID aur OTP chat mein share na karein. Upload official portal par karein.",
+                    )
+                )
+        if not facts and not checks and not ids and not artifacts and not failed_agents and not lines:
             lines = [
                 tr(
                     "I can check GST, FSSAI, MSME Udyam, Municipal, Labour, Environment, DGFT, and Startup India requirements, verify documents, and simulate scenarios.",
@@ -2824,7 +3084,7 @@ def _process_with_gateway(
                 )
             )
         lines = list(dict.fromkeys(lines))
-        if checks or specialist_decisions:
+        if (checks or specialist_decisions) and not document_question and not advisory:
             ordered_dec_agents = [
                 *(
                     x["agent"]
@@ -2893,190 +3153,6 @@ def _process_with_gateway(
                 )
         else:
             struct_findings, struct_recs, struct_uncs = [], [], []
-=======
-                lines = [artifacts[a]["message"]]
-                question = ""
-        if skipping:
-            lines.insert(0, tr("We can leave the sales estimate open for now.",
-                               "Sales ka estimate baad mein de sakte hain."))
-        if planning and info.get("opening"):
-            lines.insert(0, tr(
-                f"You're planning to open in {opening}. We can skip past sales for now."
-                if opening.isdigit() else "You haven't opened yet. We can skip past sales for now.",
-                f"Aap {opening} mein shuru karenge. Abhi pichhli sales ki zaroorat nahi hai."
-                if opening.isdigit() else "Business abhi shuru nahi hua hai. Pichhli sales abhi zaroori nahi hain.",
-            ))
-        if planning and "forecast" in info["changes"]:
-            estimate = info["changes"]["forecast"]
-            lines.insert(0, tr(
-                f"I'll treat ₹{estimate:,} as an estimate. The turnover check will stay open until you have actual sales.",
-                f"₹{estimate:,} aapka estimate hai. Actual sales milne tak turnover check baaki rahega.",
-            ))
-        preparation_answer = info["changes"].get("preparation")
-        if preparation_answer == "prepare":
-            if facts.get("activity") == "restaurant":
-                acknowledgement = tr(
-                    "Got it. Your restaurant will prepare and serve food on-site.",
-                    "Samajh gaya. Aapke restaurant mein khana wahin prepare aur serve hoga.",
-                )
-            elif facts.get("activity") == "cafe":
-                acknowledgement = tr(
-                    "Got it. Your cafe will prepare food or drinks on-site.",
-                    "Samajh gaya. Aapke cafe mein food ya drinks wahin prepare honge.",
-                )
-            else:
-                acknowledgement = tr(
-                    "Got it. You will prepare the food/products yourself.",
-                    "Samajh gaya. Aap food/products khud prepare karenge.",
-                )
-            lines.insert(0, acknowledgement)
-        elif preparation_answer == "resale":
-            lines.insert(
-                0,
-                tr(
-                    "Got it. You plan to resell packaged products.",
-                    "Samajh gaya. Aap packaged products resell karenge.",
-                ),
-            )
-        if wants_steps and any(x.get("source") for x in checks):
-            lines.insert(0, tr("Follow the numbered steps below. Enter identity details and OTPs only on the official portal.",
-                               "Neeche diye steps follow karein. ID details aur OTP sirf official portal par daalein."))
-        if not lines and not question:
-            if personal and stage == "existing":
-                kind = facts.get("activity", "")
-                place = str(facts.get("city", "")).title()
-                label = f"{kind} business".strip()
-                if expansion == "online":
-                    question = tr("Will you sell through your own website or a marketplace, and will you ship outside your state?",
-                                  "Apni website ya marketplace par bechenge? Kya doosre states mein bhi bhejenge?")
-                elif expansion == "premises":
-                    target = branch.get("city")
-                    if not target:
-                        pending = "branch_city"
-                        question = tr("Which city is the new location in?", "Nayi branch kis shehar mein hogi?")
-                    elif "keep" not in branch:
-                        pending = "branch_keep"
-                        question = tr(f"Will you keep the current shop open when you open in {target}?",
-                                      f"{target} mein kholne ke baad purani dukaan bhi chalu rahegi?")
-                    else:
-                        current = place or tr("your current shop", "purani dukaan")
-                        if branch["keep"]:
-                            lines = [tr(f"You'll keep the {current} shop open and add a branch in {target}." if place else f"You'll keep your current shop open and add a branch in {target}.",
-                                        f"{current} ki dukaan chalu rahegi aur {target} mein ek aur branch khulegi.")]
-                        else:
-                            lines = [tr(f"You're moving from {current} to {target}.",
-                                        f"Aap {current} se {target} shift kar rahe hain.")]
-                        if kind == "bakery" and not branch.get("mode"):
-                            pending = "branch_preparation"
-                            question = tr(f"Will you bake on-site in {target} or only sell products made elsewhere?",
-                                          f"{target} mein baking bhi hogi ya sirf bahar bane products bechenge?")
-                            if last.get("pending") == pending and branch == last.get("branch"):
-                                question = ""
-                                lines.append(tr("The branch location is clear. The remaining detail is whether it will have a kitchen.",
-                                                "Branch ki jagah clear hai. Bas kitchen ka plan baaki hai."))
-                        elif branch.get("mode"):
-                            lines.append(tr("Branch activity: " + ("on-site baking." if branch["mode"] == "baking" else "sales only."),
-                                            "Branch ka kaam: " + ("wahin baking." if branch["mode"] == "baking" else "sirf sales.")))
-                            lines.append(tr("Next, prepare the new site's address and premises documents separately.",
-                                            "Ab nayi jagah ka address aur documents alag taiyar rakhein."))
-                        else:
-                            lines.append(tr("Prepare the new site's address and list the activities planned there.",
-                                            "Nayi jagah ka address aur wahan hone wale kaam ki list taiyar rakhein."))
-                elif expansion:
-                    lines = [tr(f"You want to expand your existing {label}" + (f" in {place}" if place else "") + ".",
-                                f"Aap apna maujooda {label} badhana chahte hain.")]
-                    question = tr("Are you planning a second branch, a larger shop, or online sales?",
-                                  "Doosri branch kholni hai, dukaan badi karni hai ya online bechna hai?")
-                else:
-                    question = tr(f"What would you like to change or check for your existing {label}?",
-                                  f"Apne maujooda {label} mein kya badalna ya check karna chahte hain?")
-            elif facts.get("activity"):
-                question = (tr("What would you like help with before opening?", "Shuru karne se pehle kis cheez mein madad chahiye?")
-                            if planning else tr("Are you already operating this business or planning to start it?",
-                                                "Business pehle se chal raha hai ya shuru karne ka plan hai?"))
-            else:
-                lines = [
-                    tr(
-                        "Tell me what you would like to do, and I will help with the relevant business checks.",
-                        "Aap kya karna chahte hain batayein; main uske relevant business checks mein madad karunga.",
-                    )
-                ]
-        advisory = personal and not ids and not document_question and not (
-            set(artifacts) & {"ZeroFormIntelligenceAgent", "GovernmentLanguageTranslatorAgent",
-                              "ComplianceReminderAgent", "RegulatoryDigitalTwinAgent"}
-        ) and not plan["greeting"]
-        if advisory:
-            available = [x for x in checks if x.get("source") and x.get("status") != "inapplicable"]
-            if topic == "fees":
-                lines = [tr("I cannot verify a live fee or processing time here. Choose the application type and location on the official portal. Check the fee preview and service timeline before paying. Track a submitted application with its reference number.",
-                            "Live fee ya processing time yahan verify nahi hai. Official portal par application type aur location chunein. Payment se pehle fee aur timeline dekhein. Submit karne ke baad reference number se track karein.")]
-                if any(x["agent"] == "MSMEUdyamAgent" for x in available):
-                    lines.insert(0, tr("Udyam registration itself is free.", "Udyam registration free hai."))
-                question = "" if available else tr("Which registration and state do you mean?", "Kaunsa registration aur state hai?")
-                pending = last.get("pending")
-            elif topic == "approvals" and not named:
-                local_approvals = True
-                lines = [tr("I cannot confirm the local permit from these details. Use **Know Your Approvals** on the National Single Window System.",
-                            "In details se local permit confirm nahi hai. National Single Window System par **Know Your Approvals** kholein."),
-                         tr("1. Choose your state and business activity. Answer the questions about the premises and operations.",
-                            "1. State aur business activity chunein. Premises aur kaam ke sawaalon ka jawab dein."),
-                         tr("2. Review the suggested central and state approvals. Confirm documents and deadlines with the issuing department. The list is indicative.",
-                            "2. Suggested central aur state approvals dekhein. Issuing department se documents aur deadline confirm karein. Ye preliminary list hai.")]
-                question = "" if facts.get("city") else tr("Which city is the site in?", "Site kis city mein hai?")
-                pending = last.get("pending")
-            elif follow_business and not checks:
-                lines = [continuation(previous_topic, topic, hi)]
-                question = ""
-                pending = last.get("pending")
-            elif topic in BUSINESS_TOPICS and (facts.get("activity") or stage or previous_topic):
-                extra = advice(topic, stage, example, facts.get("city"), hi, expansion, branch)
-                if topic == "expand" and not checks:
-                    lines = lines + extra if expansion else extra
-                else:
-                    lines = extra + ([x["message"] for x in checks] if checks else [])
-                    if not checks:
-                        question = ""
-                        pending = last.get("pending")
-            elif available and (topic or launches_new_activity or named or re.search(r"register|licen[cs]e", text, re.I)):
-                explanations = [portal_reason(x["agent"], hi) for x in available]
-                if topic == "why":
-                    lines = explanations + [x["message"] for x in checks if x not in available or not x.get("missing")]
-                    question = ""
-                    if not named:
-                        pending = last.get("pending") or pending
-                else:
-                    if topic == "plan":
-                        lines = advice(topic, stage, example, facts.get("city"), hi, expansion, branch) + lines
-                    lines.extend(explanations)
-                    if topic == "how" and last.get("pending") and not info["changes"] and not named:
-                        question = ""
-                        pending = last["pending"]
-            elif topic and not checks and facts.get("activity") and not branch_turn:
-                lines = advice("plan", stage, example, facts.get("city"), hi, expansion, branch)
-                if stage:
-                    question = ""
-                pending = last.get("pending")
-            elif topic and not facts and not checks:
-                lines = [tr("Start by identifying the activity, location and change you want. A new shop and an extra branch can involve different checks.",
-                            "Pehle business ka kaam, jagah aur goal samjhein. Nayi shop aur extra branch ke checks alag ho sakte hain.")]
-                question = tr("What business are you starting or already running, and in which city?",
-                              "Kaunsa business shuru kar rahe hain ya chala rahe hain, aur kis shehar mein?")
-        if document_question:
-            lines = []
-            question = ""
-            pending = last.get("pending") or (pending if checks else None)
-            for check in checks:
-                if check.get("source") and check.get("status") != "inapplicable":
-                    lines.extend(document_list(check["agent"], facts, hi))
-                elif check.get("message"):
-                    lines.append(check["message"])
-            if not lines:
-                question = tr("Which application do you mean, for example FSSAI, GST or Udyam?",
-                              "Kis application ke documents chahiye, jaise FSSAI, GST ya Udyam?")
-            else:
-                lines.append(tr("Keep IDs and OTPs private. Use the official portal for uploads.",
-                                "ID aur OTP chat mein share na karein. Upload official portal par karein."))
->>>>>>> origin/Ai-ka-aloo-paratha
         if ctx["evidence"]["reused"]:
             lines.append(
                 tr(
@@ -3085,19 +3161,25 @@ def _process_with_gateway(
                     "अनुमत परिसर प्रमाण का पुनः उपयोग किया गया है।",
                 )
             )
-<<<<<<< HEAD
         can_llm_synth = (
             bool(checks)
             and (len(checks) >= 2 or bool(specialist_decisions))
             and not ids
             and not info.get("scenario")
             and not activity_conflict_mode
+            and not document_question
+            and not wants_steps
+            and topic not in BUSINESS_TOPICS
+            and topic not in ("fees", "approvals", "why", "how", "plan")
+            and not (personal and stage == "existing" and expansion)
             and "ZeroFormIntelligenceAgent" not in artifacts
             and not re.search(r"pending|unfinished|reconcil", text, re.IGNORECASE)
             and item.get("agent")
             not in (
                 "GovernmentLanguageTranslatorAgent",
                 "ComplianceReminderAgent",
+                "RegulatoryDigitalTwinAgent",
+                "ZeroFormIntelligenceAgent",
                 "IndependentAuditAgent",
             )
             and not any(
@@ -3176,14 +3258,7 @@ def _process_with_gateway(
             )
             if ai_synth:
                 ai_synth = re.sub(r"\b(\w+)Agent\b", r"\1", ai_synth).strip()
-                if any(
-                    x["mode"] in ("unavailable", "quota_limited") for x in activity
-                ):
-                    ai_synth += "\n\n" + tr(
-                        "Some model steps were unavailable. Local checks used. Retry later.",
-                        "Kuch model steps available nahi the. Local checks hue. Baad mein retry karein.",
-                        "कुछ मॉडल चरण अनुपलब्ध थे; स्थानीय नियम-आधारित जांच का उपयोग किया गया है।",
-                    )
+
                 answer = ai_synth
                 activity.append(
                     {
@@ -3193,30 +3268,18 @@ def _process_with_gateway(
                     }
                 )
             else:
-                if any(
-                    x["mode"] in ("unavailable", "quota_limited") for x in activity
-                ):
-                    lines.append(
-                        tr(
-                            "Some model steps were unavailable. Local checks used. Retry later.",
-                            "Kuch model steps available nahi the. Local checks hue. Baad mein retry karein.",
-                            "कुछ मॉडल चरण अनुपलब्ध थे; स्थानीय नियम-आधारित जांच का उपयोग किया गया है।",
-                        )
-                    )
+
                 answer = "\n\n".join(x for x in [*lines, question] if x)
         else:
-            if any(
-                x["mode"] in ("unavailable", "quota_limited")
-                for x in activity
-            ):
-                lines.append(
-                    tr(
-                        "Some model steps were unavailable. Local checks used. Retry later.",
-                        "Kuch model steps available nahi the. Local checks hue. Baad mein retry karein.",
-                        "कुछ मॉडल चरण अनुपलब्ध थे; स्थानीय नियम-आधारित जांच का उपयोग किया गया है।",
-                    )
-                )
+
             answer = "\n\n".join(x for x in [*lines, question] if x)
+        if personal and not ids:
+            previous = (
+                targets
+                if document_question
+                else (() if wants_steps or exploratory_preview else (last.get("checks", {}) if not stale else {}))
+            )
+            attach_guides(checks, facts, example, hi, previous)
         for x in checks:
             if (x["missing"] or x["status"] == "unresolved") and (
                 x["kind"] != "optional" or x["agent"] in explicit_req_agents
@@ -3246,17 +3309,6 @@ def _process_with_gateway(
             for prev_agent, prev_meta in last_pending_tasks.items():
                 if prev_agent not in pending_tasks and prev_agent not in resolved_now:
                     pending_tasks[prev_agent] = prev_meta
-=======
-        if execution_errors:
-            lines.extend(
-                name + " did not complete; its finding is unresolved and can be retried."
-                for name in execution_errors
-            )
-        answer = "\n\n".join(x for x in [*lines, question] if x)
-        if personal and not ids:
-            previous = targets if document_question else (() if wants_steps or launches_new_activity else last.get("checks", {}))
-            attach_guides(checks, facts, example, hi, previous)
->>>>>>> origin/Ai-ka-aloo-paratha
     with db(True) as d:
         if one(d, "select status from runs where id=?", r)["status"] != "running":
             return
@@ -3284,13 +3336,9 @@ def _process_with_gateway(
             and not activity_conflict_mode
             and changes
             and not info["third"]
-<<<<<<< HEAD
             and not is_greeting
-            and (info["changes"] or not info["scenario"])
-=======
-            and not plan["greeting"]
+            and not exploratory_preview
             and info["scenario"] is None
->>>>>>> origin/Ai-ka-aloo-paratha
         ):
             proposal = {
                 "changes": changes,
@@ -3299,7 +3347,6 @@ def _process_with_gateway(
                 "conversation": c,
             }
             proposal["id"] = save(d, b, "proposal", proposal, c)
-<<<<<<< HEAD
             pending_tasks["RegulatoryDNAAgent"] = {
                 "status": "waiting_for_confirmation",
                 "missing": [],
@@ -3314,39 +3361,8 @@ def _process_with_gateway(
             for v in pending_tasks.values()
         ):
             turn_task_status = "waiting_for_confirmation"
-=======
-        state = MasterAgentState(
-            trace_id=r,
-            user_id=u,
-            business_id=b,
-            conversation_id=c,
-            journey_id=c,
-            client_message_id=row["client"],
-            user_message=text,
-            detected_language=info["lang"],
-            confirmed_business_facts=snap["facts"],
-            proposed_business_facts=changes,
-            hypothetical_changes=info["scenario"] or {},
-            snapshot_version=snap["version"],
-            authorized_document_references=[x["id"] for x in docs if x["scope"] == "premises"],
-            detected_intents=[execution_plan.primary_intent, *execution_plan.secondary_intents],
-            execution_plan=execution_plan,
-            selected_agents=agents,
-            completed_tasks=[k for k, v in execution_results.items() if v["task_status"] == "completed"],
-            pending_tasks=[k for k, v in execution_results.items() if v["task_status"] in ("queued", "running", "waiting_for_input")],
-            blocked_tasks=[k for k, v in execution_results.items() if v["task_status"] == "blocked"],
-            failed_tasks=list(execution_errors),
-            agent_results=execution_results,
-            missing_fields=eligibility(checks)["missing"],
-            conflicts=ctx["evidence"]["conflicts"],
-            pending_confirmation=proposal if "proposal" in locals() else None,
-            audit_result=artifacts.get("IndependentAuditAgent"),
-            final_response=answer,
-            execution_budget={"steps": 24, "seconds": 45, "provider_calls_remaining": gateway.remaining},
-        )
         if info["scenario"] is not None and not need_capacity:
-            pending = last.get("pending")
->>>>>>> origin/Ai-ka-aloo-paratha
+            pending = last.get("pending") if not stale else None
         result = {
             "answer": answer,
             "document_question": document_question,
@@ -3451,7 +3467,11 @@ def _process_with_gateway(
                 "update conversations set checkpoint=?,stamp=? where id=?",
                 (
                     seal(
-                        {**last, "awaiting_capacity": need_capacity}
+                        {
+                            **last,
+                            "awaiting_capacity": need_capacity,
+                            "semantic_summary": next_summary,
+                        }
                         if info["scenario"] is not None else {
                             "lang": info["lang"],
                             "hi_script": hi_script if hi else None,
@@ -3464,10 +3484,22 @@ def _process_with_gateway(
                             "pending_confirmation": bool(new_prov_refs or proposal),
                             "semantic_summary": next_summary,
                             "version": snap["version"],
-<<<<<<< HEAD
                             "pending": (last.get("pending") if not stale else None)
                             if (is_conv or bool(activity_conflict_mode))
                             else pending,
+                            "opening": opening,
+                            "business_stage": stage,
+                            "example": example,
+                            "advisor_topic": previous_topic
+                            if follow_business
+                            else (
+                                topic
+                                if topic in BUSINESS_TOPICS
+                                else ("portal" if checks else previous_topic)
+                            ),
+                            "expansion": expansion,
+                            "branch": branch,
+                            "defer_forecast": defer_forecast,
                             "skipped_fields": (
                                 last.get("skipped_fields", []) if not stale else []
                             )
@@ -3477,7 +3509,15 @@ def _process_with_gateway(
                                 last_pending_tasks if keep_prior else pending_tasks
                             ),
                             "task_status": turn_task_status,
-                            "checks": merged_checks if not (activity_conflict_mode or provisional_clarify) else saved_checks,
+                            "checks": (
+                                last["checks"]
+                                if document_question and not stale and last.get("pending") and last.get("checks")
+                                else (
+                                    merged_checks
+                                    if not (activity_conflict_mode or provisional_clarify)
+                                    else saved_checks
+                                )
+                            ),
                             "inputs": facts
                             if (checks and not keep_prior)
                             else ({} if stale else last.get("inputs", {})),
@@ -3486,29 +3526,6 @@ def _process_with_gateway(
                             else ({} if stale else last.get("artifacts", {})),
                             "docs_sig": docs_sig,
                             "docs_facts": docs_facts,
-=======
-                            "separate_business_activity": separate_business_activity,
-                            "pending": pending,
-                            "opening": opening,
-                            "business_stage": stage,
-                            "example": example,
-                            "advisor_topic": previous_topic if follow_business else (
-                                topic if topic in BUSINESS_TOPICS else "portal" if checks else previous_topic
-                            ),
-                            "expansion": expansion,
-                            "branch": branch,
-                            "defer_forecast": defer_forecast,
-                            "checks": last["checks"] if document_question and last.get("pending") and last.get("checks") else {x["agent"]: x for x in checks}
-                            if checks
-                            else last.get("checks", {}),
-                            "inputs": facts if checks else last.get("inputs", {}),
-                            "orchestration": {
-                                "intents": state.detected_intents,
-                                "plan": execution_plan.model_dump(),
-                                "failed_tasks": state.failed_tasks,
-                                "snapshot_version": snap["version"],
-                            },
->>>>>>> origin/Ai-ka-aloo-paratha
                         }
                     ),
                     now(),

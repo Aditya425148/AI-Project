@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 import re
 from datetime import date
@@ -83,13 +83,8 @@ def search(query, f):
     ]
 
 
-<<<<<<< HEAD
-def screen(agent, f, hi=False, day=None, deva=False):
-    s = retrieve(agent, f, day)
-=======
-def screen(agent, f, hi=False, day=None, lookup=None):
+def screen(agent, f, hi=False, day=None, deva=False, lookup=None):
     s = (lookup or retrieve)(agent, f, day)
->>>>>>> origin/Ai-ka-aloo-paratha
     missing = [k for k in SOURCES[agent]["fields"] if k not in f]
     status = "conditional"
     kind = "conditional"
@@ -108,9 +103,9 @@ def screen(agent, f, hi=False, day=None, lookup=None):
         status = "unresolved"
     elif agent == "FSSAIAgent":
         kind = "mandatory"
-<<<<<<< HEAD
         act = f.get("activity")
-        if act and act not in ("food", "bakery", "restaurant", "catering"):
+        food_activities = ("food", "bakery", "restaurant", "catering", "cafe", "confectionery")
+        if act and act not in food_activities:
             kind = "optional"
             status = "inapplicable"
             missing = []
@@ -119,10 +114,7 @@ def screen(agent, f, hi=False, day=None, lookup=None):
                 "FSSAI registration sirf food businesses par laagu hota hai; non-food kaam ke liye zaroori nahi hai.",
                 "FSSAI पंजीकरण केवल खाद्य व्यवसायों पर लागू होता है; गैर-खाद्य कार्यों के लिए यह आवश्यक नहीं है।",
             )
-        elif act not in ("food", "bakery", "restaurant", "catering"):
-=======
-        if f.get("activity") not in ("food", "bakery", "restaurant", "catering", "cafe", "confectionery"):
->>>>>>> origin/Ai-ka-aloo-paratha
+        elif act not in food_activities:
             message = say(
                 "Confirm food activity before using FoSCoS.",
                 "FoSCoS se pehle food activity confirm karein.",
@@ -247,12 +239,9 @@ def screen(agent, f, hi=False, day=None, lookup=None):
 
 def departments(f):
     found = []
-<<<<<<< HEAD
     act = f.get("activity")
-    if act in ("food", "restaurant", "bakery", "catering"):
-=======
-    if f.get("activity") in ("food", "restaurant", "bakery", "catering", "cafe", "confectionery"):
->>>>>>> origin/Ai-ka-aloo-paratha
+    act_low = str(act or "").lower()
+    if act in ("food", "restaurant", "bakery", "catering", "cafe", "confectionery"):
         found += ["FSSAIAgent", "MunicipalAgent"]
     elif act in ("retail", "manufacturing"):
         found.append("MunicipalAgent")
@@ -262,9 +251,15 @@ def departments(f):
         found.append("DGFTAgent")
     if "process" in f or act == "manufacturing":
         found.append("EnvironmentAgent")
-    if "innovation" in f:
+    if "innovation" in f or "startup" in act_low:
         found.append("StartupIndiaAgent")
-    if "supplies" in f or "channel" in f or act in ("food", "retail", "services", "manufacturing"):
+    if (
+        "supplies" in f
+        or "channel" in f
+        or act in ("food", "restaurant", "cafe", "confectionery", "catering", "retail", "services", "manufacturing")
+        or "startup" in act_low
+        or "consulting" in act_low
+    ):
         found.append("GSTAgent")
     if f:
         found.append("MSMEUdyamAgent")

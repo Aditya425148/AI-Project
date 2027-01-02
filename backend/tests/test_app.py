@@ -561,8 +561,8 @@ def test_new_retail_business_does_not_reuse_saved_bakery_activity(c, text):
     assert all(check["agent"] != "FSSAIAgent" for check in result["checks"])
     checked = {check["agent"] for check in result["checks"]}
     assert {"GSTAgent", "MSMEUdyamAgent"} <= checked
-    assert any(check.get("source", {}).get("url", "").startswith("https://tutorial.gst.gov.in/") for check in result["checks"])
-    assert any(check.get("source", {}).get("url", "").startswith("https://udyamregistration.gov.in/") for check in result["checks"])
+    assert any((check.get("source") or {}).get("url", "").startswith("https://tutorial.gst.gov.in/") for check in result["checks"])
+    assert any((check.get("source") or {}).get("url", "").startswith("https://udyamregistration.gov.in/") for check in result["checks"])
     assert "FoSCoS" not in result["answer"]
     assert "bake the products" not in result["answer"]
     assert "What does your business do?" not in result["answer"]

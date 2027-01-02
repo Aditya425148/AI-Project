@@ -80,7 +80,7 @@ def business_example(text, activity, prior=None):
 
 def attach_guides(checks, facts, example, hi, previous=()):
     for check in checks:
-        if check.get("source") and check.get("status") != "inapplicable":
+        if check.get("status") != "inapplicable":
             check["guide"] = guide(check["agent"], facts, example, hi)
             check["guide"]["collapsed"] = check["agent"] in previous
 

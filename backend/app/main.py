@@ -17,12 +17,8 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import gateway, media
-<<<<<<< HEAD
 from .agents import REGISTRY, agent_states, twin
-=======
-from .agents import REGISTRY, twin
 from .portal_guides import attach_guides, business_example
->>>>>>> origin/Ai-ka-aloo-paratha
 from .rules import FIELDS, validate
 from .store import (
     db,
@@ -327,12 +323,8 @@ def workspace(s=AUTH):
             "businesses": rows(
                 d, "select id,label,version from businesses where owner=?", s["owner"]
             ),
-<<<<<<< HEAD
             "snapshot": cur_snap,
-=======
-            "snapshot": snapshot(d, b),
             "outlets": records(d, b, "outlet"),
->>>>>>> origin/Ai-ka-aloo-paratha
             "fields": FIELDS,
             "proposals": [
                 p for p in records(d, b, "proposal") if p.get("version") == cur_snap["version"]

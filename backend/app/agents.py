@@ -1,4 +1,4 @@
-﻿"""Five layer workflow. Each registered capability accepts only its declared inputs."""
+"""Five layer workflow. Each registered capability accepts only its declared inputs."""
 
 import re
 import threading
@@ -107,7 +107,7 @@ AGENT_CAPABILITIES = {
     },
     "FSSAIAgent": {
         "domains": ["food", "fssai", "foscos", "hygiene", "catering"],
-        "activities": ["food", "bakery", "restaurant", "catering"],
+        "activities": ["food", "bakery", "restaurant", "catering", "cafe", "confectionery"],
         "concurrency_safe": True,
         "summary": "Food safety registration & licensing (FoSCoS)",
     },
@@ -125,12 +125,12 @@ AGENT_CAPABILITIES = {
     },
     "MunicipalAgent": {
         "domains": ["municipal", "trade license", "health trade", "mcd"],
-        "activities": ["food", "bakery", "restaurant", "catering", "retail", "manufacturing"],
+        "activities": ["food", "bakery", "restaurant", "catering", "cafe", "confectionery", "retail", "manufacturing"],
         "concurrency_safe": True,
         "summary": "Local municipal / health trade & shop establishment checks",
     },
     "LabourAgent": {
-        "domains": ["labour", "epf", "pf", "esic", "employees", "workers", "staff", "payroll"],
+        "domains": ["labour", "epf", "epfo", "shram suvidha", "pf", "esic", "employees", "workers", "staff", "payroll"],
         "activities": ["*"],
         "concurrency_safe": True,
         "summary": "Employee headcount & EPF social security coverage",
@@ -159,7 +159,7 @@ AGENT_CAPABILITIES = {
         "summary": "Importer-Exporter Code (IEC) & foreign trade policy",
     },
     "StartupIndiaAgent": {
-        "domains": ["startup", "dpiit", "innovation", "recognition", "saas", "software"],
+        "domains": ["startup", "startup india", "dpiit", "nsws", "innovation", "recognition", "saas", "software"],
         "activities": ["*"],
         "concurrency_safe": True,
         "summary": "DPIIT Startup India recognition eligibility",
@@ -345,15 +345,7 @@ _HI_ROMAN_PATTERN = re.compile(
 
 
 def language(text, prior="en"):
-<<<<<<< HEAD
     if re.search(r"[\u0900-\u097f]", text) or _HI_ROMAN_PATTERN.search(text):
-=======
-    if re.search(
-        r"[\u0900-\u097F]|\b(bhai|agar|kya|mein|main(?! (office|branch|business|address|location))|khol\w*|hai|hain|chahiye|mujhe|mera|meri|hun|hoon|khud|karna|kaise|batao|karo|namaste|kitna|ka|ki|ke|aur|toh|nahi|haan)\b",
-        text,
-        re.IGNORECASE,
-    ):
->>>>>>> origin/Ai-ka-aloo-paratha
         return "hi"
     stripped = text.strip().lower()
     if not re.search("[a-z]", stripped):
@@ -507,11 +499,18 @@ def extract(t):
         }
 
     for k, pattern, value in [
-<<<<<<< HEAD
         ("activity", r"\b(?:bakery|bakehouse)\b|बेकरी", "bakery"),
+        ("activity", r"\brestaurants?\b|रेस्टोरेंट", "restaurant"),
+        ("activity", r"\bcafes?\b|कैफे", "cafe"),
+        ("activity", r"\bcatering\b", "catering"),
         (
             "activity",
-            r"\b(?:restaurant|catering|food|cafe|cloud kitchen|dhaba|sweet shop|halwai|beverage|dairy)\b|रेस्टोरेंट|होटल|ढाबा|मिठाई|हलवाई|कैफे|क्लाउड\s*किचन",
+            r"confectionery|confectionary|sweet(?:s)?\s+shop|mithai|dessert(?:s)?\s+shop|ice cream(?: parlou?r)?|मिठाई|हलवाई",
+            "confectionery",
+        ),
+        (
+            "activity",
+            r"\b(?:food(?:\s+(?:business|service|outlet|stall))?|cloud kitchen|dhaba|beverage|dairy)\b|होटल|ढाबा|क्लाउड\s*किचन",
             "food",
         ),
         (
@@ -526,20 +525,30 @@ def extract(t):
         ),
         (
             "activity",
-            r"\b(?:computer\s+shop|laptop\s+shop|electronics\s+shop|mobile\s+shop|hardware\s+store|retail|(?<!bakery\s)(?<!food\s)store(?!\s*(?:no\.?\s*)?\d)|showroom|boutique|kirana|pharmacy|(?<!commercial\s)(?<!bakery\s)(?<!coffee\s)(?<!tea\s)(?<!sweet\s)shop(?!\s*(?:no\.?\s*)?\d)|dukaan)\b|स्टोर|किराना|शोरूम|(?<!कमर्शियल\s)(?<!बेकरी\s)दुकान",
+            r"\b(?:cloth(?:ing)?\s*(?:house|shop|store)?|garment(?:s)?|apparel|hardware(?:\s+(?:shop|store|business))?|electricals?(?:\s+(?:shop|store))?|computer\s+shop|laptop\s+shop|electronics?(?:\s+(?:shop|store))?|mobile(?:\s+phone)?(?:\s+(?:shop|store))?|grocery(?:\s+(?:shop|store))?|stationery(?:\s+(?:shop|store))?|furniture(?:\s+(?:shop|store))?|retail|(?<!bakery\s)(?<!food\s)store(?!\s*(?:no\.?\s*)?\d)|showroom|boutique|kirana(?:\s+(?:shop|store))?|pharmacy|(?<!commercial\s)(?<!bakery\s)(?<!coffee\s)(?<!tea\s)(?<!sweet\s)shop(?!\s*(?:no\.?\s*)?\d)|dukaan)\b|स्टोर|किराना|शोरूम|(?<!कमर्शियल\s)(?<!बेकरी\s)दुकान",
             "retail",
+        ),
+        (
+            "activity",
+            r"\b(?:open|start|launch|set up)(?:ing)?\s+(?:a|an|my|the)\s+([a-z][a-z0-9& -]{1,60}?)(?=\s+(?:in|at|with|for|and|to|which|what|where|how)\b|[,.!?]|$)",
+            None,
+        ),
+        (
+            "activity",
+            r"\b(gym|hotel|florist|bookshop|laundry|repair shop)\b",
+            None,
         ),
         ("name", r"([\w-]+)\s+naam ki|(?:named|called|name is)\s+([\w-]+)", None),
         ("authority", r"\bMCD\b", "MCD"),
         ("address", r"(shop\s*(?:no\.?\s*)?\d+[a-z]?)", None),
         (
             "preparation",
-            r"\b(?:khud|in[- ]?house|homemade|home[- ]?made|self[- ]?prepared)\b|\b(?:bake|prepare|make|manufactur\w*)\s+(?:the\s+|our\s+|my\s+|all\s+|every\w*\s+)?(?:[\w]+\s+){0,2}(?:yourself|ourselves|myself|them|it|everything|own)\b|\b(?:bake|prepare|make|manufactur\w*|produc(?:e|ing))\b[^.!?\n]{0,60}\b(?:cakes?|cookies?|breads?|pastries|pastry|biscuits?|buns?|muffins?|brownies?|confectionery|bakery(?:\s+products?)?|sweets?|mithai|food\s+(?:items?|products?))\b|खुद|स्वयं|बनाते|बनाता|बनाती",
+            r"\b(?:khud|in[- ]?house|homemade|home[- ]?made|self[- ]?prepared)\b|\b(?:bake|prepare|make|cook|manufactur\w*)\s+(?:the\s+|our\s+|my\s+|all\s+|every\w*\s+)?(?:[\w]+\s+){0,2}(?:yourself|ourselves|myself|them|it|everything|own)\b|\b(?:prepare|cook|bake|make|manufactur\w*|produc(?:e|ing))\b[^.!?\n]{0,60}\b(?:food|meals?|dishes|cakes?|cookies?|breads?|pastries|pastry|biscuits?|buns?|muffins?|brownies?|confectionery|bakery(?:\s+products?)?|sweets?|desserts?|mithai|products?|items?|on[- ]site|myself)\b|खुद|स्वयं|बनाते|बनाता|बनाती",
             "prepare",
         ),
         (
             "preparation",
-            r"\b(?:resell\w*|resale|re[- ]?sell\w*|purchase\s+and\s+(?:re)?sell|buy\s+and\s+(?:re)?sell)\b|पैकेट बंद|रिसेल",
+            r"\b(?:resell\w*|resale|re[- ]?sell\w*|purchase\s+and\s+(?:re)?sell|buy\s+and\s+(?:re)?sell)\b|\b(?:sell|selling)\b.*\b(?:packaged|food|products|items)\b|\bpackaged\s+(?:food|products|items)\b|पैकेट बंद|रिसेल",
             "resale",
         ),
         (
@@ -558,35 +567,6 @@ def extract(t):
         ("worker_type", r"(permanent|part.time)", None),
         ("worker_type", r"कॉन्ट्रैक्ट|अनुबंध|ठेके", "contract"),
         ("worker_type", r"स्थायी|परमानेंट", "permanent"),
-=======
-        ("activity", r"bakery|à¤¬à¥‡à¤•à¤°à¥€", "bakery"),
-        ("activity", r"\brestaurants?\b", "restaurant"),
-        ("activity", r"\bcafes?\b", "cafe"),
-        ("activity", r"\bcatering\b", "catering"),
-        ("activity", r"confectionery|confectionary|sweet(?:s)?\s+shop|mithai|dessert(?:s)?\s+shop|ice cream(?: parlou?r)?", "confectionery"),
-        ("activity", r"\bfood(?:\s+(?:business|service|outlet|stall))?\b", "food"),
-        ("activity", r"factory|manufacturing", "manufacturing"),
-        ("activity", r"cloth(?:ing)?\s*(?:house|shop|store)?|textile|garment(?:s)?|apparel|hardware(?:\s+(?:shop|store|business))?|electricals?(?:\s+(?:shop|store))?|electronics?(?:\s+(?:shop|store))?|grocery(?:\s+(?:shop|store))?|kirana(?:\s+(?:shop|store))?|stationery(?:\s+(?:shop|store))?|furniture(?:\s+(?:shop|store))?|mobile(?:\s+phone)?(?:\s+(?:shop|store))?|retail|store", "retail"),
-        ("activity", r"\b(?:open|start|launch|set up)(?:ing)?\s+(?:a|an|my|the)\s+([a-z][a-z0-9& -]{1,60}?)(?=\s+(?:in|at|with|for|and|to|which|what|where|how)\b|[,.!?]|$)", None),
-        ("activity", r"\b(salon|gym|hotel|pharmacy|clinic|workshop|florist|bookshop|laundry|boutique|repair shop|consulting firm|design studio)\b", None),
-        ("name", r"([\w-]+)\s+naam ki|(?:named|called|name is)\s+([\w-]+)", None),
-        ("city", r"(Meerut|Noida|Delhi|Mumbai|Pune|Bengaluru|Chennai|Lucknow)", None),
-        ("city", "à¤®à¥‡à¤°à¤ ", "Meerut"),
-        ("city", "à¤¨à¥‹à¤à¤¡à¤¾", "Noida"),
-        ("city", "à¤¦à¤¿à¤²à¥à¤²à¥€", "Delhi"),
-        ("state", r"uttar pradesh|meerut|noida|à¤®à¥‡à¤°à¤ |à¤¨à¥‹à¤à¤¡à¤¾", "Uttar Pradesh"),
-        ("state", r"delhi|à¤¦à¤¿à¤²à¥à¤²à¥€", "Delhi"),
-        ("authority", r"\bMCD\b", "MCD"),
-        ("address", r"(shop\s*(?:no\.?\s*)?\d+[a-z]?)", None),
-        ("preparation", r"khud|bake (?:them|myself)|make (?:my|them)|\b(?:prepare|cook|bake|make)\b(?=.*\b(?:food|meals?|dishes|sweets?|desserts?|products?|on[- ]site|myself)\b)", "prepare"),
-        ("preparation", r"\b(?:resell|resale)\b", "resale"),
-        ("preparation", r"\b(?:sell|selling)\b.*\b(?:packaged|food|products|items)\b|\bpackaged (?:food|products|items)\b", "resale"),
-        ("premises", r"commercial|commercial shop|à¤¦à¥à¤•à¤¾à¤¨", "commercial shop"),
-        ("premises", r"home|ghar|à¤˜à¤°", "home"),
-        ("occupancy", r"rented|kiraye", "rented"),
-        ("employees", r"(\d+)\s*(?:employees|workers|staff|log|à¤•à¤°à¥à¤®à¤šà¤¾à¤°à¥€)", None),
-        ("worker_type", r"(contract|permanent|part.time)", None),
->>>>>>> origin/Ai-ka-aloo-paratha
         ("period", r"((?:FY\s*)?20\d\d[-/]\d{2,4}|last financial year)", None),
         ("forecast_period", r"first year|pehle saal|पहले साल", "year 1"),
         ("forecast_period", r"\b(?:next\s+year|agle\s+saal|coming\s+year)\b|अगले\s+साल", "next year"),
@@ -614,9 +594,10 @@ def extract(t):
     ]:
         m = _last_non_negated(pattern, t) if k in ("activity", "premises", "preparation", "channel", "trade") else re.search(pattern, t, re.IGNORECASE)
         if m and k not in refs:
-<<<<<<< HEAD
-            val = value or next(g for g in m.groups() if g)
-            put(k, val, m)
+            candidate = value or next(g for g in m.groups() if g)
+            if k == "activity" and candidate.casefold() in {"account", "file", "website", "app", "page", "tab", "door", "business", "shop", "store", "branch", "outlet"}:
+                continue
+            put(k, candidate, m)
     city_m = _last_non_negated(_CITY_PAT, t)
     if city_m:
         canonical_city, canonical_state = CITY_STATE[city_m[1].lower()]
@@ -652,7 +633,9 @@ def extract(t):
                 "source": "inferred",
                 "unit": None,
             }
-        elif act_val in ("retail", "manufacturing"):
+        elif act_val in ("retail", "manufacturing") and not (
+            act_val == "retail" and re.search(r"\bhardware\b", t, re.I)
+        ):
             refs["supplies"] = {
                 "value": "goods",
                 "span": refs["activity"]["span"],
@@ -686,24 +669,12 @@ def extract(t):
         re.IGNORECASE,
     ):
         k = "forecast" if (m[1] or m[5]) else m[2].lower().replace("टर्नओवर", "turnover")
-=======
-            candidate = value or next(g for g in m.groups() if g)
-            if k == "activity" and candidate.casefold() in {"account", "file", "website", "app", "page", "tab", "door"}:
-                continue
-            put(k, candidate, m)
-    for m in re.finditer(
-        r"(?:(expected|projected|forecast|estimated)\s+)?(income|turnover|investment|profit|capacity|à¤Ÿà¤°à¥à¤¨à¤“à¤µà¤°)(?:\s+(?:is|of|to|hai|â‚¹|rs\.?|inr))*\s*[:=â‚¹]?\s*([\d,]+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|à¤²à¤¾à¤–|à¤•à¤°à¥‹à¤¡à¤¼|kg|litres)?",
-        t,
-        re.IGNORECASE,
-    ):
-        k = "forecast" if m[1] else m[2].lower().replace("à¤Ÿà¤°à¥à¤¨à¤“à¤µà¤°", "turnover")
->>>>>>> origin/Ai-ka-aloo-paratha
         unit = (m[4] or "").lower()
         amount = float(m[3].replace(",", "") or "0") * (
             100000
-            if unit.startswith(("la", "à¤²à¤¾à¤–"))
+            if unit.startswith(("la", "लाख"))
             else 10000000
-            if unit.startswith(("cr", "à¤•à¤°à¥‹à¤¡à¤¼"))
+            if unit.startswith(("cr", "करोड़"))
             else 1
         )
         if amount.is_integer() and amount < 10**15:
@@ -771,6 +742,7 @@ def analyze_intent(
     focus=None,
     attached=False,
     third=False,
+    advisor_topic=None,
 ):
     subtype_match = re.search(
         r"\b(computer shop|laptop shop|electronics shop|mobile shop|software consultancy|it consultancy|consultancy|restaurant|cafe|cloud kitchen|bakery|bakehouse|factory|manufacturing unit|manufacturing|retail store|store|agency|salon|clinic)\b",
@@ -797,7 +769,7 @@ def analyze_intent(
     )
     capability_req = bool(
         re.search(
-            r"\b(?:what\s+can\s+you\s+do|how\s+can\s+you\s+help|who\s+are\s+you|your\s+capabilities|what\s+do\s+you\s+(?:support|cover|do)|how\s+does\s+samvay\s+work|what\s+agents?\s+do\s+you\s+have)\b|आप\s+क्या\s+कर\s+सकते|कैसे\s+मदद\s+कर\s+सकते",
+            r"\b(?:what\s+can\s+(?:you|samvay)\s+do|how\s+can\s+(?:you|samvay)\s+help|who\s+(?:are\s+you|is\s+samvay)|your\s+capabilities|what\s+do\s+(?:you|samvay)\s+(?:support|cover|do)|how\s+does\s+samvay\s+work|what\s+agents?\s+do\s+(?:you|samvay)\s+have)\b|आप\s+क्या\s+कर\s+सकते|कैसे\s+मदद\s+कर\s+सकते",
             text,
             re.IGNORECASE,
         )
@@ -1045,6 +1017,59 @@ def analyze_intent(
         )
     )
 
+    from .advisor import BUSINESS_TOPICS, intent as advisor_intent
+
+    adv_q = advisor_intent(text) if (not focus and not attached and not third) else None
+    if (
+        advisor_topic in BUSINESS_TOPICS
+        and adv_q in ("why", "how", "plan")
+        and not refs
+        and not topics
+        and not explicit_compliance
+        and not notice_req
+        and not draft_req
+        and not reminder_req
+        and not pending_req
+        and not scenario_req
+        and not scheme_req
+        and not checklist_req
+        and not re.search(r"register|licen[cs]e|approval|permit|tax|compliance|documents?", text, re.I)
+    ):
+        return {
+            "mode": "conversation",
+            "goal": "advisor_followup",
+            "subtype": subtype,
+            "topics": [],
+            "has_new_facts": False,
+            "switch_mode": "unspecified",
+            "uncertain": False,
+        }
+    if (
+        adv_q in BUSINESS_TOPICS
+        and not refs
+        and not topics
+        and not explicit_compliance
+        and not notice_req
+        and not draft_req
+        and not reminder_req
+        and not pending_req
+        and not scenario_req
+        and not scheme_req
+        and not checklist_req
+        and not third
+        and not focus
+        and not attached
+    ):
+        return {
+            "mode": "conversation",
+            "goal": "advisor_followup",
+            "subtype": subtype,
+            "topics": [],
+            "has_new_facts": False,
+            "switch_mode": "unspecified",
+            "uncertain": False,
+        }
+
     has_specialist_trigger = bool(
         focus
         or attached
@@ -1134,6 +1159,7 @@ def analyze_intent(
             and not has_prior_checks
             and not pending
             and business_setup
+            and subtype == "computer shop"
             and not general_noncompliance
             and not explicit_compliance
             and not checklist_req
@@ -1208,20 +1234,16 @@ def analyze_intent(
 
 
 @register("BusinessIntelligence", "extract", "text prior pending has_prior_checks focus attached", 1)
-def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=False):
+def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=False, advisor_topic=None):
     third = bool(
         re.search(
-<<<<<<< HEAD
             r"\b(my friend|friend(?:'s)?|brother(?:'s)?|sister(?:'s)?|dost|neighbour(?:'s)?|his|her|उनका)\b|\bclient\s+(?:has|runs|wants|owns|opened|is\s+starting)\b",
-=======
-            r"\b(friend|client|brother|sister|dost|neighbour|his|her|à¤‰à¤¨à¤•à¤¾)\b",
->>>>>>> origin/Ai-ka-aloo-paratha
             text,
             re.IGNORECASE,
         )
     )
     parts = re.split(
-        r"\b(?:what if|suppose|hypothetical|agar|imagine|if i|scenario)\b|à¤…à¤—à¤°",
+        r"\b(?:what if|suppose|hypothetical|agar|imagine|if i|scenario)\b|अगर",
         text,
         maxsplit=1,
         flags=re.IGNORECASE,
@@ -1328,55 +1350,6 @@ def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=Fa
             "source": "user",
             "confidence": 0.9,
         }
-    if (
-        not third
-        and len(parts) == 1
-        and pending == "preparation"
-        and "preparation" not in refs
-    ):
-        clean_prep = text.strip()
-        low_prep = clean_prep.lower()
-        prep_question = bool(
-            clean_prep.endswith("?")
-            or re.match(
-                r"^(?:why|what|which|where|when|who|whom|whose|how|explain|tell|kya|kyun|kyu|kaise)\b",
-                low_prep,
-            )
-        )
-        if not prep_question and not re.search(
-            r"\b(?:not sure|don't know|do not know|unsure|uncertain|no idea|pata nahi|abhi nahi|decide nahi)\b",
-            low_prep,
-        ):
-            has_make = bool(
-                re.search(
-                    r"\b(?:manufactur\w*|produc(?:e|ing)|mak(?:e|ing)|bak(?:e|ing)|prepar(?:e|ing)|in[- ]?house|homemade|home[- ]?made|self[- ]?made|khud|yourself|ourselves|myself|own)\b",
-                    low_prep,
-                )
-                and not re.search(
-                    r"\b(?:don't|do not|not|never|no|nahi)\s+(?:manufactur\w*|produc\w*|mak\w*|bak\w*|prepar\w*)\b",
-                    low_prep,
-                )
-            )
-            has_resale = bool(
-                re.search(
-                    r"\b(?:resell\w*|resale|re[- ]?sell\w*|purchase\s+and\s+(?:re)?sell|buy\s+and\s+(?:re)?sell|outsourc\w*|ready[- ]?made|trad(?:e|ing)\s+only|packaged\s+(?:only|items|goods|products))\b",
-                    low_prep,
-                )
-            )
-            if has_make:
-                refs["preparation"] = {
-                    "value": "prepare",
-                    "span": clean_prep,
-                    "source": "user",
-                    "confidence": 0.85,
-                }
-            elif has_resale:
-                refs["preparation"] = {
-                    "value": "resale",
-                    "span": clean_prep,
-                    "source": "user",
-                    "confidence": 0.85,
-                }
     if (
         not third
         and len(parts) == 1
@@ -1487,15 +1460,54 @@ def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=Fa
             "source": "user",
             "confidence": 1,
         }
-<<<<<<< HEAD
+    opening = None
+    if (
+        not third
+        and len(parts) == 1
+        and re.search(
+            r"\b(?:(?:plan(?:ning)? to|going to|will|want to) (?:open|start|launch)"
+            r"|(?:opening|launching|starting) (?:it )?(?:in 20\d\d|next year)"
+            r"|(?:haven't|have not|not yet) (?:started|opened|launched)"
+            r"|(?:kholunga|kholungi|kholna hai|shuru karunga|shuru karungi))\b",
+            text,
+            re.I,
+        )
+    ):
+        year = re.search(r"\b20\d\d\b", text)
+        opening = year[0] if year else "planned"
     changes = validate({k: v["value"] for k, v in refs.items()})
     for k, v in changes.items():
         refs[k]["value"] = v
-    scenario = (
-        validate({k: v["value"] for k, v in extract(parts[1]).items()})
-        if len(parts) > 1
-        else None
-    )
+    scenario = None
+    if len(parts) > 1 and not third:
+        clause = parts[1]
+        raw_scen = {k: v["value"] for k, v in extract(clause).items()}
+        if re.search(r"\b(branch|outlet|second location|additional location)\b", clause, re.I):
+            raw_scen = {
+                "additional_" + k: v
+                for k, v in raw_scen.items()
+                if k in ("city", "address", "state")
+            }
+            if "additional_city" not in raw_scen:
+                raw_scen = {}
+        if re.search(r"\bturnover\b", clause, re.I):
+            amounts = re.findall(
+                r"\b(\d+(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?|cr))\b", clause, re.I
+            )
+            if amounts:
+                raw_scen["turnover"] = extract("turnover " + amounts[-1])["turnover"]["value"]
+        if "capacity" in clause.lower() or pending == "twin_capacity":
+            quantity = re.search(
+                r"\b(\d+)\s*(kg|kilograms?|litres?|liters?|units?|tonnes?|pieces?)(?:\s*(?:/|per)\s*(?:day|hour|month|week))?\b",
+                clause,
+                re.I,
+            )
+            if quantity:
+                raw_scen.update(
+                    capacity=int(quantity[1]),
+                    capacity_unit=quantity[0][len(quantity[1]) :].strip(),
+                )
+        scenario = validate(raw_scen)
     prelim_intent = analyze_intent(
         text,
         refs,
@@ -1505,6 +1517,7 @@ def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=Fa
         focus=focus,
         attached=attached,
         third=third,
+        advisor_topic=advisor_topic,
     )
     out_lang = language(text, prior)
     if prelim_intent.get("goal") == "language_preference":
@@ -1515,6 +1528,7 @@ def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=Fa
             out_lang = "hi"
     if prelim_intent["mode"] == "conversation" and not focus and not attached:
         return {
+            "opening": opening,
             "lang": out_lang,
             "third": third,
             "refs": {},
@@ -1523,6 +1537,7 @@ def intake(text, prior, pending, has_prior_checks=False, focus=None, attached=Fa
             "intent": prelim_intent,
         }
     return {
+        "opening": opening,
         "lang": out_lang,
         "third": third,
         "refs": refs,
@@ -1660,85 +1675,6 @@ def route(text, facts, focus, thinking, attached, scenario, intent=None):
     plan = [focus] if focus else []
     plan.extend(discover_agents(facts, intent, attached, scenario, thinking))
     return {"plan": list(dict.fromkeys(plan)), "greeting": False, "mode": intent.get("mode", "specialist")}
-=======
-    opening = None
-    if not third and len(parts) == 1 and re.search(
-        r"\b(?:(?:plan(?:ning)? to|going to|will|want to) (?:open|start|launch)"
-        r"|(?:opening|launching|starting) (?:it )?(?:in 20\d\d|next year)"
-        r"|(?:haven't|have not|not yet) (?:started|opened|launched)"
-        r"|(?:kholunga|kholungi|kholna hai|shuru karunga|shuru karungi))\b",
-        text, re.I,
-    ):
-        year = re.search(r"\b20\d\d\b", text)
-        opening = year[0] if year else "planned"
-    scenario = None
-    if len(parts) > 1 and not third:
-        clause = parts[1]
-        scenario = {k: v["value"] for k, v in extract(clause).items()}
-        if re.search(r"\b(branch|outlet|second location|additional location)\b", clause, re.I):
-            scenario = {"additional_" + k: v for k, v in scenario.items() if k in ("city", "address", "state")}
-            if "additional_city" not in scenario:
-                scenario = {}
-        if re.search(r"\bturnover\b", clause, re.I):
-            amounts = re.findall(r"\b(\d+(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?|cr))\b", clause, re.I)
-            if amounts:
-                scenario["turnover"] = extract("turnover " + amounts[-1])["turnover"]["value"]
-        if "capacity" in clause.lower() or pending == "twin_capacity":
-            quantity = re.search(r"\b(\d+)\s*(kg|kilograms?|litres?|liters?|units?|tonnes?|pieces?)(?:\s*(?:/|per)\s*(?:day|hour|month|week))?\b", clause, re.I)
-            if quantity:
-                scenario.update(capacity=int(quantity[1]), capacity_unit=quantity[0][len(quantity[1]):].strip())
-        scenario = validate(scenario)
-    return {
-        "opening": opening,
-        "lang": language(text, prior),
-        "third": third,
-        "refs": refs,
-        "changes": validate({k: v["value"] for k, v in refs.items()}),
-        "scenario": scenario,
-    }
-
-
-PATTERNS = {
-    "FSSAIAgent": "fssai|food|bakery|à¤¬à¥‡à¤•à¤°à¥€",
-    "GSTAgent": r"\bgst|reconcil",
-    "MSMEUdyamAgent": "msme|udyam",
-    "MunicipalAgent": "municipal|trade licen|mcd",
-    "EnvironmentAgent": "pollut|consent to|waste|dpcc",
-    "LabourAgent": "labour|epf|employee",
-    "DGFTAgent": "dgft|import|export|iec",
-    "StartupIndiaAgent": "startup|dpiit",
-    "GovernmentLanguageTranslatorAgent": "translate|explain|notice|clause|letter",
-    "SchemeDiscoveryAgent": "scheme|benefit|yojana",
-    "ZeroFormIntelligenceAgent": "draft|prefill|form",
-    "ComplianceReminderAgent": "remind|yaad",
-    "RegulatoryDigitalTwinAgent": "scenario|what if|agar|à¤…à¤—à¤°",
-    "RegistrationEligibilityAgent": "eligible|eligibility|registration|pending|checklist",
-    "IndependentAuditAgent": "audit|ready|readiness",
-}
-
-
-@register("MasterMediator", "route", "text facts focus thinking attached scenario contextual_portals", 2)
-def route(text, facts, focus, thinking, attached, scenario, contextual_portals=()):
-    from .orchestration import create_plan
-
-    planned = create_plan(
-        text=text,
-        facts=facts,
-        registry=set(REGISTRY),
-        contextual_portals=contextual_portals,
-        focus=focus,
-        thinking=thinking,
-        attached=attached,
-        scenario=scenario,
-    )
-    return {
-        "plan": planned.selected_agents,
-        "greeting": planned.greeting,
-        "intents": [planned.primary_intent, *planned.secondary_intents],
-        "reasons": planned.reasons,
-        "dependencies": {task.agent_id: task.dependencies for task in planned.tasks},
-    }
->>>>>>> origin/Ai-ka-aloo-paratha
 
 
 def specialist(name):
@@ -1977,7 +1913,6 @@ def execute(agent, ctx, deadline, tool=None):
             agent_id=agent, task_id=req.task_id, task_status="failed", retryable=True
         )
 
-<<<<<<< HEAD
 
 _CANONICAL_VALUES = {
     "preparation": {"prepare", "resale"},
@@ -1989,6 +1924,20 @@ _CANONICAL_VALUES = {
     "worker_type": {"permanent", "contract", "part-time"},
 }
 _ORCHESTRATORS = {"BusinessIntelligenceAgent", "MasterMediatorAgent"}
+FOOD_ACTIVITIES = {"bakery", "food", "restaurant", "cafe", "confectionery", "catering"}
+SUBDIALOG_PENDING_FIELDS = {
+    "twin_capacity",
+    "branch_city",
+    "branch_keep",
+    "branch_preparation",
+}
+
+
+def _activities_compatible(saved_val: str | None, new_val: str | None) -> bool:
+    """Treat refined food-family activities as compatible with a general confirmed 'food' passport."""
+    if saved_val == new_val:
+        return True
+    return saved_val == "food" and new_val in FOOD_ACTIVITIES
 _HEDGE_RE = re.compile(
     r"\b(?:probably|maybe|might|perhaps|not\s+sure\s+but|possibly|shayad|lagbhag)\b",
     re.IGNORECASE,
@@ -2140,7 +2089,8 @@ def _cil_next_pending(
 ) -> str | None:
     city_val = str(effective_facts.get("city") or "").strip().lower()
     state_val = str(effective_facts.get("state") or "").strip().lower()
-    non_delhi = bool((city_val or state_val) and city_val != "delhi" and state_val != "delhi")
+    has_location = bool(city_val or state_val)
+    non_delhi = bool(has_location and city_val != "delhi" and state_val != "delhi")
     mandatory_missing: set[str] = set()
     optional_explicit_missing: set[str] = set()
     explicit_set = set(explicit_topics)
@@ -2163,6 +2113,11 @@ def _cil_next_pending(
                     continue
                 optional_explicit_missing.add(k)
     missing_set = mandatory_missing or optional_explicit_missing
+    if (
+        effective_facts.get("activity") == "retail"
+        and "supplies" in missing_set
+    ):
+        return "supplies"
     if not effective_facts.get("activity") and "activity" not in skipped_fields:
         return "activity"
     for key in _PENDING_PRIORITY:
@@ -2437,13 +2392,23 @@ def _local_interpret(
         )
 
     # 2. Run existing deterministic intake & intent signals
+    intake_pending = (
+        "twin_capacity"
+        if raw_state.get("awaiting_capacity")
+        else (
+            raw_state.get("pending_field")
+            if raw_state.get("pending_field") in SUBDIALOG_PENDING_FIELDS
+            else pending_field
+        )
+    )
     intake_res = intake(
         text,
         prior_lang,
-        pending_field,
+        intake_pending,
         has_prior_checks=has_prior_checks,
         focus=focus,
         attached=attached,
+        advisor_topic=raw_state.get("advisor_topic"),
     )
     out_lang = intake_res["lang"]
     if out_lang == "en":
@@ -2517,6 +2482,7 @@ def _local_interpret(
         "capability": ("capability", "general_knowledge", "respond_direct"),
         "business_knowledge": ("informational_question", "general_knowledge", "respond_direct"),
         "business_exploration": ("business_exploration", "general_knowledge", "respond_direct"),
+        "advisor_followup": ("informational_question", "general_knowledge", "respond_direct"),
         "language_preference": ("language_preference", "non_business", "respond_direct"),
         "out_of_scope": ("out_of_scope", "non_business", "respond_direct"),
         "clarification": ("ambiguous", "self_business", "confirm_switch_or_clarify"),
@@ -2615,7 +2581,12 @@ def _local_interpret(
         filtered_extracted = []
         for ef in extracted_facts:
             old_val = snap_facts.get(ef.field)
-            if old_val is not None and old_val != ef.value:
+            is_compatible = (
+                _activities_compatible(old_val, ef.value)
+                if ef.field == "activity"
+                else old_val == ef.value
+            )
+            if old_val is not None and not is_compatible:
                 if ef.field == "activity":
                     if switch_mode == "correction":
                         switch_handling = "correction"
@@ -2695,7 +2666,7 @@ def _local_interpret(
         | {pf.field: pf.value for pf in projected_facts}
     )
 
-    if cil_intent == "compliance_check" and not effective_facts.get("activity") and not open_checks and not _cil_explicit_topics(text):
+    if cil_intent == "compliance_check" and not attached and not effective_facts.get("activity") and not open_checks and not _cil_explicit_topics(text):
         action = "confirm_switch_or_clarify"
         required_clarification = (
             "Please share your business activity and city so I can determine applicable registrations."
@@ -2724,6 +2695,8 @@ def _local_interpret(
             intake_res.get("scenario"),
             route_intent,
         ).get("plan", [])
+        if "StartupIndiaAgent" in discovered and "startup" in str(effective_facts.get("activity", "")).lower():
+            pass
         requested_agents = [a for a in discovered if a not in _ORCHESTRATORS and a in REGISTRY]
         if (
             intent_info.get("goal") == "registration_checklist"
@@ -2852,12 +2825,31 @@ def enforce_cil_policy(
     elif hyp_only:
         dec.scope = "hypothetical"
 
-    local_info_check = analyze_intent(text, {}, None)
+    raw_extract_map = extract(text)
+    local_info_check = analyze_intent(
+        text,
+        raw_extract_map,
+        None,
+        advisor_topic=raw_state.get("advisor_topic"),
+    )
+    if (
+        raw_state.get("awaiting_capacity")
+        or raw_state.get("pending_field") == "twin_capacity"
+    ):
+        cap_intake = intake(text, dec.language, "twin_capacity")
+        if cap_intake.get("scenario"):
+            dec.intent = "utility_request"
+            dec.scope = "hypothetical"
+            dec.action = "run_utility"
+            dec.utility_target = "RegulatoryDigitalTwinAgent"
+            dec.requested_agents = ["RegulatoryDigitalTwinAgent"]
+            dec.extracted_facts = []
     if local_info_check.get("goal") in (
         "greeting",
         "capability",
         "business_knowledge",
         "business_exploration",
+        "advisor_followup",
         "language_preference",
         "out_of_scope",
     ):
@@ -2866,6 +2858,7 @@ def enforce_cil_policy(
             "capability": ("capability", "general_knowledge"),
             "business_knowledge": ("informational_question", "general_knowledge"),
             "business_exploration": ("business_exploration", "general_knowledge"),
+            "advisor_followup": ("informational_question", "general_knowledge"),
             "language_preference": ("language_preference", "non_business"),
             "out_of_scope": ("out_of_scope", "non_business"),
         }
@@ -2890,8 +2883,6 @@ def enforce_cil_policy(
     def _is_interrogative_clause(clause: str) -> bool:
         cl = clause.strip()
         return bool(cl.endswith("?") or _interrogative_start.match(cl))
-
-    raw_extract_map = extract(text)
 
     def _field_rejected_as_question(fld: str, val) -> bool:
         sval = str(val).strip()
@@ -3037,7 +3028,12 @@ def enforce_cil_policy(
         safe_extracted: list[FactUpdate] = []
         for ef in extracted:
             old_val = snap_facts.get(ef.field)
-            if old_val is not None and old_val != ef.value:
+            is_compatible = (
+                _activities_compatible(old_val, ef.value)
+                if ef.field == "activity"
+                else old_val == ef.value
+            )
+            if old_val is not None and not is_compatible:
                 if ef.field == "activity":
                     if allow_user_correction:
                         dec.switch_handling = "correction"
@@ -3214,7 +3210,23 @@ def enforce_cil_policy(
             ):
                 filtered_agents.append(aid)
 
-    # Validate utility_target with the same utility gate
+    elif (
+        dec.action == "confirm_switch_or_clarify"
+        and dec.switch_handling in ("ask_user", "additional_business")
+        and dec.scope == "self_business"
+        and snap_facts.get("activity")
+    ):
+        preview_raw = {
+            k: v["value"]
+            for k, v in raw_extract_map.items()
+            if isinstance(v, dict) and v.get("value") is not None
+        }
+        preview_act = preview_raw.get("activity")
+        if preview_act and not _activities_compatible(snap_facts.get("activity"), preview_act):
+            # Read-only preview departments for the queried activity (Passport remains untouched).
+            for d_aid in departments(preview_raw):
+                if d_aid in REGISTRY and d_aid in SOURCES and d_aid not in filtered_agents:
+                    filtered_agents.append(d_aid)
     utility_target = (
         dec.utility_target
         if dec.action == "run_utility"
@@ -3348,5 +3360,3 @@ def interpret_turn(
         ),
         mode if mode in ("quota_limited", "unavailable", "unverified", "budget_local") else "local",
     )
-=======
->>>>>>> origin/Ai-ka-aloo-paratha

@@ -443,8 +443,7 @@ function Chat({
                           : "English"}
                       </small>
                       <div className="space-y-3 leading-6">
-<<<<<<< HEAD
-                        {r.answer.split(/(```[\s\S]*?```)/g).map((seg, bi) => {
+                        {paragraphs.join("\n\n").split(/(```[\s\S]*?```)/g).map((seg, bi) => {
                           if (seg.startsWith("```") && seg.endsWith("```")) {
                             const codeBody = seg.replace(/^```[^\n]*\n?/, "").replace(/```$/, "");
                             return (
@@ -469,17 +468,6 @@ function Chat({
                               </p>
                             ));
                         })}
-=======
-                        {paragraphs.map((p, j) => (
-                          <p key={j}>
-                            {p
-                              .split("**")
-                              .map((s, k) =>
-                                k % 2 ? <strong key={k}>{s}</strong> : s,
-                              )}
-                          </p>
-                        ))}
->>>>>>> origin/Ai-ka-aloo-paratha
                       </div>
                       {r.document_question && r.checks.some(c => c.agent === "FSSAIAgent" && c.source) && (
                         <div className="flex flex-wrap gap-2">

@@ -794,3 +794,90 @@ def test_cil_step3_hardening_fixes(c, monkeypatch):
     for secret in ("SecretProvisionalCafe", "Shop 77 Chowk"):
         assert secret not in all_outbound
         assert secret not in sse_prov
+
+
+def test_cil_p0_provisional_ambiguous_and_empty_attachment_no_crash(c):
+    from app import agents as ag_mod
+
+    # 1. Provisional fact turn completes without UnboundLocalError
+    prov = send(c, "I run a bakery in Meerut and maybe around 20 lakh turnover")["result"]
+    assert "turnover" not in (prov["proposal"] or {}).get("changes", {})
+    assert "20" in prov["answer"] or "tentative" in prov["answer"].lower() or prov["pending"] is not None
+
+    # 2. Ambiguous turn ("Help me") completes without UnboundLocalError
+    amb = send(c, "Help me")["result"]
+    assert amb["checks"] == []
+    assert amb["proposal"] is None
+    assert "business activity" in amb["answer"].lower() or "clarify" in amb["answer"].lower()
+
+    # 3. Empty-text attachment turn reaches document handling (never confirm_switch_or_clarify / provisional_clarify)
+    dec_att, _ = ag_mod.interpret_turn("", state={"facts": {}, "attached": True})
+    assert dec_att.action != "confirm_switch_or_clarify"
+    assert "DocumentIntelligenceAgent" in dec_att.requested_agents
+    assert "DocumentVerificationAgent" in dec_att.requested_agents
+
+    doc = put(c, "task")
+    att_turn = send(c, "", attachments=[doc["id"]])["result"]
+    ran_agents = {x["agent"] for x in att_turn["activity"]}
+    assert {"DocumentIntelligenceAgent", "DocumentVerificationAgent", "IndependentAuditAgent"} <= ran_agents
+    assert "local consistency check only" in att_turn["answer"].lower()
+
+
+def test_cil_p1_single_semantic_authority_and_parity(c):
+    from app import agents as ag_mod
+
+    # 1. Capability query mentioning "SAMVAY" resolves directly without checks
+    cap_dec, _ = ag_mod.interpret_turn("How can SAMVAY help?")
+    assert cap_dec.intent == "capability"
+    assert cap_dec.action == "respond_direct"
+    assert cap_dec.requested_agents == []
+    cap_turn = send(c, "How can SAMVAY help?")["result"]
+    assert cap_turn["checks"] == []
+    assert "FSSAI" in cap_turn["answer"]
+
+    # 2. Food-family compatibility: confirmed 'food' passport accepts refined 'restaurant' queries
+    confirm(c, 0, {"activity": "food"})
+    food_dec, _ = ag_mod.interpret_turn(
+        "I run a restaurant in Meerut. What should I prepare?",
+        state={"snapshot_facts": {"activity": "food"}, "confirmed_version": 1},
+    )
+    assert food_dec.action == "update_and_check"
+    assert food_dec.switch_handling == "none"
+    assert "FSSAIAgent" in food_dec.requested_agents
+
+    # 3. Cross-activity confirmed passport query protects proposal=None and gives read-only preview checks
+    assert c.post("/api/businesses", json={"label": "BakeConfirmCo"}).status_code == 200
+    confirm(c, 0, {"activity": "bakery", "city": "Meerut", "state": "Uttar Pradesh"})
+    preview_dec, _ = ag_mod.interpret_turn(
+        "i want to open a cloth house",
+        state={"snapshot_facts": {"activity": "bakery", "city": "Meerut"}, "confirmed_version": 1},
+    )
+    assert preview_dec.action == "confirm_switch_or_clarify"
+    assert preview_dec.switch_handling == "ask_user"
+    assert not any(x.field == "activity" and x.value == "retail" for x in preview_dec.extracted_facts)
+    assert {"GSTAgent", "MSMEUdyamAgent"} <= set(preview_dec.requested_agents)
+
+    # 4. Digital Twin capacity follow-up routes cleanly via CIL and preserves semantic_summary turns
+    cap_s1 = send(c, "What if production capacity increases?")
+    assert cap_s1["result"]["pending"] == "twin_capacity"
+    cap_s2 = send(c, "100 kg/day", cap_s1["conversation"])
+    assert cap_s2["result"]["artifacts"]["RegulatoryDigitalTwinAgent"]["changes"] == {
+        "capacity": 100,
+        "capacity_unit": "kg/day",
+    }
+    with store.db() as conn:
+        ckpt = store.unseal(
+            conn.execute(
+                "select checkpoint from conversations where id=?",
+                (cap_s1["conversation"],),
+            ).fetchone()[0]
+        )
+    assert len(ckpt.get("semantic_summary", {}).get("turns", [])) >= 2
+
+    # 5. Advisor business follow-up ("why?" after expand/cost) stays direct with zero dept checks
+    adv_dec, _ = ag_mod.interpret_turn(
+        "why?",
+        state={"facts": {"activity": "retail", "city": "Noida"}, "advisor_topic": "expand", "pending_field": "supplies"},
+    )
+    assert adv_dec.action == "respond_direct"
+    assert adv_dec.requested_agents == []
